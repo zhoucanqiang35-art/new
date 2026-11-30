@@ -53,6 +53,7 @@
       const result = await engine.searchImage(image);
       if (id !== job) return;
       matches = result.matches;
+      shop.track('image_search');
       status = matches.length ? undefined : 9;
     } catch {
       if (id !== job) return;

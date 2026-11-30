@@ -75,7 +75,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "Featured products",
-        "searchHint": "Try sneakers, hoodies, or a product ID"
+        "searchHint": "Try sneakers, hoodies, or a product ID",
+        "retryQc": "Retry QC photos"
       }
     },
     "zh-CN": {
@@ -153,7 +154,8 @@ window.USFansShop = {
           "暂时无法搜索，请重试。"
         ],
         "featuredHeading": "精选商品",
-        "searchHint": "搜索全部8,911件商品 · 名称或商品ID"
+        "searchHint": "搜索全部8,911件商品 · 名称或商品ID",
+        "retryQc": "重试加载验货图"
       },
       "steps": [
         [
@@ -261,7 +263,8 @@ window.USFansShop = {
           "No se pudo buscar la imagen. Prueba con otra o inténtalo de nuevo."
         ],
         "featuredHeading": "Productos destacados",
-        "searchHint": "Buscar en 8,911 productos · nombre o ID"
+        "searchHint": "Buscar en 8,911 productos · nombre o ID",
+        "retryQc": "Volver a cargar fotos de control"
       }
     },
     "fr": {
@@ -339,7 +342,8 @@ window.USFansShop = {
           "La recherche a échoué. Réessayez ou choisissez une autre image."
         ],
         "featuredHeading": "Produits à découvrir",
-        "searchHint": "Rechercher parmi 8,911 produits · nom ou identifiant"
+        "searchHint": "Rechercher parmi 8,911 produits · nom ou identifiant",
+        "retryQc": "Recharger les photos de contrôle"
       }
     },
     "de": {
@@ -417,7 +421,8 @@ window.USFansShop = {
           "Die Bildersuche ist fehlgeschlagen. Versuche es erneut."
         ],
         "featuredHeading": "Ausgewählte Produkte",
-        "searchHint": "Alle 8,911 Produkte durchsuchen · Name oder Produkt-ID"
+        "searchHint": "Alle 8,911 Produkte durchsuchen · Name oder Produkt-ID",
+        "retryQc": "QC-Fotos erneut laden"
       }
     },
     "it": {
@@ -495,7 +500,8 @@ window.USFansShop = {
           "Ricerca non riuscita. Riprova o scegli un’altra immagine."
         ],
         "featuredHeading": "Prodotti in evidenza",
-        "searchHint": "Cerca tra 8,911 prodotti · nome o ID"
+        "searchHint": "Cerca tra 8,911 prodotti · nome o ID",
+        "retryQc": "Ricarica le foto di controllo"
       }
     },
     "pt": {
@@ -573,7 +579,8 @@ window.USFansShop = {
           "A pesquisa falhou. Tenta novamente."
         ],
         "featuredHeading": "Produtos em destaque",
-        "searchHint": "Pesquisar nos 8,911 produtos · nome ou ID do produto"
+        "searchHint": "Pesquisar nos 8,911 produtos · nome ou ID do produto",
+        "retryQc": "Tentar carregar fotos de inspeção"
       }
     },
     "nl": {
@@ -651,7 +658,8 @@ window.USFansShop = {
           "Zoeken is mislukt. Probeer het opnieuw."
         ],
         "featuredHeading": "Uitgelichte producten",
-        "searchHint": "Alle 8,911 producten doorzoeken · naam of product-ID"
+        "searchHint": "Alle 8,911 producten doorzoeken · naam of product-ID",
+        "retryQc": "QC-foto’s opnieuw laden"
       }
     },
     "pl": {
@@ -729,7 +737,8 @@ window.USFansShop = {
           "Wyszukiwanie nie powiodło się. Spróbuj ponownie."
         ],
         "featuredHeading": "Polecane produkty",
-        "searchHint": "Przeszukaj 8,911 produktów · nazwa lub ID produktu"
+        "searchHint": "Przeszukaj 8,911 produktów · nazwa lub ID produktu",
+        "retryQc": "Ponów ładowanie zdjęć QC"
       }
     },
     "ru": {
@@ -807,7 +816,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "Избранные товары",
-        "searchHint": "Поиск по 8,911 товарам · название или ID"
+        "searchHint": "Поиск по 8,911 товарам · название или ID",
+        "retryQc": "Повторить загрузку фото QC"
       },
       "steps": [
         [
@@ -915,7 +925,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "Рекомендовані товари",
-        "searchHint": "Пошук серед 8,911 товарів · назва чи ID"
+        "searchHint": "Пошук серед 8,911 товарів · назва чи ID",
+        "retryQc": "Повторити завантаження фото QC"
       },
       "steps": [
         [
@@ -1023,7 +1034,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "Öne çıkan ürünler",
-        "searchHint": "8,911 üründe ara · ad veya ürün kimliği"
+        "searchHint": "8,911 üründe ara · ad veya ürün kimliği",
+        "retryQc": "QC fotoğraflarını yeniden yükle"
       },
       "steps": [
         [
@@ -1131,7 +1143,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "منتجات مختارة",
-        "searchHint": "ابحث في جميع المنتجات الـ8,911 · الاسم أو معرف المنتج"
+        "searchHint": "ابحث في جميع المنتجات الـ8,911 · الاسم أو معرف المنتج",
+        "retryQc": "أعد تحميل صور الفحص"
       },
       "steps": [
         [
@@ -1239,7 +1252,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "מוצרים נבחרים",
-        "searchHint": "חפשו בכל 8,911 המוצרים · שם או מזהה מוצר"
+        "searchHint": "חפשו בכל 8,911 המוצרים · שם או מזהה מוצר",
+        "retryQc": "טעינה מחדש של תמונות הבדיקה"
       },
       "steps": [
         [
@@ -1347,7 +1361,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "注目の商品",
-        "searchHint": "全8,911商品を検索 · 名前または商品ID"
+        "searchHint": "全8,911商品を検索 · 名前または商品ID",
+        "retryQc": "検品写真を再読み込み"
       },
       "steps": [
         [
@@ -1455,7 +1470,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "추천 상품",
-        "searchHint": "전체 8,911개 상품 검색 · 이름 또는 상품 ID"
+        "searchHint": "전체 8,911개 상품 검색 · 이름 또는 상품 ID",
+        "retryQc": "검수 사진 다시 불러오기"
       },
       "steps": [
         [
@@ -1563,7 +1579,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "Sản phẩm nổi bật",
-        "searchHint": "Tìm cả 8,911 sản phẩm · tên hoặc mã sản phẩm"
+        "searchHint": "Tìm cả 8,911 sản phẩm · tên hoặc mã sản phẩm",
+        "retryQc": "Tải lại ảnh kiểm hàng"
       },
       "steps": [
         [
@@ -1671,7 +1688,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "สินค้าแนะนำ",
-        "searchHint": "ค้นหาสินค้าทั้ง 8,911 รายการ · ชื่อหรือรหัสสินค้า"
+        "searchHint": "ค้นหาสินค้าทั้ง 8,911 รายการ · ชื่อหรือรหัสสินค้า",
+        "retryQc": "โหลดรูปตรวจสินค้าซ้ำ"
       },
       "steps": [
         [
@@ -1779,7 +1797,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "Produk pilihan",
-        "searchHint": "Cari semua 8,911 produk · nama atau ID produk"
+        "searchHint": "Cari semua 8,911 produk · nama atau ID produk",
+        "retryQc": "Muat ulang foto pemeriksaan"
       },
       "steps": [
         [
@@ -1887,7 +1906,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "Produk pilihan",
-        "searchHint": "Cari semua 8,911 produk · nama atau ID produk"
+        "searchHint": "Cari semua 8,911 produk · nama atau ID produk",
+        "retryQc": "Muat semula foto pemeriksaan"
       },
       "steps": [
         [
@@ -1995,7 +2015,8 @@ window.USFansShop = {
           "Could not search this image. Try another photo or try again."
         ],
         "featuredHeading": "चुने हुए उत्पाद",
-        "searchHint": "सभी 8,911 उत्पाद खोजें · नाम या उत्पाद आईडी"
+        "searchHint": "सभी 8,911 उत्पाद खोजें · नाम या उत्पाद आईडी",
+        "retryQc": "जाँच की फ़ोटो फिर से लोड करें"
       },
       "steps": [
         [
@@ -2103,7 +2124,8 @@ window.USFansShop = {
           "Sökningen misslyckades. Försök igen."
         ],
         "featuredHeading": "Utvalda produkter",
-        "searchHint": "Sök bland 8,911 produkter · namn eller produkt-ID"
+        "searchHint": "Sök bland 8,911 produkter · namn eller produkt-ID",
+        "retryQc": "Ladda om kontrollbilderna"
       }
     }
   },

@@ -252,3 +252,12 @@
   .home-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .buying-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.shop-qc-retry {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--action);
+  cursor: pointer;
+  padding: 7px 12px;
+}
+.shop-qc-retry:hover, .shop-qc-retry:focus-visible { border-color: var(--orange); }

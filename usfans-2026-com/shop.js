@@ -5,11 +5,20 @@
   const labels = ['shoes','hoodies','shirts','jackets','pants','headwear','accessories','jerseys','electronics','other','shortSets'];
   const buyLink = 'https://www.usfans.com/register?ref=T2JMMC';
   const selectedKey = 'usfans-display-currency';
+  const analyticsHosts = new Set(['usfans-2026.com', 'www.usfans-2026.com']);
+  function track(action) {
+    if (!analyticsHosts.has(location.hostname)) return;
+    try {
+      window.zaraz?.track('usfans_action', { action_type: action })?.catch(() => {});
+    } catch {}
+  }
+
   const fallbackCnyPerUsd = shop.rates.CNY;
   let rates = shop.rates;
   let currentView;
   let request;
   let qcRequest;
+  let qcAttempted = false;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const productLink = source => '/product-detail?' + new URLSearchParams({source: new URL(source, 'https://findspreadsheet.com').pathname});
   const catalogLink = (category, q, page) => {
@@ -109,23 +118,35 @@
     const d = copy();
     const pictures = item.qc.length ? item.qc : item.images;
     const qcTitle = item.qc.length ? d.qc : d.productPhotos;
-    const qcNote = item.qc.length ? '' : `<p>${escape(item.qcUnavailable ? d.unknownQc : d.emptyQc)}</p>`;
-    return `<h2>${escape(qcTitle)}</h2>${qcNote}
+    const unknown = !item.qc.length && item.qcUnavailable;
+    const qcNote = item.qc.length ? '' : `<p role="status">${escape(qcRequest ? d.loading : unknown ? d.unknownQc : d.emptyQc)}</p>`;
+    const retry = unknown && item.itemId && qcAttempted && !qcRequest
+      ? `<button class="shop-qc-retry" type="button" data-retry-qc>${escape(d.retryQc)}</button>` : '';
+    return `<h2>${escape(qcTitle)}</h2>${qcNote}${retry}
       <div class="shop-qc-grid">${pictures.map((src, i) =>
         `<a href="${escape(src)}" target="_blank" rel="noopener"><img src="${escape(src)}" alt="${escape(qcTitle)} ${i + 1}" decoding="async"></a>`).join('')}</div>`;
   }
 
-  function refreshQc(item) {
-    if (qcRequest || !item.qcUnavailable || item.qc.length || !item.itemId) return;
+  function paintQc(item) {
+    const region = document.querySelector('.shop-qc');
+    if (region) region.innerHTML = productPhotos(item);
+  }
+
+  function refreshQc(item, retry = false) {
+    if (qcRequest || (!retry && qcAttempted) || !item.qcUnavailable || item.qc.length || !item.itemId) return;
+    qcAttempted = true;
     qcRequest = fetch('/api/product-qc?' + new URLSearchParams({ source:item.source }))
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         if (data?.productId !== item.itemId || !Array.isArray(data.images)) return;
         item.qc = data.images;
         item.qcUnavailable = false;
-        const region = document.querySelector('.shop-qc');
-        if (region) region.innerHTML = productPhotos(item);
-      }).catch(() => {});
+      }).catch(() => {})
+      .finally(() => {
+        qcRequest = null;
+        paintQc(item);
+      });
+    paintQc(item);
   }
 
   function product(item) {
@@ -137,7 +158,7 @@
         ${item.itemId ? `<p>${escape(d.productId)} <b data-no-translate>${escape(item.itemId)}</b></p>` : ''}
         <p class="shop-detail-price">${price(item)}</p><p class="shop-price-note">${escape(d.priceNote)}</p>
         <div class="shop-purchase-actions">
-          <a class="join-usfans shop-buy" href="${escape(item.buy)}" rel="nofollow">${escape(item.hasBuy ? d.buy.replace(/\s*→\s*$/, '') : d.source)}</a>
+          <a class="join-usfans shop-buy" href="${escape(item.buy)}" rel="nofollow" ${item.hasBuy ? 'data-usfans-buy' : ''}>${escape(item.hasBuy ? d.buy.replace(/\s*→\s*$/, '') : d.source)}</a>
           ${shop.otherPlatforms?.(item) || ''}
         </div><div data-usfans-options></div></div></div>
       <section class="shop-qc">${productPhotos(item)}</section>`;
@@ -165,7 +186,10 @@
             if (!response.ok) throw new Error(String(response.status));
             return response.json();
           })
-          .then(data => { currentView = data; }, () => { currentView = {failed: true}; })
+          .then(data => {
+            currentView = data;
+            if (!detail && value.trim() && Array.isArray(data.products)) track('text_search');
+          }, () => { currentView = {failed: true}; })
           .then(renderCatalog);
       }
       return;
@@ -193,6 +217,13 @@
   }
 
   document.addEventListener('click', event => {
+    if (event.target.closest('.shop-controls .join-usfans')) track('join_click');
+    if (event.target.closest('[data-usfans-buy]')) track('buy_click');
+    if (event.target.closest('[data-picker="agents"] a')) track('agent_click');
+    if (currentView && event.target.closest('[data-retry-qc]')) {
+      track('qc_retry');
+      refreshQc(currentView, true);
+    }
     const photo = event.target.closest('[data-photo], [data-step]');
     if (photo) openPhoto(photo);
     const option = event.target.closest('.shop-picker [data-value]');
@@ -232,5 +263,5 @@
       formatPrices();
     }).catch(() => {});
 
-  Object.assign(shop, { card, escape, picker, controls, refreshPurchaseGallery, catalogLink, productLink, formatPrices, searchForm, renderCatalog, categoryLabels: l => labels.map(key => shop.languages[l].copy[key]) });
+  Object.assign(shop, { card, escape, picker, controls, track, refreshPurchaseGallery, catalogLink, productLink, formatPrices, searchForm, renderCatalog, categoryLabels: l => labels.map(key => shop.languages[l].copy[key]) });
 })();
