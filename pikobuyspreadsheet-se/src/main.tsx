@@ -46,8 +46,10 @@ function parseLocation() {
   return { locale: selected?.code ?? "en-US", path: segments.join("/") };
 }
 
-const articlePath = "seo-articles/pikobuy-spreadsheet-research-guide";
-const routes = ["", "categories", "products", "image-search", "guides", "seo-articles", "faq"];
+const seoPath = "seo-articles";
+const articlePath = `${seoPath}/pikobuy-spreadsheet-research-guide`;
+const articlePaths = [...Object.keys(articleByLanguage), articlePath];
+const routes = ["", "categories", "products", "image-search", "guides", seoPath, "faq"];
 
 function articleLanguage(locale: string): Lang {
   const language = locale.split("-")[0] as Lang;
@@ -94,14 +96,11 @@ function labels(locale: string) {
 function Head({ locale, path }: { locale: string; path: string }) {
   useEffect(() => {
     const t = labels(locale);
-    const lang = articleLanguage(locale);
-    const article = localizedArticle(locale, path) ?? articleByLanguage[path]?.[lang] ??
-      (path === articlePath ? (lang === "en" ? existingEn : seoTranslations[lang]) : null);
-    const title = article?.title ?? (path ? (t.nav[routes.indexOf(path)] ?? t.products) : t.hero);
+    const title = path ? (t.nav[routes.indexOf(path)] ?? t.products) : t.hero;
     document.title = path && !title.includes("PikoBuy Spreadsheet") ? `${title} | PikoBuy Spreadsheet` : title;
     document.documentElement.lang = locale;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (description) description.content = article?.intro ?? t.intro;
+    if (description) description.content = path === seoPath ? t.articleText : t.intro;
     function link(rel: string, language: string, url: string) {
       const selector = language ? `link[rel="${rel}"][hreflang="${language}"]` : `link[rel="${rel}"]`;
       const element = document.querySelector<HTMLLinkElement>(selector) ?? document.createElement("link");
@@ -182,42 +181,54 @@ function Header({ locale, path }: { locale: string; path: string }) {
   </header>;
 }
 
-function ArticleView({article, locale}: {article: Article; locale: string}) {
-  return <article lang={locale}>
-    <div className="article-top"><p>{article.label}</p><h1>{article.title}</h1><p>{article.intro}</p></div>
-    <div className="fact"><b>{article.quick}</b></div>
-    {article.sections.map(section => <section key={section.title}><h2>{section.title}</h2>
-      {section.paragraphs.map(p => <p key={p}>{p}</p>)}
-    </section>)}
-    {article.checklist.length > 0 && <ul>{article.checklist.map(item => <li key={item}>{item}</li>)}</ul>}
-    {article.final.map(item => <p key={item}>{item}</p>)}
-  </article>;
+function articleId(path: string) {
+  return path.slice(seoPath.length + 1);
 }
 
-function ExistingArticle({locale}: {locale: string}) {
+function getArticle(locale: string, path: string): Article {
+  const localized = localizedArticle(locale, path);
+  if (localized) return localized;
   const lang = articleLanguage(locale);
-  const data = lang === "en" ? existingEn : seoTranslations[lang];
+  if (path !== articlePath) return articleByLanguage[path][lang];
+
+  const original = lang === "en" ? existingEn : seoTranslations[lang];
   const coverage = lang === "en" ? [] : seoTranslationCoverage[lang];
-  return <article lang={lang}>
-    <div className="article-top"><h1>{data.title}</h1><p>{data.intro}</p></div>
-    <div className="fact"><b>{data.quick}</b></div>
-    {data.sections.map((item, i) => {
-      const [heading, paragraphs] = Array.isArray(item) ? item as [string, string[]] : [item.title, item.paragraphs];
-      return <section key={heading}><h2>{heading}</h2>{paragraphs.map(p => <p key={p}>{p}</p>)}
-        {coverage[i] && <p>{coverage[i]}</p>}</section>;
-    })}
-  </article>;
+  return {
+    title: original.title, intro: original.intro, quick: original.quick, label: "",
+    sections: original.sections.map((item, i) => {
+      const [title, paragraphs] = Array.isArray(item) ? item as [string, string[]] : [item.title, item.paragraphs];
+      return { title, paragraphs: coverage[i] ? [...paragraphs, coverage[i]] : paragraphs };
+    }),
+    checklist: lang === "en" ? existingEn.checklist : [],
+    final: lang === "en" ? existingEn.final : [],
+  };
 }
 
-function ArticleIndex({locale}: {locale: string}) {
-  const t = labels(locale), lang = articleLanguage(locale);
-  const original = lang === "en" ? existingEn : seoTranslations[lang];
-  const cards = [...Object.entries(articleByLanguage).map(([path, copy]) => [path, localizedArticle(locale, path) ?? copy[lang]] as const),
-    [articlePath, localizedArticle(locale, articlePath) ?? original] as const];
-  return <section><h2>{t.articles}</h2><p className="lead">{t.articleText}</p>
-    <div className="article-grid">{cards.map(([path, copy]) => <a className="feature" href={localPath(locale, path)} key={path}>
-      <b>{copy.title}</b><span>{copy.intro}</span><strong>{t.read}</strong>
-    </a>)}</div>
+function SeoArticles({locale}: {locale: string}) {
+  const t = labels(locale);
+  const articles = articlePaths.map(path => ({ id: articleId(path), ...getArticle(locale, path) }));
+
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (articlePaths.some(path => articleId(path) === id)) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
+  return <section className="seo-articles">
+    <h1>{t.nav[routes.indexOf(seoPath)]}</h1>
+    <p className="lead">{t.articleText}</p>
+    <nav className="seo-article-links" aria-label={t.articles}>
+      <ul>{articles.map(({id, title}) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}</ul>
+    </nav>
+    {articles.map(({id, title, intro, quick, sections, checklist, final}) => <article key={id} id={id} lang={locale}>
+      <h2>{title}</h2>
+      <p>{intro}</p>
+      <div className="fact"><b>{quick}</b></div>
+      {sections.map(section => <section key={section.title}><h3>{section.title}</h3>
+        {section.paragraphs.map(p => <p key={p}>{p}</p>)}
+      </section>)}
+      {checklist.length > 0 && <ul>{checklist.map(item => <li key={item}>{item}</li>)}</ul>}
+      {final.map(item => <p key={item}>{item}</p>)}
+    </article>)}
   </section>;
 }
 
@@ -229,28 +240,36 @@ function CategoryGrid({locale}: {locale: string}) {
 }
 
 function Home({locale}: {locale: string}) {
-  const t = labels(locale), copy = getCopy(locale);
+  const t = labels(locale), copy = getCopy(locale), extra = getExtra(locale);
+  const images = imageSearchCopy(locale);
+  const faq = getLocalizedFaq(locale, t.independent);
+  const resources = [
+    { path: "image-search", title: images.title, detail: images.upload },
+    { path: "guides", title: t.nav[4], detail: copy.workflow },
+    { path: "faq", title: t.nav[6], detail: faq[0].question },
+    { path: seoPath, title: t.nav[5], detail: t.read },
+  ];
   return <>
     <section className="hero"><p>{t.kicker}</p><h1>{t.hero}</h1><p>{t.intro}</p>
       <form action={localPath(locale, "products")}>
         <input type="search" name="q" placeholder={copy.searchPlaceholder}
-          aria-label={getExtra(locale).searchButton} maxLength={200}/>
-        <button>{getExtra(locale).searchButton}</button>
+          aria-label={extra.searchButton} maxLength={200}/>
+        <button>{extra.searchButton}</button>
       </form>
-      <div className="hero-links"><a href={localPath(locale, "image-search")}>{imageSearchCopy(locale).title}</a>
-        <a href={localPath(locale, "guides")}>{t.guides}</a></div>
     </section>
     <section><h2>{t.categories}</h2>{t.categoryText && <p className="lead">{t.categoryText}</p>}<CategoryGrid locale={locale}/></section>
-    <ArticleIndex locale={locale}/>
+    <ul className="home-resources">
+      {resources.map(({path, title, detail}) => <li key={path}>
+        <a href={localPath(locale, path)}><strong>{title}</strong><span>{detail}</span></a>
+      </li>)}
+    </ul>
   </>;
 }
 
 function Page({locale, path}: {locale: string; path: string}) {
   const t = labels(locale);
-  const article = localizedArticle(locale, path) ?? articleByLanguage[path]?.[articleLanguage(locale)];
   if (!path) return <Home locale={locale}/>;
-  if (article) return <ArticleView article={article} locale={locale}/>;
-  if (path === articlePath) return <ExistingArticle locale={locale}/>;
+  if (path === seoPath) return <SeoArticles locale={locale}/>;
   if (path === "categories") return <section><h1>{t.categories}</h1><CategoryGrid locale={locale}/></section>;
   if (path === "products") return <section><h1>{t.products}</h1><MainCatalog locale={locale}/></section>;
   if (path.startsWith("product/")) return <MainCatalogProduct id={path.slice(8)} locale={locale}
@@ -261,14 +280,18 @@ function Page({locale, path}: {locale: string; path: string}) {
   </section>;
   if (path === "faq") return <section><h1>{t.faq}</h1>{getLocalizedFaq(locale, t.independent).map(item =>
     <details className="faq" key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>;
-  return <ArticleIndex locale={locale}/>;
+  return <p><a href={localPath(locale)}>{t.nav[0]}</a></p>;
 }
 
-function App() {
-  const {locale, path} = parseLocation();
+function App({locale, path}: ReturnType<typeof parseLocation>) {
   return <><Head locale={locale} path={path}/><Header locale={locale} path={path}/>
     <main><Suspense fallback={<p role="status">…</p>}><Page locale={locale} path={path}/></Suspense></main>
     <footer>{labels(locale).independent} · <a href="https://findspreadsheet.com/">FindSpreadsheet</a></footer></>;
 }
 
-createRoot(document.getElementById("root")!).render(<App/>);
+const route = parseLocation();
+if (articlePaths.includes(route.path)) {
+  window.history.replaceState(null, "", `${localPath(route.locale, seoPath)}${location.search}#${articleId(route.path)}`);
+  route.path = seoPath;
+}
+createRoot(document.getElementById("root")!).render(<App {...route}/>);
