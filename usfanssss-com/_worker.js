@@ -64,8 +64,8 @@ async function officialProduct(channel, itemId, env, url) {
   }
 }
 
-function catalogRow([id, item, title, source, image, cny]) {
-  return {id, title: String(title || item || id).trim(), image: photo(image), source, item, cny};
+function catalogRow([id, item, title, source, image, cny, usd]) {
+  return {id, title: String(title || item || id).trim(), image: photo(image), source, item, cny, usd};
 }
 
 async function search(url, env) {
@@ -82,7 +82,12 @@ async function search(url, env) {
   });
   if (!rows.length && item && !category) {
     const data = await officialProduct('3', item, env, url);
-    if (data) rows.push([item, item, data.titleEn || data.title, '', data.images?.[0], price(data.price)]);
+    if (data) {
+      const offers = (data.skuList || []).filter(sku => sku.stock !== 0)
+        .map(sku => price(sku.convertedDiscountPrice) || price(sku.convertedPrice)).filter(Boolean);
+      const usd = offers.length ? Math.min(...offers) : price(data.convertedPrice);
+      rows.push([item, item, data.titleEn || data.title, '', data.images?.[0], price(data.price), usd]);
+    }
   }
   const page = Math.min(600, Math.max(1, Number.parseInt(url.searchParams.get('page'), 10) || 1));
   const size = 24;
@@ -160,7 +165,28 @@ async function rates(url, env) {
   return json(await asset(env, url, 'usd-rates.json'), 200, 300);
 }
 
-const endpoints = new Map([['/api/catalog', search], ['/api/product', product], ['/api/qc', qc], ['/api/rates', rates]]);
+const imageOrigins = new Set(['si.geilicdn.com','img.alicdn.com','cbu01.alicdn.com','findspreadsheet.com']);
+const imageTypes = /^image\/(?:jpeg|png|webp|avif|gif)$/i;
+
+async function imageAsset(url) {
+  const address = photo(url.searchParams.get('url'));
+  if (!address) return new Response(null, {status:404});
+  const remote = new URL(address);
+  if (remote.port || !imageOrigins.has(remote.hostname) || !/\.(?:jpe?g|png|webp|avif|gif)$/i.test(remote.pathname)
+      || (remote.hostname === 'findspreadsheet.com' && !remote.pathname.startsWith('/uploads/'))) {
+    return new Response(null, {status:404});
+  }
+  const response = await fetch(remote, {
+    redirect: 'manual', signal: AbortSignal.timeout(8500),
+    cf: {cacheEverything:true, cacheTtlByStatus:{'200-299':86400,'300-599':0}},
+  });
+  const type = response.headers.get('Content-Type')?.split(';')[0] || '';
+  const size = Number(response.headers.get('Content-Length'));
+  if (!response.ok || !imageTypes.test(type) || size > 10000000) return new Response(null,{status:404});
+  return new Response(response.body, {headers:{'Content-Type':type,'Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'}});
+}
+
+const endpoints = new Map([['/api/catalog', search], ['/api/product', product], ['/api/qc', qc], ['/api/rates', rates], ['/api/photo', imageAsset]]);
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);

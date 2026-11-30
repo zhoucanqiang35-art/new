@@ -113,7 +113,7 @@
         'pants-shorts':locale.pants, headwear:locale.headwear, accessories:locale.accessories, electronics:locale.electronics,
       })[category];
       results.innerHTML = `<div class="catalog-count">${q || categoryLabel ? escape(q || categoryLabel) + ' · ' : ''}${new Intl.NumberFormat(locale.code).format(total)}</div>
-        <div class="live-product-grid">${products.map(item => `<a class="live-product-card" href="${productLink(item.id)}">${item.image ? `<img src="${escape(item.image)}" alt="" loading="lazy" width="220" height="220">` : '<div class="no-thumb"></div>'}<span>${escape(item.title)}</span>${money(item)}</a>`).join('')}</div>
+        <div class="live-product-grid">${products.map(item => `<a class="live-product-card" href="${productLink(item.id)}">${item.image ? `<img src="${escape(item.image)}" alt="" referrerpolicy="no-referrer" loading="lazy" width="220" height="220">` : '<div class="no-thumb"></div>'}<span>${escape(item.title)}</span>${money(item)}</a>`).join('')}</div>
         <div class="catalog-pager">${current > 1 ? `<a rel="prev" href="${pageLink(current-1)}">${escape(locale.previous)}</a>` : ''}${more ? `<a rel="next" href="${pageLink(current+1)}">${escape(locale.next)}</a>` : ''}</div>`;
       formatPrices();
     } catch { error(results); }
@@ -123,9 +123,9 @@
   function galleryMarkup(images) {
     if (!images.length) return `<div class="missing-photo">${escape(locale.galleryEmpty)}</div>`;
     return `<div class="product-gallery" aria-label="${escape(locale.productPhotos)}">
-      <div class="gallery-stage"><a class="gallery-image-link" href="${escape(images[0])}" target="_blank" rel="noopener"><img class="gallery-photo" src="${escape(images[0])}" alt="${escape(locale.productPhotos)}"></a>
+      <div class="gallery-stage"><a class="gallery-image-link" href="${escape(images[0])}" target="_blank" rel="noopener"><img class="gallery-photo" referrerpolicy="no-referrer" src="${escape(images[0])}" alt="${escape(locale.productPhotos)}"></a>
       ${images.length > 1 ? `<button type="button" class="gallery-prev" data-gallery-step="-1" aria-label="${escape(locale.prevImage)}">‹</button><button type="button" class="gallery-next" data-gallery-step="1" aria-label="${escape(locale.nextImage)}">›</button><span class="gallery-count" aria-live="polite">1 / ${images.length}</span>` : ''}</div>
-      ${images.length > 1 ? `<div class="gallery-thumbnails">${images.map((image,index) => `<button type="button" data-photo-index="${index}" aria-label="${escape(locale.productPhotos)} ${index+1}" aria-pressed="${index === 0}"><img src="${escape(image)}" alt="" width="64" height="64"></button>`).join('')}</div>` : ''}
+      ${images.length > 1 ? `<div class="gallery-thumbnails">${images.map((image,index) => `<button type="button" data-photo-index="${index}" aria-label="${escape(locale.productPhotos)} ${index+1}" aria-pressed="${index === 0}"><img src="${escape(image)}" alt="" referrerpolicy="no-referrer" width="64" height="64"></button>`).join('')}</div>` : ''}
       </div>`;
   }
 
@@ -139,7 +139,7 @@
     return options.map((group,index) => `<fieldset class="detail-variants" data-variant-group="${index}"><legend>${escape(optionLabel(group))} <span data-selection></span></legend>
       <div class="variant-grid">${group.values.map((option,i) => {
         const name = locale.code === 'zh-CN' ? option.localName || option.name : option.name;
-        return `<button type="button" class="${option.image ? 'image-option' : ''}" data-variant="${i}" aria-label="${escape(name)}" title="${escape(name)}" aria-pressed="false">${option.image ? `<img src="${escape(option.image)}" width="60" height="60" alt="">` : escape(name)}</button>`;
+        return `<button type="button" class="${option.image ? 'image-option' : ''}" data-variant="${i}" aria-label="${escape(name)}" title="${escape(name)}" aria-pressed="false">${option.image ? `<img src="${escape(option.image)}" referrerpolicy="no-referrer" width="60" height="60" alt="">` : escape(name)}</button>`;
       }).join('')}</div></fieldset>`).join('');
   }
 
@@ -156,7 +156,7 @@
   }
 
   function photoTiles(images, title) {
-    return `<div class="detail-photo-grid">${images.map((image,index) => `<a href="${escape(image)}" target="_blank" rel="noopener"><img src="${escape(image)}" alt="${escape(title)} ${index+1}" width="180" height="175"></a>`).join('')}</div>`;
+    return `<div class="detail-photo-grid">${images.map((image,index) => `<a href="${escape(image)}" target="_blank" rel="noopener"><img src="${escape(image)}" referrerpolicy="no-referrer" alt="${escape(title)} ${index+1}" width="180" height="175"></a>`).join('')}</div>`;
   }
 
   function bindDetail(root, item) {
@@ -165,6 +165,7 @@
     const image = root.querySelector('.gallery-photo');
     function showPhoto(src, next = -1) {
       if (!src || !image) return;
+      delete image.dataset.fallbackAttempted;
       image.src = src;
       image.parentElement.href = src;
       root.querySelectorAll('[data-photo-index]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.photoIndex) === next)));
@@ -248,7 +249,25 @@
     finally { content.removeAttribute('aria-busy'); }
   }
 
+  function recoverImage(event) {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.closest('.catalog-page')) return;
+    const failed = new URL(image.src);
+    const isProductAsset = ['si.geilicdn.com', 'img.alicdn.com', 'cbu01.alicdn.com', 'findspreadsheet.com'].includes(failed.hostname);
+    if (!image.dataset.fallbackAttempted && isProductAsset) {
+      image.dataset.fallbackAttempted = 'true';
+      image.src = '/api/photo?' + new URLSearchParams({url:failed.href});
+      return;
+    }
+    const variant = image.closest('button.image-option');
+    if (variant) {
+      variant.textContent = variant.getAttribute('aria-label');
+      variant.classList.remove('image-option');
+    }
+  }
+
   function init(code) {
+    document.addEventListener('error', recoverImage, true);
     locale = window.catalogLanguages[code];
     field = fields[code];
     document.querySelectorAll('.header-picker').forEach(picker => picker.addEventListener('toggle', () => {
