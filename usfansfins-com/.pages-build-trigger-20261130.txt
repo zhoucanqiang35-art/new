@@ -1,0 +1,2 @@
+Rebuild usfansfins-com from main for the approved USFans Fins catalog release.
+Release: 5af81b3983feeb8a874a66101075ab798ab010cf
