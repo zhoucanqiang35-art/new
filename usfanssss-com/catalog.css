@@ -35,7 +35,13 @@ body { background: #fdfbf9; }
   z-index: 15;
 }
 
-.site .rail .logo img { width: 118px; }
+.site .rail .logo {
+  justify-self: start;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #221c19;
+}
+.site .rail .logo img { width: 111px; }
 .site .rail nav { gap: clamp(10px, 2vw, 24px); overflow-x: auto; scrollbar-width: thin; }
 .site .rail nav a { font-weight: 600; font-size: .875rem; }
 .header-actions { display: flex; align-items: center; gap: 6px; }
