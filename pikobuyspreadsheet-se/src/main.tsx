@@ -12,6 +12,7 @@ import { selectCurrency, useCurrency } from "./currency";
 import { catalogHref } from "./main-catalog";
 import { MainCatalog, MainCatalogProduct } from "./main-catalog-ui";
 import { imageSearchCopy } from "./image-search-copy";
+import { AnalyticsPreferences } from "./analytics";
 import "./style.css";
 
 const ImageSearch = lazy(() => import("./image-search-ui").then(module => ({default: module.ImageSearch})));
@@ -286,7 +287,7 @@ function Page({locale, path}: {locale: string; path: string}) {
 function App({locale, path}: ReturnType<typeof parseLocation>) {
   return <><Head locale={locale} path={path}/><Header locale={locale} path={path}/>
     <main><Suspense fallback={<p role="status">…</p>}><Page locale={locale} path={path}/></Suspense></main>
-    <footer>{labels(locale).independent} · <a href="https://findspreadsheet.com/">FindSpreadsheet</a></footer></>;
+    <footer>{labels(locale).independent} · <a href="https://findspreadsheet.com/">FindSpreadsheet</a><AnalyticsPreferences locale={locale}/></footer></>;
 }
 
 const route = parseLocation();

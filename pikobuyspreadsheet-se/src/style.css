@@ -320,3 +320,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
   .hero p:not(:first-child) {font-size: 16px; line-height: 1.45}
   .hero form {gap: 6px; margin-top: 16px}
 }
+
+.analytics-settings {margin-inline-start: 12px; padding: 5px; border: 0; color: inherit; background: none; text-decoration: underline}
+.analytics-notice {position: fixed; z-index: 8; right: 14px; bottom: 14px; max-width: min(340px, calc(100% - 28px)); padding: 13px; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); background: #fff; box-shadow: 0 8px 25px #18274725; text-align: left}
+.analytics-notice p {margin: 0 0 9px; font-size: 14px; line-height: 1.4}
+.analytics-notice div {display: flex; flex-wrap: wrap; gap: 6px}
+.analytics-notice button {padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: #f8f7ff; color: var(--ink)}
