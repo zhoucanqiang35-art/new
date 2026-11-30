@@ -51,7 +51,21 @@ window.catalogLanguages = {
     "electronics": "Electronics",
     "articles": "SEO Articles",
     "language": "Language",
-    "searchHint": "Try sneakers, hoodies, or a product ID"
+    "searchHint": "Try sneakers, hoodies, or a product ID",
+    "image": [
+      "Image search",
+      "Choose a photo to search the catalog.",
+      "Drop an image here or choose a file",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "Searching all indexed images…",
+      "Closest visual matches",
+      "Clear image",
+      "Please choose an image smaller than 10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "Short Sets",
+    "other": "Other Stuff"
   },
   "ZH-CN": {
     "code": "zh-CN",
@@ -105,7 +119,21 @@ window.catalogLanguages = {
     "electronics": "电子产品",
     "articles": "SEO 文章",
     "language": "语言",
-    "searchHint": "搜索全部8,911件商品 · 名称或商品ID"
+    "searchHint": "搜索全部8,911件商品 · 名称或商品ID",
+    "image": [
+      "以图搜索",
+      "选择照片以搜索商品目录。",
+      "将图片拖到这里，或点击选择文件",
+      "支持 JPG、PNG、WebP、AVIF，最大 10 MB。",
+      "图片仅在你的浏览器中处理。",
+      "正在搜索所有已索引图片…",
+      "外观最相似的商品",
+      "清除图片",
+      "请选择小于10 MB的图片。",
+      "暂时无法搜索，请重试。"
+    ],
+    "shortSets": "短装套装",
+    "other": "其他商品"
   },
   "ES": {
     "code": "es",
@@ -159,7 +187,21 @@ window.catalogLanguages = {
     "electronics": "Electrónica",
     "articles": "Artículos SEO",
     "language": "Idioma",
-    "searchHint": "Buscar en 8,911 productos · nombre o ID"
+    "searchHint": "Buscar en 8,911 productos · nombre o ID",
+    "image": [
+      "Búsqueda por imagen",
+      "Elige una foto para buscar en el catálogo.",
+      "Arrastra una imagen aquí o elige un archivo",
+      "JPG, PNG, WebP o AVIF. Hasta 10 MB.",
+      "Tu imagen se queda en este navegador.",
+      "Buscando en todas las imágenes indexadas…",
+      "Coincidencias visuales más cercanas",
+      "Quitar imagen",
+      "Elige una imagen de menos de 10 MB.",
+      "No se pudo buscar la imagen. Prueba con otra o inténtalo de nuevo."
+    ],
+    "shortSets": "Conjuntos cortos",
+    "other": "Otros artículos"
   },
   "FR": {
     "code": "fr",
@@ -213,7 +255,21 @@ window.catalogLanguages = {
     "electronics": "Électronique",
     "articles": "Articles SEO",
     "language": "Langue",
-    "searchHint": "Rechercher parmi 8,911 produits · nom ou identifiant"
+    "searchHint": "Rechercher parmi 8,911 produits · nom ou identifiant",
+    "image": [
+      "Recherche par image",
+      "Choisissez une photo pour chercher dans le catalogue.",
+      "Déposez une image ici ou choisissez un fichier",
+      "JPG, PNG, WebP ou AVIF. Jusqu’à 10 Mo.",
+      "Votre image reste dans ce navigateur.",
+      "Recherche parmi toutes les images indexées…",
+      "Résultats visuels les plus proches",
+      "Retirer l’image",
+      "Choisissez une image de moins de 10 MB.",
+      "La recherche a échoué. Réessayez ou choisissez une autre image."
+    ],
+    "shortSets": "Ensembles courts",
+    "other": "Autres articles"
   },
   "DE": {
     "code": "de",
@@ -267,7 +323,21 @@ window.catalogLanguages = {
     "electronics": "Elektronik",
     "articles": "SEO-Artikel",
     "language": "Sprache",
-    "searchHint": "Alle 8,911 Produkte durchsuchen · Name oder Produkt-ID"
+    "searchHint": "Alle 8,911 Produkte durchsuchen · Name oder Produkt-ID",
+    "image": [
+      "Bildsuche",
+      "Wähle ein Foto für die Katalogsuche.",
+      "Bild hierher ziehen oder Datei wählen",
+      "JPG, PNG, WebP oder AVIF. Bis 10 MB.",
+      "Dein Bild bleibt im Browser.",
+      "Alle indexierten Bilder werden durchsucht…",
+      "Ähnlichste Bilder",
+      "Bild entfernen",
+      "Wähle ein Bild unter 10 MB.",
+      "Die Bildersuche ist fehlgeschlagen. Versuche es erneut."
+    ],
+    "shortSets": "Shorts-Sets",
+    "other": "Sonstiges"
   },
   "IT": {
     "code": "it",
@@ -321,7 +391,21 @@ window.catalogLanguages = {
     "electronics": "Elettronica",
     "articles": "Articoli SEO",
     "language": "Lingua",
-    "searchHint": "Cerca tra 8,911 prodotti · nome o ID"
+    "searchHint": "Cerca tra 8,911 prodotti · nome o ID",
+    "image": [
+      "Ricerca per immagini",
+      "Scegli una foto per cercare nel catalogo.",
+      "Trascina qui un’immagine o scegli un file",
+      "JPG, PNG, WebP o AVIF. Fino a 10 MB.",
+      "L’immagine rimane nel browser.",
+      "Ricerca in tutte le immagini indicizzate…",
+      "Corrispondenze visive più vicine",
+      "Rimuovi immagine",
+      "Scegli un’immagine inferiore a 10 MB.",
+      "Ricerca non riuscita. Riprova o scegli un’altra immagine."
+    ],
+    "shortSets": "Completi corti",
+    "other": "Altri articoli"
   },
   "PT": {
     "code": "pt",
@@ -375,7 +459,21 @@ window.catalogLanguages = {
     "electronics": "Eletrônicos",
     "articles": "Artigos SEO",
     "language": "Idioma",
-    "searchHint": "Pesquisar nos 8,911 produtos · nome ou ID do produto"
+    "searchHint": "Pesquisar nos 8,911 produtos · nome ou ID do produto",
+    "image": [
+      "Pesquisa por imagem",
+      "Escolha uma foto para pesquisar no catálogo.",
+      "Larga uma imagem aqui ou escolhe um ficheiro",
+      "JPG, PNG, WebP ou AVIF. Até 10 MB.",
+      "A imagem fica neste navegador.",
+      "A pesquisar todas as imagens indexadas…",
+      "Resultados visualmente mais próximos",
+      "Remover imagem",
+      "Escolha uma imagem menor que 10 MB.",
+      "A pesquisa falhou. Tenta novamente."
+    ],
+    "shortSets": "Conjuntos curtos",
+    "other": "Outros itens"
   },
   "NL": {
     "code": "nl",
@@ -429,7 +527,21 @@ window.catalogLanguages = {
     "electronics": "Elektronica",
     "articles": "SEO-artikelen",
     "language": "Taal",
-    "searchHint": "Alle 8,911 producten doorzoeken · naam of product-ID"
+    "searchHint": "Alle 8,911 producten doorzoeken · naam of product-ID",
+    "image": [
+      "Zoeken op afbeelding",
+      "Kies een foto om in de catalogus te zoeken.",
+      "Sleep een afbeelding hierheen of kies een bestand",
+      "JPG, PNG, WebP of AVIF. Tot 10 MB.",
+      "Je afbeelding blijft in deze browser.",
+      "Alle geïndexeerde afbeeldingen doorzoeken…",
+      "Visueel beste overeenkomsten",
+      "Afbeelding wissen",
+      "Kies een afbeelding kleiner dan 10 MB.",
+      "Zoeken is mislukt. Probeer het opnieuw."
+    ],
+    "shortSets": "Korte sets",
+    "other": "Overige artikelen"
   },
   "PL": {
     "code": "pl",
@@ -483,7 +595,21 @@ window.catalogLanguages = {
     "electronics": "Elektronika",
     "articles": "Artykuły SEO",
     "language": "Język",
-    "searchHint": "Przeszukaj 8,911 produktów · nazwa lub ID produktu"
+    "searchHint": "Przeszukaj 8,911 produktów · nazwa lub ID produktu",
+    "image": [
+      "Wyszukiwanie obrazem",
+      "Wybierz zdjęcie, aby przeszukać katalog.",
+      "Przeciągnij zdjęcie lub wybierz plik",
+      "JPG, PNG, WebP lub AVIF. Do 10 MB.",
+      "Zdjęcie pozostaje w przeglądarce.",
+      "Wyszukiwanie we wszystkich zindeksowanych obrazach…",
+      "Najbliższe dopasowania wizualne",
+      "Usuń zdjęcie",
+      "Wybierz obraz mniejszy niż 10 MB.",
+      "Wyszukiwanie nie powiodło się. Spróbuj ponownie."
+    ],
+    "shortSets": "Krótkie komplety",
+    "other": "Inne produkty"
   },
   "RU": {
     "code": "ru",
@@ -537,7 +663,21 @@ window.catalogLanguages = {
     "electronics": "Электроника",
     "articles": "SEO-статьи",
     "language": "Язык",
-    "searchHint": "Поиск по 8,911 товарам · название или ID"
+    "searchHint": "Поиск по 8,911 товарам · название или ID",
+    "image": [
+      "Поиск по фото",
+      "Выберите фото для поиска в каталоге.",
+      "Выбрать фото →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "Поиск по всем проиндексированным изображениям…",
+      "Самые похожие изображения",
+      "Clear image",
+      "Выберите изображение меньше 10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "Комплекты с шортами",
+    "other": "Другие товары"
   },
   "UK": {
     "code": "uk",
@@ -591,7 +731,21 @@ window.catalogLanguages = {
     "electronics": "Електроніка",
     "articles": "SEO-статті",
     "language": "Мова",
-    "searchHint": "Пошук серед 8,911 товарів · назва чи ID"
+    "searchHint": "Пошук серед 8,911 товарів · назва чи ID",
+    "image": [
+      "Пошук за фото",
+      "Виберіть фото для пошуку в каталозі.",
+      "Вибрати фото →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "Пошук серед усіх проіндексованих зображень…",
+      "Найбільш схожі зображення",
+      "Clear image",
+      "Виберіть зображення менше 10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "Комплекти із шортами",
+    "other": "Інші товари"
   },
   "TR": {
     "code": "tr",
@@ -645,7 +799,21 @@ window.catalogLanguages = {
     "electronics": "Elektronik",
     "articles": "SEO makaleleri",
     "language": "Dil",
-    "searchHint": "8,911 üründe ara · ad veya ürün kimliği"
+    "searchHint": "8,911 üründe ara · ad veya ürün kimliği",
+    "image": [
+      "Görselle arama",
+      "Katalogda aramak için bir fotoğraf seçin.",
+      "Fotoğraf seç →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "İndekslenmiş tüm görseller aranıyor…",
+      "Görsel olarak en yakın eşleşmeler",
+      "Clear image",
+      "10 MB’tan küçük bir görsel seçin.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "Şort takımları",
+    "other": "Diğer ürünler"
   },
   "AR": {
     "code": "ar",
@@ -699,7 +867,21 @@ window.catalogLanguages = {
     "electronics": "إلكترونيات",
     "articles": "مقالات تحسين محركات البحث",
     "language": "اللغة",
-    "searchHint": "ابحث في جميع المنتجات الـ8,911 · الاسم أو معرف المنتج"
+    "searchHint": "ابحث في جميع المنتجات الـ8,911 · الاسم أو معرف المنتج",
+    "image": [
+      "البحث بالصورة",
+      "اختر صورة للبحث في الكتالوج.",
+      "اختر صورة →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "جارٍ البحث في جميع الصور المفهرسة…",
+      "أقرب النتائج بصرياً",
+      "Clear image",
+      "اختر صورة أصغر من 10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "أطقم شورت",
+    "other": "سلع أخرى"
   },
   "HE": {
     "code": "he",
@@ -753,7 +935,21 @@ window.catalogLanguages = {
     "electronics": "אלקטרוניקה",
     "articles": "מאמרי SEO",
     "language": "שפה",
-    "searchHint": "חפשו בכל 8,911 המוצרים · שם או מזהה מוצר"
+    "searchHint": "חפשו בכל 8,911 המוצרים · שם או מזהה מוצר",
+    "image": [
+      "חיפוש תמונות",
+      "בחרו תמונה לחיפוש בקטלוג.",
+      "בחרו תמונה →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "חיפוש בכל התמונות שנוספו לאינדקס…",
+      "התאמות חזותיות קרובות",
+      "Clear image",
+      "בחרו תמונה קטנה מ-10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "סטים קצרים",
+    "other": "פריטים אחרים"
   },
   "JA": {
     "code": "ja",
@@ -807,7 +1003,21 @@ window.catalogLanguages = {
     "electronics": "電子機器",
     "articles": "SEO記事",
     "language": "言語",
-    "searchHint": "全8,911商品を検索 · 名前または商品ID"
+    "searchHint": "全8,911商品を検索 · 名前または商品ID",
+    "image": [
+      "画像検索",
+      "写真を選んでカタログを検索。",
+      "写真を選択 →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "索引済みの全画像を検索中…",
+      "見た目が最も近い商品",
+      "Clear image",
+      "10 MB未満の画像を選択してください。",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "ショートセット",
+    "other": "その他"
   },
   "KO": {
     "code": "ko",
@@ -861,7 +1071,21 @@ window.catalogLanguages = {
     "electronics": "전자제품",
     "articles": "SEO 글",
     "language": "언어",
-    "searchHint": "전체 8,911개 상품 검색 · 이름 또는 상품 ID"
+    "searchHint": "전체 8,911개 상품 검색 · 이름 또는 상품 ID",
+    "image": [
+      "이미지 검색",
+      "사진을 선택하여 목록을 검색하세요.",
+      "사진 선택 →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "색인된 모든 이미지를 검색하는 중…",
+      "외관이 가장 비슷한 상품",
+      "Clear image",
+      "10 MB보다 작은 이미지를 선택하세요.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "반팔·반바지 세트",
+    "other": "기타 상품"
   },
   "VI": {
     "code": "vi",
@@ -915,7 +1139,21 @@ window.catalogLanguages = {
     "electronics": "Điện tử",
     "articles": "Bài viết SEO",
     "language": "Ngôn ngữ",
-    "searchHint": "Tìm cả 8,911 sản phẩm · tên hoặc mã sản phẩm"
+    "searchHint": "Tìm cả 8,911 sản phẩm · tên hoặc mã sản phẩm",
+    "image": [
+      "Tìm bằng ảnh",
+      "Chọn ảnh để tìm trong danh mục.",
+      "Chọn ảnh →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "Đang tìm trong tất cả hình ảnh đã lập chỉ mục…",
+      "Kết quả giống nhất về hình ảnh",
+      "Clear image",
+      "Vui lòng chọn ảnh nhỏ hơn 10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "Bộ quần ngắn",
+    "other": "Sản phẩm khác"
   },
   "TH": {
     "code": "th",
@@ -969,7 +1207,21 @@ window.catalogLanguages = {
     "electronics": "อิเล็กทรอนิกส์",
     "articles": "บทความ SEO",
     "language": "ภาษา",
-    "searchHint": "ค้นหาสินค้าทั้ง 8,911 รายการ · ชื่อหรือรหัสสินค้า"
+    "searchHint": "ค้นหาสินค้าทั้ง 8,911 รายการ · ชื่อหรือรหัสสินค้า",
+    "image": [
+      "ค้นหาด้วยภาพ",
+      "เลือกภาพเพื่อค้นหาในแค็ตตาล็อก",
+      "เลือกภาพ →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "กำลังค้นหารูปภาพที่จัดทำดัชนีทั้งหมด…",
+      "ภาพที่ใกล้เคียงที่สุด",
+      "Clear image",
+      "โปรดเลือกภาพขนาดต่ำกว่า 10 MB",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "ชุดขาสั้น",
+    "other": "สินค้าอื่นๆ"
   },
   "ID": {
     "code": "id",
@@ -1023,7 +1275,21 @@ window.catalogLanguages = {
     "electronics": "Elektronik",
     "articles": "Artikel SEO",
     "language": "Bahasa",
-    "searchHint": "Cari semua 8,911 produk · nama atau ID produk"
+    "searchHint": "Cari semua 8,911 produk · nama atau ID produk",
+    "image": [
+      "Pencarian gambar",
+      "Pilih foto untuk mencari dalam katalog.",
+      "Pilih foto →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "Mencari di semua gambar yang terindeks…",
+      "Kecocokan visual terdekat",
+      "Clear image",
+      "Pilih gambar lebih kecil dari 10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "Set celana pendek",
+    "other": "Barang lainnya"
   },
   "MS": {
     "code": "ms",
@@ -1077,7 +1343,21 @@ window.catalogLanguages = {
     "electronics": "Elektronik",
     "articles": "Artikel SEO",
     "language": "Bahasa",
-    "searchHint": "Cari semua 8,911 produk · nama atau ID produk"
+    "searchHint": "Cari semua 8,911 produk · nama atau ID produk",
+    "image": [
+      "Carian gambar",
+      "Pilih gambar untuk mencari dalam katalog.",
+      "Pilih gambar →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "Mencari semua imej yang diindeks…",
+      "Padanan visual terdekat",
+      "Clear image",
+      "Sila pilih gambar lebih kecil daripada 10 MB.",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "Set seluar pendek",
+    "other": "Barang lain"
   },
   "HI": {
     "code": "hi",
@@ -1131,7 +1411,21 @@ window.catalogLanguages = {
     "electronics": "इलेक्ट्रॉनिक्स",
     "articles": "एसईओ लेख",
     "language": "भाषा",
-    "searchHint": "सभी 8,911 उत्पाद खोजें · नाम या उत्पाद आईडी"
+    "searchHint": "सभी 8,911 उत्पाद खोजें · नाम या उत्पाद आईडी",
+    "image": [
+      "तस्वीर से खोज",
+      "सूची खोजने के लिए तस्वीर चुनें।",
+      "तस्वीर चुनें →",
+      "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+      "Your image stays in this browser.",
+      "इंडेक्स की गई सभी तस्वीरों में खोज जारी है…",
+      "सबसे मिलती-जुलती तस्वीरें",
+      "Clear image",
+      "10 MB से छोटी तस्वीर चुनें।",
+      "Could not search this image. Try another photo or try again."
+    ],
+    "shortSets": "शॉर्ट सेट",
+    "other": "अन्य सामान"
   },
   "SV": {
     "code": "sv",
@@ -1185,6 +1479,20 @@ window.catalogLanguages = {
     "electronics": "Elektronik",
     "articles": "SEO-artiklar",
     "language": "Språk",
-    "searchHint": "Sök bland 8,911 produkter · namn eller produkt-ID"
+    "searchHint": "Sök bland 8,911 produkter · namn eller produkt-ID",
+    "image": [
+      "Bildsökning",
+      "Välj en bild för att söka i katalogen.",
+      "Dra en bild hit eller välj en fil",
+      "JPG, PNG, WebP eller AVIF. Upp till 10 MB.",
+      "Bilden stannar i webbläsaren.",
+      "Söker bland alla indexerade bilder…",
+      "Närmaste visuella träffar",
+      "Ta bort bilden",
+      "Välj en bild som är mindre än 10 MB.",
+      "Sökningen misslyckades. Försök igen."
+    ],
+    "shortSets": "Shortsset",
+    "other": "Övrigt"
   }
 };

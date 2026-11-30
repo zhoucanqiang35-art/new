@@ -1,6 +1,6 @@
 /* Full-page language renderer: every visible string comes from the active locale. */
 (()=>{window.__USFANSSS_LANGUAGE_RENDERER__=true;
-const rawRoute=(location.pathname.split('/').pop()||'index.html').split('?')[0];
+const rawRoute=(location.pathname.replace(/\/+$/, '').split('/').pop()||'index.html').split('?')[0];
 /* The inspection host canonically removes .html from page URLs. Resolve both
    forms before rendering so every independent page receives the locale, not
    only the home page. */
@@ -13,6 +13,7 @@ const route={
   'product':'product.html','product.html':'product.html',
   'seo-articles':'seo-articles.html','seo-articles.html':'seo-articles.html',
   'article-usfans-warehouse-qc':'article-usfans-warehouse-qc.html','article-usfans-warehouse-qc.html':'article-usfans-warehouse-qc.html',
+  'image-search':'image-search.html','image-search.html':'image-search.html',
   'faq':'faq.html','faq.html':'faq.html'
 }[rawRoute]||rawRoute;
 /* English is the first-visit default. After a visitor makes a deliberate
@@ -120,7 +121,7 @@ PT:['Quais marketplaces a USFans indica?','Como funciona o pedido básico?','O q
 NL:['Welke marktplaatsen noemt USFans?','Hoe werkt de basisbestelling?','Wat dekt QC in het magazijn?','Garanderen QC-foto’s kwaliteit?','Is er een retourtermijn?','Wat betekent consolidatie?','Waarom tellen gewicht en volume?','Welke artikelen vragen extra zorg?','Kan deze gids prijs of levertijd beloven?'],
 PL:['Jakie marketplace’y wskazuje USFans?','Jak działa podstawowy proces zamówienia?','Co obejmuje QC w magazynie?','Czy zdjęcia QC gwarantują jakość?','Czy jest termin zwrotu?','Co oznacza konsolidacja?','Dlaczego waga i objętość są ważne?','Które przedmioty wymagają ostrożności?','Czy ten przewodnik może obiecać koszt lub czas?']};
 function header() {
-  const nav = [['index.html',L.nav[0]],['categories.html',L.nav[1]],['product-catalog.html',L.nav[2]],['seo-articles.html',L.nav[3]],['faq.html',L.nav[4]],['https://findspreadsheet.com',L.nav[5]]];
+  const nav = [['index.html',L.nav[0]],['categories.html',L.nav[1]],['product-catalog.html',L.nav[2]],['image-search.html',copy.image[0]],['seo-articles.html',L.nav[3]],['faq.html',L.nav[4]]];
   const activeRoute = {'categories.html':'category.html','product-catalog.html':'product-details.html'};
   return `<header class="rail">
     <a class="logo" href="/?lang=${lang}" aria-label="USFANSSS · ${copy.home}"><img src="/usfans-logo.webp" alt="USFans" width="118"></a>
@@ -134,29 +135,56 @@ function header() {
   </header>`;
 }
 const footer=()=>`<footer class="footer"><p>${L.page.footer}</p><a href="https://findspreadsheet.com">${L.page.continue}</a></footer>`;
-const cicons=['👟','🧥','👕','🧶','👖','👜','⌚','🧢','💍','🎧'];
-function home(){if (guide) return translatedHome(); let h=L.home,i=0,n=()=>h[i++];return `<main><header class="top"><span>${n()}</span><a href="https://findspreadsheet.com">${n()}</a></header><form class="search" id="search"><input id="q" type="search" maxlength="140" placeholder="${(n(),copy.searchHint || copy.placeholder)}" aria-label="${copy.search}"><button>${n()}</button></form><section class="head"><h1>${n()}</h1><p>${n()}</p></section><div class="filters">${[n(),n(),n(),n(),n(),n()].map(x=>`<button>${x}</button>`).join('')}</div><section class="feature"><div class="feature-image"><img src="/catalogue-cover.webp" alt="${words.catalogue}"></div><div class="feature-copy"><span class="tag">${n()}</span><h2>${n()}</h2><p>${n()}</p><a class="text-link" href="https://findspreadsheet.com">${n()}</a></div></section><section class="section"><div class="rowhead"><h2>${n()}</h2><span>${n()}</span></div><div class="home-cards">${[[n(),n(),n(),n(),'product-catalog.html'],[n(),n(),n(),n(),'seo-articles.html'],[n(),n(),n(),n(),'faq.html'],[n(),n(),n(),n(),'https://findspreadsheet.com']].map(a=>`<a class="home-card" href="${a[4]}"><span class="tag">${a[0]}</span><strong>${a[1]}</strong><p>${a[2]}</p><span class="text-link">${a[3]}</span></a>`).join('')}</div></section><section class="section"><div class="rowhead"><h2>${n()}</h2><span>${n()}</span></div><div class="catalogue">${L.cats.map((x,j)=>`<a class="tile" href="${url(['Sneakers','Outerwear','T-Shirts','Hoodies','Pants + Shorts','Bags','Watches','Headwear','Accessories','Electronics'][j])}"><span class="tag">${words.find}</span><i>${cicons[j]}</i><b>${x}</b><small>${words.browse}</small></a>`).join('')}</div></section><section class="section"><div class="rowhead"><h2>${n()}</h2><span>${n()}</span></div><div class="editorial">${[[n(),n(),n()],[n(),n(),n()],[n(),n(),n()]].map(a=>`<article class="story"><span class="tag">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p></article>`).join('')}</div></section><section class="section"><div class="rowhead"><h2>${n()}</h2><span>${n()}</span></div><div class="checklist">${[[n(),n()],[n(),n()],[n(),n()],[n(),n()]].map(a=>`<article class="check"><b>${a[0]}</b><p>${a[1]}</p></article>`).join('')}</div></section>${reading()}${footer()}</main>`}
-function translatedHome() {
-  const navigation = [
-    [browseUrl(),copy.product,copy.ctaIntro],
-    ['/seo-articles',copy.articles,guide.guide],
-    ['/faq',copy.faq,copy.faqTitle],
-    ['https://findspreadsheet.com',copy.source,guide.independent],
+const categoryIcons = ['sneakers','outerwear','t-shirts','hoodies','pants-shorts',
+  'bags','watches','headwear','accessories','electronics'];
+function homeSearch(placeholder, label) {
+  return `<form class="search home-search-region" id="search" action="/product-catalog" method="get">
+    <input id="q" name="q" type="search" maxlength="140" placeholder="${placeholder}" aria-label="${copy.search}">
+    <input type="hidden" name="lang" value="${lang}"><button>${label}</button>
+  </form>`;
+}
+
+function homeShortcuts() {
+  const links = [
+    [browseUrl(), L.nav[2]],
+    ['/seo-articles', L.nav[3]],
+    ['/faq', L.nav[4]],
+    ['https://findspreadsheet.com', copy.source],
   ];
+  return `<div class="home-shortcuts">${links.map(([href, label]) =>
+    `<a href="${href}">${label}</a>`).join('')}</div>`;
+}
+
+function home() {
+  if (guide) return translatedHome();
+  const h = L.home;
   return `<main>
-    <form class="search" id="search"><input id="q" type="search" maxlength="140" placeholder="${copy.searchHint || copy.placeholder}" aria-label="${copy.search}"><button>${copy.search}</button></form>
-    <section class="head"><h1>${copy.hero}</h1><p>${copy.intro}</p></section>
-    <div class="filters">${[copy.browseAll,copy.hoodies,copy.shoes,guide.categories[0],copy.jackets,copy.accessories].map(label=>`<button>${label}</button>`).join('')}</div>
-    <section class="feature"><div class="feature-image"><img src="/catalogue-cover.webp" alt="${copy.categories}"></div><div class="feature-copy"><h2>${copy.service}</h2><p>${copy.ctaIntro}</p><a class="text-link" href="${browseUrl()}">${copy.browse}</a></div></section>
-    <section class="section"><div class="home-cards">${navigation.map(([href,label,text])=>`<a class="home-card" href="${href}"><strong>${label}</strong><p>${text}</p></a>`).join('')}</div></section>
-    <section class="section"><div class="rowhead"><h2>${copy.categories}</h2></div><div class="catalogue">${categoryCards()}</div></section>
-    <section class="section"><div class="rowhead"><h2>${guide.guide}</h2></div><div class="checklist">${guide.topics.map(([heading,text])=>`<article class="check"><b>${heading}</b><p>${text}</p></article>`).join('')}</div></section>
-    ${reading()}${footer()}
+    <section class="head"><h1>${h[4]}</h1><p>${h[5]}</p></section>
+    <div class="filters">${h.slice(6,12).map(label=>`<button>${label}</button>`).join('')}</div>
+    ${homeSearch(copy.searchHint || h[2],h[3])}
+    ${homeShortcuts()}
+    <section class="section"><div class="rowhead"><h2>${h[34]}</h2><span>${h[35]}</span></div><div class="catalogue">${categoryCards(true)}</div></section>
+    ${window.usfansBuyingGuide(lang,copy)}${reading()}${footer()}
   </main>`;
 }
-function reading(){let f=L.faq||locales.EN.faq;return `<section class="section home-reading"><div class="rowhead"><h2>${L.nav[3]}</h2><span>${L.page.seo}</span></div><article class="home-article"><span class="tag">${L.page.seo}</span><h3>${articleMeta.title||L.page.read}</h3><p>${(guide ? guide.topics[1][1] : (long[lang]||locales.EN.article.paras)[0])}</p><a class="text-link" href="article-usfans-warehouse-qc.html">${words.read}</a></article></section><section class="section home-faq"><div class="rowhead"><h2>${L.nav[4]}</h2></div><div class="home-faq-list">${f.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div><a class="home-faq-link" href="faq.html">${L.nav[4]} →</a></section>`}
+
+function translatedHome() {
+  return `<main>
+    <section class="head"><h1>${copy.hero}</h1><p>${copy.intro}</p></section>
+    <div class="filters">${[copy.browseAll,copy.hoodies,copy.shoes,guide.categories[0],copy.jackets,copy.accessories].map(label=>`<button>${label}</button>`).join('')}</div>
+    ${homeSearch(copy.searchHint || copy.placeholder,copy.search)}
+    ${homeShortcuts()}
+    <section class="section"><div class="rowhead"><h2>${copy.categories}</h2></div><div class="catalogue">${categoryCards(true)}</div></section>
+    ${window.usfansBuyingGuide(lang,copy)}${reading()}${footer()}
+  </main>`;
+}
+function reading(){return `<section class="section home-reading"><div class="rowhead"><h2>${L.nav[3]}</h2><span>${L.page.seo}</span></div><article class="home-article"><span class="tag">${L.page.seo}</span><h3>${articleMeta.title||L.page.read}</h3><p>${(guide ? guide.topics[1][1] : (long[lang]||locales.EN.article.paras)[0])}</p><a class="text-link" href="article-usfans-warehouse-qc.html">${words.read}</a></article></section>${homeFaq()}`}
+function homeFaq() {
+  if (window.usfansFaq.supports(lang)) return window.usfansFaq.home(lang);
+  return `<section class="section home-faq"><div class="rowhead"><h2>${L.nav[4]}</h2></div><div class="home-faq-list">${L.faq.map(([question,answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}</div><a class="home-faq-link" href="faq.html">${L.nav[4]}</a></section>`;
+}
 const sourceCats=['Sneakers','Outerwear','T-Shirts','Hoodies','Pants + Shorts','Bags','Watches','Headwear','Accessories','Electronics'];
-function categoryCards(){return L.cats.map((x,j)=>`<a class="category-tile category-tile--reference" href="${url(sourceCats[j])}"><span>${words.find}</span><i aria-hidden="true">${cicons[j]}</i><b>${x}</b><small>${words.browse}</small></a>`).join('')}
+function categoryCards(onHome=false){return L.cats.map((x,j)=>`<a class="${onHome ? 'tile' : 'category-tile category-tile--reference'}" href="${url(sourceCats[j])}"><span>${words.find}</span><img class="category-icon" src="/category-icons/${categoryIcons[j]}.png?v=color" width="32" height="32" alt=""><b>${x}</b><small>${words.browse}</small></a>`).join('')}
 function category(){return `<main class="page"><span class="eyebrow">${L.page.category}</span><h1>${L.page.all}</h1><div id="category-grid" class="category-grid">${categoryCards()}</div></main>`}
 function products() {
   return `<main class="page catalog-page"><h1>${copy.browse.replace(/\s*[→↗]$/,'')}</h1><div data-live-catalog></div></main>`;
@@ -184,14 +212,18 @@ function article(){
   let a=locales.EN.article,m=articleMeta,source=completeArticle[lang]||a.paras,p=articleParagraphs(source),heads=articleHeads.length?articleHeads:(a.heads||Array(7).fill(L.page.seo)),headAt=[2,4,6,8,10,12],headIndex=0;
   return `<main class="page article-page"><span class="eyebrow">${m.eyebrow||L.page.seo}</span><h1>${m.title||L.page.read}</h1><p class="article-intro">${m.intro||L.page.read}</p><article class="article-body">${p.map((x,j)=>`${headAt.includes(j)?`<h2>${heads[Math.min(headIndex++,heads.length-1)]}</h2>`:''}<p>${x}</p>`).join('')}</article></main>`
 }
-function faq(){let f=L.faq||locales.EN.faq;return `<main class="page"><span class="eyebrow">${L.page.faq}</span><h1>${L.page.answers}</h1><section class="faq">${f.map((x,j)=>`<details ${j===0?'open':''}><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</section></main>`}
+function faq() {
+  if (window.usfansFaq.supports(lang)) return window.usfansFaq.main(lang);
+  return `<main class="page faq-page"><h1>${L.nav[4]}</h1><section class="faq">${L.faq.map(([question,answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}</section>
+    <p class="faq-source"><a lang="en" href="/faq?lang=EN">Detailed English FAQ</a> · <a lang="zh-CN" href="/faq?lang=ZH-CN">简体中文详细 FAQ</a></p></main>`;
+}
 function completeFaq(){if(L.faq)return; const prefix={DE:['Ist USFANSSS eine offizielle USFans-Seite?','Nein. USFANSSS ist ein unabhängiger Rechercheführer. Für Konto, Zahlung, Bestellung und Regeln nutze offizielle Kanäle.'],FR:['USFANSSS est-il un site officiel USFans ?','Non. USFANSSS est un guide indépendant. Pour compte, paiement, commande et règles, utilisez les canaux officiels.'],ES:['¿USFANSSS es una web oficial de USFans?','No. USFANSSS es una guía independiente. Para cuenta, pagos, pedidos y normas usa canales oficiales.'],IT:['USFANSSS è un sito ufficiale USFans?','No. USFANSSS è una guida indipendente. Per conto, pagamenti, ordini e regole usa i canali ufficiali.'],PT:['USFANSSS é um site oficial da USFans?','Não. USFANSSS é um guia independente. Para conta, pagamento, pedidos e regras use canais oficiais.'],NL:['Is USFANSSS een officiële USFans-site?','Nee. USFANSSS is een onafhankelijke gids. Gebruik officiële kanalen voor account, betaling, orders en regels.'],PL:['Czy USFANSSS jest oficjalną stroną USFans?','Nie. USFANSSS jest niezależnym przewodnikiem. W sprawach konta, płatności, zamówień i zasad używaj oficjalnych kanałów.']}[lang];if(prefix){L.faq=[prefix,...faqQuestions[lang].map((q,i)=>[q,long[lang][Math.min(i,long[lang].length-1)]])];}}
 completeFaq();
 document.documentElement.lang = copy.code;
 document.documentElement.dir = copy.dir;
-const seoTitle = route==='article-usfans-warehouse-qc.html' ? articleMeta.title.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim() : route==='index.html' ? 'USFans Spreadsheet | '+L.nav[1]+' & '+L.nav[3] : route==='faq.html' ? L.nav[4]+' — USFans QC & Shipping' : route==='seo-articles.html' ? L.nav[3]+' — USFans QC & Shipping' : route==='category.html' ? L.nav[1]+' — USFans Spreadsheet' : route==='product-details.html'||route==='product.html' ? L.nav[2]+' — USFans Spreadsheet' : L.nav[0];
+const seoTitle = route==='image-search.html' ? copy.image[0] : route==='article-usfans-warehouse-qc.html' ? articleMeta.title.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim() : route==='index.html' ? 'USFans Spreadsheet | '+L.nav[1]+' & '+L.nav[3] : route==='faq.html' ? L.nav[4]+' — USFans QC & Shipping' : route==='seo-articles.html' ? L.nav[3]+' — USFans QC & Shipping' : route==='category.html' ? L.nav[1]+' — USFans Spreadsheet' : route==='product-details.html'||route==='product.html' ? L.nav[2]+' — USFans Spreadsheet' : L.nav[0];
 document.title=seoTitle+' | USFANSSS';
-const canonicalPath={'index.html':'/','category.html':'/categories','product-details.html':'/product-catalog','seo-articles.html':'/seo-articles','article-usfans-warehouse-qc.html':'/article-usfans-warehouse-qc','faq.html':'/faq'}[route];
+const canonicalPath={'index.html':'/','category.html':'/categories','product-details.html':'/product-catalog','image-search.html':'/image-search','seo-articles.html':'/seo-articles','article-usfans-warehouse-qc.html':'/article-usfans-warehouse-qc','faq.html':'/faq'}[route];
 if(canonicalPath){
   const address=code=>'https://usfanssss.com'+canonicalPath+(code==='EN'?'':'?lang='+code);
   const canonical=document.createElement('link');canonical.rel='canonical';canonical.href=address(lang);document.head.append(canonical);
@@ -206,10 +238,15 @@ function renderLocalizedPage(){
     if(homeHeader)homeHeader.outerHTML=header();
   }
   const main=document.querySelector('main');
-  if(main)main.outerHTML=route==='index.html'?home():route==='category.html'?category():route==='product-details.html'?products():route==='product.html'?product():route==='seo-articles.html'?seo():route==='article-usfans-warehouse-qc.html'?article():route==='faq.html'?faq():main.outerHTML;
+  const initialSearch = route==='index.html' ? main?.querySelector('#q') : null;
+  const draftQuery = initialSearch?.value || '';
+  const searchFocused = initialSearch && document.activeElement === initialSearch;
+  if(main)main.outerHTML=route==='index.html'?home():route==='category.html'?category():route==='product-details.html'?products():route==='product.html'?product():route==='image-search.html'?'<main class="page catalog-page" data-image-search></main>':route==='seo-articles.html'?seo():route==='article-usfans-warehouse-qc.html'?article():route==='faq.html'?faq():main.outerHTML;
   if(route==='index.html'){
-    if(!document.querySelector('link[href="home.css"]')){let css=document.createElement('link');css.rel='stylesheet';css.href='home.css';document.head.append(css)}
-    document.querySelector('#search').onsubmit=e=>{e.preventDefault();location.assign(browseUrl({q:document.querySelector('#q').value.trim()}))};
+    if(!document.querySelector('link[href^="home.css"]')){let css=document.createElement('link');css.rel='stylesheet';css.href='home.css';document.head.append(css)}
+    const search = document.querySelector('#q');
+    if (draftQuery) search.value = draftQuery;
+    if (searchFocused) search.focus({preventScroll:true});
     const edits = [{},{category:'hoodies-sweaters'},{category:'shoes'},{q:'Bags'},{category:'jackets'},{category:'accessories'}];
     document.querySelectorAll('.filters button').forEach((button,index) => {
       button.onclick = () => location.assign(browseUrl(edits[index]));
@@ -219,13 +256,15 @@ function renderLocalizedPage(){
 /* Every document loads this at the end of its body. One complete render avoids
    a later event replacing a translated independent page with its static copy. */
 renderLocalizedPage();
-window.usfansCatalog.init(lang);
+window.usfansCatalog.init(lang, {bags:L.cats[5], watches:L.cats[6]});
 /* Cloudflare serves extensionless pages; link to those directly to avoid a redirect. */
 const aliases = {'/index.html':'/','/category.html':'/categories','/categories.html':'/categories',
-  '/product-details.html':'/product-catalog','/product-catalog.html':'/product-catalog','/product.html':'/product',
+  '/product-details.html':'/product-catalog','/product-catalog.html':'/product-catalog','/product.html':'/product','/image-search.html':'/image-search',
   '/seo-articles.html':'/seo-articles','/article-usfans-warehouse-qc.html':'/article-usfans-warehouse-qc','/faq.html':'/faq'};
 document.querySelectorAll('a[href]').forEach(link => {
-  const next = new URL(link.getAttribute('href'), location.href);
+  const href = link.getAttribute('href');
+  if (href.startsWith('#')) return;
+  const next = new URL(href, /^[?#]/.test(href) ? location.href : location.origin);
   if (next.origin !== location.origin || link.hasAttribute('data-l')) return;
   next.pathname = aliases[next.pathname] || next.pathname;
   if (!next.searchParams.has('lang')) next.searchParams.set('lang', lang);

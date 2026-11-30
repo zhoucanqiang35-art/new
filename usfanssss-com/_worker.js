@@ -1,6 +1,12 @@
+import {parseOfficialOptions} from './official-product.js';
+
 const main = 'https://findspreadsheet.com';
 const official = 'https://www.usfans.com';
-const categoryNames = new Set(['shoes', 'jackets', 't-shirts', 'hoodies-sweaters', 'pants-shorts', 'headwear', 'accessories', 'electronics']);
+const categoryNames = new Set(['shoes', 'jackets', 't-shirts', 'hoodies-sweaters', 'pants-shorts', 'headwear', 'accessories', 'electronics', 'jersey', 'ShortSets', 'other-stuff']);
+const specialtyCategories = new Map([
+  ['bags', /\b(?:bags?|backpacks?|totes?|crossbod(?:y|ies)|handbags?|satchels?|rucksacks?)\b/i],
+  ['watches', /\b(?:watches|watch|wristwatches?|timepieces?)\b/i],
+]);
 let catalogPromise;
 const json = (data, status = 200, seconds = 0) => Response.json(data, {
   status, headers: {'Cache-Control': seconds ? 'public, max-age=' + seconds : 'no-store'},
@@ -23,8 +29,8 @@ function getCatalog(env, url) {
 async function upstream(url, ttl = 300) {
   const response = await fetch(url, {
     headers: {Accept: 'application/json', Language: 'en', Currency: 'USD'},
-    signal: AbortSignal.timeout(5500),
-    cf: {cacheEverything: true, cacheTtlByStatus: {'200-299': ttl, '400-599': 0}},
+    signal: AbortSignal.timeout(4300),
+    ...(ttl ? {cf: {cacheEverything: true, cacheTtlByStatus: {'200-299': ttl, '400-599': 0}}} : {cache:'no-store'}),
   });
   if (!response.ok) throw new Error('Upstream unavailable');
   return response.json();
@@ -49,19 +55,34 @@ function purchaseLink(candidate, itemId) {
   return /^\d{6,16}$/.test(itemId || '') ? ['3', itemId] : [];
 }
 
+const officialFixtures = new Set(['7528003957', '7872202082', '7857789312']);
+
 async function officialProduct(channel, itemId, env, url) {
   if (!itemId) return null;
-  try {
-    const params = new URLSearchParams({channel, goodsId: itemId});
-    const data = (await upstream(official + '/api/goods/info?' + params)).data;
-    if (String(data?.goodsId) !== itemId || (data.channel != null && String(data.channel) !== channel)) throw new Error('Product identity mismatch');
-    return data;
-  } catch {
-    if (channel === '3' && itemId === '7528003957') {
-      return (await asset(env, url, 'usfans-7528003957.json')).data;
-    }
-    return null;
+  const path = '/api/goods/info?' + new URLSearchParams({channel, goodsId: itemId});
+  const matched = data => String(data?.goodsId) === itemId && (data.channel == null || String(data.channel) === channel);
+  for (const origin of [official, 'https://usfans.com']) {
+    try {
+      const data = (await upstream(origin + path)).data;
+      if (matched(data) && (data.properties?.length || !officialFixtures.has(itemId))) return data;
+    } catch {}
   }
+  if (channel === '3' && officialFixtures.has(itemId)) {
+    const saved = (await asset(env, url, 'usfans-' + itemId + '.json')).data;
+    if (matched(saved)) return saved;
+  }
+  return null;
+}
+
+async function listingPurchase(record) {
+  if (!record?.source || record.item) return '';
+  try {
+    const response = await fetch(new URL(record.source, main), {signal: AbortSignal.timeout(2500)});
+    if (!response.ok) return '';
+    const html = await response.text();
+    if (!html.includes('data-cart-id="' + record.id + '"')) return '';
+    return html.match(/https:\/\/(?:www\.)?usfans\.com\/product\/\d{1,2}\/\d{6,16}(?=["'?#/])/i)?.[0] || '';
+  } catch { return ''; }
 }
 
 function catalogRow([id, item, title, source, image, cny, usd]) {
@@ -71,12 +92,14 @@ function catalogRow([id, item, title, source, image, cny, usd]) {
 async function search(url, env) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 140);
   const category = url.searchParams.get('category') || '';
-  if (category && !categoryNames.has(category)) return json({error: 'category'}, 404);
+  if (category && !categoryNames.has(category) && !specialtyCategories.has(category)) return json({error: 'category'}, 404);
   const item = query.match(/(?:itemID=|\/product\/\d+\/)(\d{6,16})/i)?.[1]
     || (/^\d{6,16}$/.test(query) ? query : '');
   const terms = (item || query).toLowerCase().split(/\s+/).filter(Boolean);
   const rows = (await getCatalog(env, url)).filter(([id, number, title, source]) => {
-    if (category && !source.startsWith('/' + category + '/')) return false;
+    if (specialtyCategories.has(category)) {
+      if (!specialtyCategories.get(category).test([title, source.replace(/-/g, ' ')].join(' '))) return false;
+    } else if (category && !source.startsWith('/' + category + '/')) return false;
     const haystack = [title, source.replace(/-/g, ' '), id, number].join(' ').toLowerCase();
     return terms.every(term => haystack.includes(term));
   });
@@ -99,7 +122,7 @@ async function product(url, env) {
   if (!/^\d{1,16}$/.test(id)) return json({error: 'product'}, 404);
   const row = (await getCatalog(env, url)).find(record => record[0] === id || record[1] === id);
   const record = row ? catalogRow(row) : null;
-  const [channel, item] = purchaseLink(null, record ? record.item : id);
+  const [channel, item] = purchaseLink(await listingPurchase(record), record ? record.item : id);
   const [data, pack, backup] = await Promise.all([
     officialProduct(channel, item, env, url),
     record ? asset(env, url, 'details-' + (Number(record.id) % 16) + '.json').catch(() => ({})) : {},
@@ -107,25 +130,11 @@ async function product(url, env) {
   ]);
   const listingPhotos = pack[record?.id]?.[1] || [];
   if (!record && !data) return json({error: 'product'}, 404);
-  const officialOptions = (data?.properties || []).filter(group => group.valuesList?.length).map(group => ({
-    name: group.propNameEn || group.propName,
-    localName: group.propName,
-    values: group.valuesList.map(value => ({
-      id: String(value.valueId),
-      name: value.valueNameEn || value.valueName,
-      localName: value.valueName,
-      image: photo(value.picUrl, official),
-    })),
-  }));
+  const {options: officialOptions, skus} = parseOfficialOptions(data);
   const backupGroups = [['Style', backup?.styles], ['Size', backup?.sizes?.map(size => [size, ''])]];
   const options = officialOptions.length ? officialOptions : backupGroups.filter(([, values]) => values?.length).map(([name,values]) => ({
     name,
     values: values.map(([name, image], index) => ({id: String(index), name, image: photo(image)})),
-  }));
-  const skus = (data?.skuList || []).filter(sku => sku.stock !== 0).map(sku => ({
-    values: (sku.valueIds || []).map(value => String(value).split(':').at(-1)),
-    usd: price(sku.convertedDiscountPrice) || price(sku.convertedPrice),
-    cny: price(sku.discountPrice) || price(sku.price),
   }));
   const prices = skus.map(sku => sku.usd).filter(Boolean);
   const gallery = photos(data?.images?.length ? data.images : backup?.gallery?.length ? backup.gallery : [...listingPhotos, record?.image]);
@@ -133,7 +142,7 @@ async function product(url, env) {
   const detail = photos(descriptionPhotos.length ? descriptionPhotos : listingPhotos.length ? listingPhotos : gallery).slice(0, 32);
   return json({
     id: record?.id || item, item, channel, source: record?.source, title: record?.title || data.titleEn || data.title,
-    originalTitle: data?.title, gallery, detail, options, skus,
+    originalTitle: data?.title, gallery, detail, options, skus, officialOptions: officialOptions.length > 0,
     usd: prices.length ? Math.min(...prices) : price(data?.convertedPrice) || null,
     range: prices.length ? Math.min(...prices) !== Math.max(...prices) : false,
     cny: record?.cny || price(data?.price),
@@ -142,19 +151,51 @@ async function product(url, env) {
   }, 200, 120);
 }
 
-async function qc(url) {
+function qcGroup(label) {
+  return label.split(/[;；]/).map(part => part.trim())
+    .flatMap(part => {
+      const match = part.match(/^(sku|style|colou?r|size|款式|颜色|尺码|尺寸)(?:[:：]\s*|\s+)([^|]+)$/i);
+      return match ? [match[1] + ': ' + match[2].trim()] : [];
+    }).join(' · ');
+}
+
+async function qc(url, env) {
   const id = url.searchParams.get('item') || '';
   if (!/^\d{6,16}$/.test(id)) return json({error: 'product'}, 404);
-  let data;
   try {
-    data = await upstream(main + '/qcradar-qc.php?item=' + id, 120);
+    const refresh = url.searchParams.get('refresh') === '1';
+    const data = await upstream(main + '/qcradar-qc.php?item=' + id, refresh ? 0 : 120);
     if (String(data.itemId) !== id || data.platform !== 'weidian') throw new Error('QC item mismatch');
     if (data.status === 'ready') {
-      const images = photos((data.images || []).filter(image => !image.isVideo && !image.mimeType?.startsWith('video/')).map(image => image.display));
-      if (images.length) return json({images, status: 'ready'}, 200, 120);
+      const manifest = await asset(env, url, 'qc-thumbnails.json').catch(() => ({}));
+      const thumbnails = new Set(manifest[id] || []);
+      const seen = new Set();
+      const entries = [];
+      for (const record of data.images || []) {
+        if (record.isVideo || record.mimeType?.startsWith('video/')) continue;
+        const image = photo(record.display);
+        const key = typeof record.mediaId === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(record.mediaId)
+          ? record.mediaId : '';
+        if (!image || seen.has(image) || (key && seen.has(key))) continue;
+        seen.add(image);
+        if (key) seen.add(key);
+        const label = typeof record.skuLabel === 'string' ? record.skuLabel.slice(0, 200) : '';
+        entries.push({
+          id: key || String(entries.length),
+          image,
+          thumbnail: key && thumbnails.has(key) ? '/qc-thumbnails/' + id + '/' + key + '.webp' : '',
+          group: qcGroup(label),
+          takenAt: typeof record.takenAt === 'string' ? record.takenAt.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || '' : '',
+        });
+      }
+      if (entries.length) return json({images: entries.map(entry => entry.image), entries, status: 'ready'}, 200, refresh ? 0 : 120);
     }
-  } catch { data = null; }
-  return json({images: [], status: data?.status || 'unavailable'});
+    const status = data.status === 'none' ? 'none'
+      : data.status === 'pending' || data.mirrorPending ? 'pending' : 'unavailable';
+    return json({images: [], entries: [], status});
+  } catch {
+    return json({images: [], entries: [], status: 'unavailable'});
+  }
 }
 
 async function rates(url, env) {
