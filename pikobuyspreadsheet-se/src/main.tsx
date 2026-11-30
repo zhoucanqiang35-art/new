@@ -155,7 +155,7 @@ function Header({ locale, path }: { locale: string; path: string }) {
 
   return <header className="site-header">
     <a className="brand" href={localPath(locale)}><img src="/pikobuy-logo.webp" alt="PikoBuy"/><span>Spreadsheet</span></a>
-    <nav aria-label={t.nav[0]}>{routes.map((route, i) => <a key={route}
+    <nav aria-label={t.nav[0]}>{routes.map((route, i) => route === "categories" ? null : <a key={route}
       aria-current={path === route ? "page" : undefined} href={localPath(locale, route)}>{t.nav[i]}</a>)}</nav>
     <div className="settings">
       <details className="settings-menu" onToggle={closeOtherMenus}>

@@ -86,3 +86,33 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .buy-step figcaption{margin-top:7px;font-size:14px}
 @media(max-width:1050px){.site-header{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 16px;gap:7px}.site-header nav{order:3;width:100%;margin:0;padding:5px 0}.site-header .brand{font-size:14px}}
 @media(max-width:720px){.main-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.article-grid,.listing-columns,.guide-index{grid-template-columns:1fr}.listing-columns{gap:10px}.listing-gallery,.listing-order,.listing-photos{padding:10px}.site-header .brand span{display:none}.site-header .brand img{max-width:100px;height:auto}.settings-grid{position:fixed;left:auto;right:12px;top:52px;width:min(252px,calc(100vw - 25px))}.join{max-width:120px;text-overflow:ellipsis;overflow:hidden}.main-catalog-search select{max-width:100%}.main-catalog-pagination{width:auto}.hero{margin-top:12px}}
+
+.catalog-category-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  max-width: 100%;
+  margin: 0 0 10px;
+  padding: 3px 3px 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.catalog-category-row a {
+  flex: 0 0 auto;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.catalog-category-row a[aria-current="page"] {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.buy-step .guide-marker {
+  width: clamp(21px, 5vw, 32px);
+  height: clamp(21px, 5vw, 32px);
+  font-size: clamp(15px, 3vw, 21px);
+}

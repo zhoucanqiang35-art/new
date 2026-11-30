@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Price } from "./currency";
 import { mainSite } from "./data";
@@ -16,6 +16,17 @@ const pageSize = 24;
 type DetailRow = [row: CatalogRow, photos: string[]];
 const catalogFile = "/data/main-catalog/index.json";
 
+const allCategoriesLabel: Record<string, string> = {
+  en: "All categories", de: "Alle Kategorien", fr: "Toutes les catégories",
+  es: "Todas las categorías", it: "Tutte le categorie", nl: "Alle categorieën",
+  pl: "Wszystkie kategorie", pt: "Todas as categorias", sv: "Alla kategorier",
+  da: "Alle kategorier", nb: "Alle kategorier", fi: "Kaikki tuoteryhmät",
+  cs: "Všechny kategorie", ro: "Toate categoriile", hu: "Minden kategória",
+  el: "Όλες οι κατηγορίες", bg: "Всички категории", hr: "Sve kategorije",
+  sk: "Všetky kategórie", sl: "Vse kategorije", et: "Kõik kategooriad",
+  lt: "Visos kategorijos",
+};
+
 async function fetchJson<T>(path: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(path, { signal });
   if (!response.ok) throw new Error(`Catalog request returned ${response.status}`);
@@ -25,12 +36,22 @@ async function fetchJson<T>(path: string, signal: AbortSignal): Promise<T> {
 export function MainCatalog({ locale }: { locale: string }) {
   const params = new URLSearchParams(location.search);
   const initialQuery = (params.get("q") ?? "").trim().slice(0, 200);
-  const category = params.get("category") ?? "";
+  const requestedCategory = params.get("category") ?? "";
+  const category = requestedCategory === "bags" || catalogCategories.some(slug => slug === requestedCategory)
+    ? requestedCategory : "";
   const requestedPage = Math.max(1, Math.trunc(Number(params.get("page")) || 1));
   const [rows, setRows] = useState<CatalogRow[] | null>(null);
   const [failed, setFailed] = useState(false);
   const t = getCopy(locale), e = getExtra(locale), l = getLocalizedContent(locale);
   const number = new Intl.NumberFormat(locale);
+  const categoryRow = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const row = categoryRow.current;
+    const selected = row?.querySelector('[aria-current="page"]');
+    if (!row || !selected || !category) return;
+    const overflow = selected.getBoundingClientRect().right - row.getBoundingClientRect().right;
+    if (overflow > 0) row.scrollLeft += overflow + 6;
+  }, [category]);
   useEffect(() => {
     const controller = new AbortController();
     fetchJson<CatalogRow[]>(catalogFile, controller.signal).then(setRows).catch(() => {
@@ -43,20 +64,20 @@ export function MainCatalog({ locale }: { locale: string }) {
   const pages = Math.max(1, Math.ceil(matching.length / pageSize));
   const page = Math.min(requestedPage, pages);
   const items = matching.slice((page - 1) * pageSize, page * pageSize);
-  const activeCategory = category === "bags" || catalogCategories.includes(category as typeof catalogCategories[number]) ? category : "";
-  const categoryOptions = catalogCategories.flatMap((slug, index) => (
-    index === 0 ? [] : [{ slug, label: l.categories[index] }]
-  ));
+  const categoryOptions = [
+    { slug: "", label: allCategoriesLabel[locale.split("-")[0]] ?? allCategoriesLabel.en },
+    ...catalogCategories.flatMap((slug, index) => index === 1 ? [] : [{ slug, label: l.categories[index] }]),
+  ];
+  if (category === "bags") categoryOptions.push({ slug: "bags", label: l.categories[8] });
 
   return <div className="main-catalog">
-    <form key={`${initialQuery}:${activeCategory}`} action={catalogHref(locale)} method="get" className="main-catalog-search">
+    <nav className="catalog-category-row" aria-label={e.categories} ref={categoryRow}>
+      {categoryOptions.map(({ slug, label }) => <a key={slug} href={catalogHref(locale, slug, initialQuery)}
+        aria-current={slug === category ? "page" : undefined}>{label}</a>)}
+    </nav>
+    <form key={`${initialQuery}:${category}`} action={catalogHref(locale)} method="get" className="main-catalog-search">
       <input type="search" name="q" maxLength={200} defaultValue={initialQuery} placeholder={t.searchPlaceholder} aria-label={e.searchButton}/>
-      <select name="category" defaultValue={activeCategory} aria-label={e.categories}
-        onChange={event => window.location.assign(catalogHref(locale, event.currentTarget.value, initialQuery))}>
-        <option value="">{e.categories}</option>
-        {activeCategory === "bags" && <option value="bags">{l.categories[8]}</option>}
-        {categoryOptions.map(({ slug, label }) => <option key={slug} value={slug}>{label}</option>)}
-      </select>
+      {category && <input type="hidden" name="category" value={category}/>}
       <button type="submit">{e.searchButton}</button>
     </form>
     {failed ? <p role="status"><a href={catalogHref(locale, category, initialQuery)}>↻ {e.viewPage}</a></p> :

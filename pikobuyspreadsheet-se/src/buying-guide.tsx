@@ -1,6 +1,8 @@
 import { getCopy, getExtra, localPath } from "./i18n";
 import { getLocalizedFaq, getLocalizedContent } from "./localized-content";
 import { getShippingCopy } from "./shipping-copy";
+import { imageSearchCopy } from "./image-search-copy";
+import { getProductDetailCopy } from "./product-detail-copy";
 
 const officialGuide = "https://www.pikobuy.com/guide";
 const estimator = "https://www.pikobuy.com/shipping-cost";
@@ -30,8 +32,9 @@ const steps: Record<string, string> = {
   lt: "Raskite prekę kataloge|Patikrinkite skelbimą ir atverkite PikoBuy|Pasirinkite variantą ir sumokėkite už prekę|Peržiūrėkite sandėlio patikrą|Įvertinkite siuntimą į savo šalį|Pateikite siuntos užsakymą ir sumokėkite|Sekite pristatymą",
 };
 
-const figures = [
-  ["official-step-1.jpg", [[85, 59]]], ["official-step-2.jpg", [[47, 53]]],
+type Markers = readonly (readonly [number, number])[];
+
+const officialFigures = [
   ["official-step-3.jpg", [[49, 20], [26, 69]]],
   ["official-step-4.jpg", [[47, 85]]],
   ["official-estimator.jpg", [[94, 27], [94, 49], [22, 71]]],
@@ -59,28 +62,50 @@ export function BuyingGuide({locale}: {locale: string}) {
     paragraphs[1] = "Kontrollera bilderna och tillgängliga alternativ. Välj Köp via PikoBuy för att öppna samma annons.";
     paragraphs[2] = "Välj variant, storlek och antal på PikoBuy. Kontrollera varans pris och den inhemska frakten innan du skickar beställningen.";
   }
-  const sources = [localPath(locale, "products"), localPath(locale, "product/271"), officialGuide, officialGuide, estimator, officialGuide, officialGuide];
+  const itemPage = localPath(locale, "product/271");
+  const resultPage = localPath(locale, "products") + "?q=7672372225";
+  const images = imageSearchCopy(locale);
+  const product = getProductDetailCopy(locale);
   return <section>
     <h1>{copy.workflow}</h1>
     <p className="lead">{extra.workflowIntro}</p>
     <ol className="guide-index">{titles.map((title, i) =>
       <li key={title}><a href={`#step-${i + 1}`}>{title}</a></li>)}</ol>
     {titles.map((title, i) => {
-      const [file, markers] = figures[i];
+      const official = officialFigures[i - 2];
       return <section className="buy-step" id={`step-${i + 1}`} key={title}>
         <h2>{i + 1}. {title}</h2>
         <p>{paragraphs[i]}</p>
-        <figure>
-          <a className="guide-image" href={`/guide/${file}`}>
-            <img src={`/guide/${file}`} alt={title} loading="lazy"/>
-            {markers.map(([left, top]) => <span key={top} className="guide-marker" style={{left: `${left}%`, top: `${top}%`}} aria-hidden="true">←</span>)}
-          </a>
-          <figcaption>
-            {i < 2 && <><a href={sources[i]}>{extra.viewPage} · pikobuyspreadsheet.se</a> · </>}
-            <a href={i === 4 ? estimator : officialGuide}>PikoBuy · {localized.guide}</a>
-          </figcaption>
-        </figure>
+        {i === 0 && <>
+          <GuideFigure file="se-search.png" title={extra.searchButton} markers={[[97, 50]]}
+            source={localPath(locale)} sourceName="pikobuyspreadsheet.se" width={632}/>
+          <GuideFigure file="se-result.png" title={extra.productDetails} markers={[[91, 84]]}
+            source={resultPage} sourceName="pikobuyspreadsheet.se" width={295}/>
+          <h3>{images.title}</h3>
+          <p>{images.drop} · {images.formats}</p>
+          <GuideFigure file="se-image-search.png" title={images.upload} markers={[[63, 42]]}
+            source={localPath(locale, "image-search")} sourceName="pikobuyspreadsheet.se"/>
+        </>}
+        {i === 1 && <GuideFigure file="se-options.png"
+          title={`${product.style} · ${product.size} · ${product.buy}`} markers={[[20, 50], [67, 81], [91, 32]]}
+          source={itemPage} sourceName="pikobuyspreadsheet.se" width={558}/>}
+        {official && <GuideFigure file={official[0]} title={title} markers={official[1]}
+          source={i === 4 ? estimator : officialGuide} sourceName={`PikoBuy · ${localized.guide}`}/>}
       </section>;
     })}
   </section>;
+}
+
+function GuideFigure({file, title, markers, source, sourceName, width}: {
+  file: string; title: string; markers: Markers; source: string; sourceName: string; width?: number;
+}) {
+  const image = `/guide/${file}`;
+  return <figure style={{maxWidth: width}}>
+    <a className="guide-image" href={image}>
+      <img src={image} alt={title} loading="lazy"/>
+      {markers.map(([left, top]) => <span key={`${left}:${top}`} className="guide-marker"
+        style={{left: `${left}%`, top: `${top}%`}} aria-hidden="true">←</span>)}
+    </a>
+    <figcaption>{title} · <a href={source}>{sourceName}</a></figcaption>
+  </figure>;
 }
