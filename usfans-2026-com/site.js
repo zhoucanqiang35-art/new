@@ -8,7 +8,7 @@ const page=document.body.dataset.page,app=document.getElementById('app'),sl=s=>s
 function header(d) {
   const shop = window.USFansShop;
   const labels = shop.languages[window.usfansActiveLocale].copy;
-  const links = [['/',d.home,'home'],['/categories',d.categories,'categories'],['/spreadsheet',labels.browse,'catalog'],['/seo-articles',d.articles,'articles'],['/faq',d.faq,'faq']];
+  const links = [['/',d.home,'home'],['/spreadsheet',labels.browse,'catalog'],['/image-search',labels.image[0],'image'],['/seo-articles',d.articles,'articles'],['/faq',d.faq,'faq']];
   return `<header class="shell"><div class="top"><a class="brand" href="/"><img src="/usfans-logo.webp" alt="USFans" width="236" height="78"></a><nav class="nav">${links.map(([url,label,key])=>`<a href="${url}" ${page===key?'aria-current="page" class="active"':''}>${label}</a>`).join('')}</nav>${shop.controls()}</div></header>`;
 }
 const categoryRoutes=['shoes/','hoodies-sweaters/','t-shirts/','jackets/','pants-shorts/','headwear/','accessories/','jersey/','electronics/','other-stuff/'];
@@ -25,21 +25,17 @@ const productFinds=[
 ];
 window.productFinds=productFinds;
 const categoryVisuals=[['0%','0%'],['25%','0%'],['50%','0%'],['75%','0%'],['100%','0%'],['0%','100%'],['25%','100%'],['50%','100%'],['75%','100%'],['100%','100%']];
-const serviceSteps=[
-  {title:'Place an order',copy:'Start from a product link, then check the selected variant in the live order record.',x:'0%',y:'0%'},
-  {title:'Warehouse storage',copy:'USFans publicly advertises 90-day free storage; confirm the current account terms.',x:'33.333%',y:'0%'},
-  {title:'QC review',copy:'Use the advertised 3–5 QC photos to compare visible size, colour and condition.',x:'66.666%',y:'0%'},
-  {title:'Consolidate',copy:'Select reviewed warehouse items intentionally before they become one parcel.',x:'100%',y:'0%'},
-  {title:'Estimate shipping',copy:'Compare the live destination, line and parcel information before final payment.',x:'0%',y:'100%'},
-  {title:'Track the parcel',copy:'Use the live tracking information after dispatch; timing and events can change.',x:'33.333%',y:'100%'},
-  {title:'After-sales',copy:'Read the current return, refund and support rules for the specific order before assuming an outcome.',x:'66.666%',y:'100%'}
-];
 function cats(l){return `<div class="category-list category-cards" aria-label="Product categories">${C[l].map((x,i)=>`<a href="${window.USFansShop.catalogLink(categoryRoutes[i].slice(0,-1))}" aria-label="${x}"><span class="category-visual" role="img" aria-label="${x}" style="--category-x:${categoryVisuals[i][0]};--category-y:${categoryVisuals[i][1]}"></span><span class="category-name">${x}</span></a>`).join('')}</div>`}
-function serviceFlow(l){const localized=((window.usfansLocaleContent||{})[l]||{}).steps||window.USFansShop.languages[l].steps;const steps=localized?serviceSteps.map((step,i)=>({...step,title:localized[i][0],copy:localized[i][1]})):serviceSteps;return `<div class="service-flow">${steps.map((step,i)=>`<article class="service-step"><span class="service-visual" role="img" aria-label="${step.title}" style="--service-x:${step.x};--service-y:${step.y}"></span><div class="service-step-copy"><span class="service-number">${String(i+1).padStart(2,'0')}</span><h3>${step.title}</h3><p>${step.copy}</p></div></article>`).join('')}</div>`}
 function product(d){const p=productFinds[0];return `<div class="product product-carousel" data-product-carousel><div class="product-info"><span class="pill" data-product-pill>${d.productPill||'Curated main-site finds'} / <b data-product-number>01</b></span><h2 data-product-name>${p.name}</h2><p data-product-description>${d.productDesc||'Select a product image to update this card with its matching category, live reference price and product record.'}</p></div><div class="product-gallery" aria-label="${d.productGallery||'Selected FindSpreadsheet product images'}"><div class="carousel-window"><div class="carousel-track">${productFinds.map((item,i)=>`<button class="carousel-slide${i===0?' is-active':''}" type="button" data-product-index="${i}" aria-label="${d.productSelect||'Select'} ${item.name}"><img src="${item.image}" alt="${item.name}"><span>${String(i+1).padStart(2,'0')}</span></button>`).join('')}</div></div><div class="carousel-dots">${productFinds.map((item,i)=>`<button type="button" class="carousel-dot${i===0?' is-active':''}" data-product-index="${i}" aria-label="${d.productSelect||'Select'} ${item.name}"></button>`).join('')}</div></div><div class="product-meta"><div class="specs"><div><small>${d.material}</small><b data-product-category>${p.category}</b></div><div><small>${d.price}</small><a class="price product-price-link" data-product-price href="${window.USFansShop.productLink(p.href)}">${p.price}</a></div><div><small>${d.status}</small><b data-product-status>${p.note}</b></div></div><a class="product-action" data-product-action href="${window.USFansShop.productLink(p.href)}">${d.productAction||'View details & price'} ↗</a></div></div>`}
 function editorial(){const lang=window.usfansActiveLocale||'en',base=(window.usfansEditorialLocales||{})[lang]||window.usfansEditorial||{articles:[],faqs:[],sourceNote:''},guide=(window.usfansSizingGuide||{})[lang]||(window.usfansSizingGuide||{}).en;if(!guide)return base;const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');return {...base,articles:[...base.articles,{title:esc(guide.title),dek:esc(guide.dek),standalone:true,body:guide.sections.map(x=>`<h3>${esc(x.heading)}</h3><p>${esc(x.text)}</p>`).join('')+`<p><a href="/categories">${esc(guide.cta)}</a></p>`}]}}
 function articles(d){const e=editorial();const label=(a,i)=>a.title;if(page!=='articles'&&page!=='sizing')return `<div class="article-list">${e.articles.map((a,i)=>`<a href="${a.standalone?'/usfans-sizing-guide':'/seo-articles#article-'+(i+1)}"><small>${d.tag}</small><span data-no-translate>${label(a,i)}</span><b>→</b></a>`).join('')}</div>`;return `<div class="editorial-note" data-no-translate>${e.sourceNote}</div><div class="editorial-articles">${e.articles.map((a,i)=>page==='sizing'&&!a.standalone?'':`<article class="editorial-article" id="article-${i+1}"><header><p class="eyebrow">USFans research / ${String(i+1).padStart(2,'0')}</p><h2 data-no-translate>${a.standalone&&page!=='sizing'?`<a href="/usfans-sizing-guide">${label(a,i)}</a>`:label(a,i)}</h2><p class="editorial-dek" data-no-translate>${a.dek}</p></header><div class="editorial-body" data-no-translate>${a.body}</div></article>`).join('')}</div>`}
-function faqs(d){const e=editorial();return `<div class="faq-list researched-faq" data-no-translate>${e.faqs.map(item=>`<details><summary>${item.q}</summary><p>${item.a}</p></details>`).join('')}</div>`}
+function faqs() {
+  const faq = window.usfansNewFaq?.(window.usfansActiveLocale);
+  if (!faq) return '';
+  const { escape } = window.USFansShop;
+  return `<div class="faq-list researched-faq" lang="${faq.lang}" dir="ltr">${faq.items.map(([question,answer,source]) =>
+    `<details><summary>${escape(question)}</summary><p>${escape(answer)} <a href="${escape(source)}" target="_blank" rel="noopener">${escape(faq.source)}</a></p></details>`).join('')}</div>`;
+}
 function section(id,title,lead,body,link){return `<section class="section" id="${id}"><div class="section-head"><div><p class="eyebrow">${id}</p><h2>${title}</h2></div><div><p>${lead}</p>${link||''}</div></div>${body}</section>`}
 function homeCta(d){return `<section class="home-bottom-cta" aria-label="${d.ctaTitle}"><div class="home-bottom-cta-inner"><h2>${d.ctaTitle}</h2><p>${d.ctaLead}</p><div class="home-bottom-cta-actions"><a class="home-cta-primary" href="/spreadsheet">${d.ctaPrimary} <span>↗</span></a><a class="home-cta-secondary" href="/seo-articles#article-1">${d.ctaSecondary} <span>↗</span></a></div></div></section>`}
 function render(l){
@@ -63,11 +59,35 @@ window.usfansActiveLocale=locale.code;window.usfansActiveCopy=d;
 document.documentElement.lang=locale.code;
 document.documentElement.dir=locale.dir;
 const foot=`<footer class="shell footer"><span>© 2026 FindSpreadsheet</span><a href="https://findspreadsheet.com/">${d.foot}</a></footer>`;let body='';
-if(page==='home')body=`<main class="shell"><section class="hero"><div class="hero-copy"><p class="eyebrow">${d.kicker}</p><h1>${d.hero}</h1><p class="lead">${d.intro}</p><form class="search" id="search"><input id="q" placeholder="${d.search}" required><button>${d.go}</button></form><p class="hint">${d.hint}</p></div><div class="scene"><span>${d.scene}</span></div></section>${section('categories',d.catTitle,d.catLead,cats(l),`<a class="text-link" href="/categories">${d.all}</a>`)}${section('product',d.productTitle,d.productLead,product(d),`<a class="text-link" href="/spreadsheet">${d.view}</a>`)}${section('service-flow',d.serviceTitle,d.serviceLead,serviceFlow(l))}${section('articles',d.artTitle,d.artLead,articles(d),`<a class="text-link" href="/seo-articles">${d.read}</a>`)}${section('faq',d.faqTitle,d.faqLead,faqs(d),`<a class="text-link" href="/faq">${d.faq}</a>`)}${homeCta(d)}</main>`;
+if (page === 'home') {
+  const featured = productFinds.map(p => ({
+    title: p.name, source: p.href, image: p.image, usd: Number(p.price.replace(/[^0-9.]/g, '')),
+  })).concat(shop.homeProducts);
+  body = `<main class="shell">
+    <section class="home-search-intro">
+      <h1>${d.legacyHero || d.hero}</h1>
+      <p>${d.legacyIntro || d.intro}</p>
+      ${shop.searchForm()}
+      <a class="home-image-link" href="/image-search">${c.image[0]}</a>
+    </section>
+    ${section('categories',d.catTitle,d.catLead,cats(l),`<a class="text-link" href="/categories">${d.all}</a>`)}
+    <section class="section home-featured" id="product">
+      <div class="section-head"><h2>${c.featuredHeading}</h2><a class="text-link" href="/spreadsheet">${c.browse}</a></div>
+      <div class="shop-grid home-featured-grid">${featured.map(shop.card).join('')}</div>
+    </section>
+    ${shop.buyingGuide(l)}
+    ${section('articles',d.artTitle,d.artLead,articles(d),`<a class="text-link" href="/seo-articles">${d.read}</a>`)}
+    ${section('faq',d.faqTitle,d.faqLead,faqs(),`<a class="text-link" href="/faq">${d.faq}</a>`)}
+    ${homeCta(d)}
+  </main>`;
+} else if (page === 'image') {
+  body = '<main class="shell shop-view" data-image-search></main>';
+}
 else if(page==='catalog'||(page==='product'&&new URLSearchParams(location.search).has('source'))){body=`<main class="shell shop-view" data-shop-view="${page}"></main>`}
 else if(page==='sizing'){const guide=(window.usfansSizingGuide||{})[l]||(window.usfansSizingGuide||{}).en;body=`<main class="shell detail-page"><div class="page-head"><p class="eyebrow">${d.kicker}</p><h1 data-no-translate>${guide.title}</h1><p class="lead" data-no-translate>${guide.dek}</p></div><section class="section">${articles(d)}</section><a class="text-link" href="/seo-articles">${d.read}</a></main>`}
-else{const key={categories:'cat',product:'product',articles:'art',faq:'faq'}[page],title={cat:d.pageCat,product:d.pageProd,art:d.pageArt,faq:d.pageFaq}[key],lead={cat:d.catLead,product:d.productLead,art:d.artLead,faq:d.faqLead}[key],content={cat:cats(l),product:product(d),art:articles(d),faq:faqs(d)}[key];body=`<main class="shell detail-page"><div class="page-head"><p class="eyebrow">${d.kicker}</p><h1>${title}</h1><p class="lead">${lead}</p></div><section class="section">${content}</section><a class="text-link" href="/">${d.back}</a></main>`};app.innerHTML=header(d)+body+foot;document.dispatchEvent(new Event('usfans-rendered'));
+else{const key={categories:'cat',product:'product',articles:'art',faq:'faq'}[page],title={cat:d.pageCat,product:d.pageProd,art:d.pageArt,faq:d.pageFaq}[key],lead={cat:d.catLead,product:d.productLead,art:d.artLead,faq:d.faqLead}[key],content={cat:cats(l),product:product(d),art:articles(d),faq:faqs()}[key];body=`<main class="shell detail-page"><div class="page-head"><p class="eyebrow">${d.kicker}</p><h1>${title}</h1><p class="lead">${lead}</p></div><section class="section">${content}</section><a class="text-link" href="/">${d.back}</a></main>`};app.innerHTML=header(d)+body+foot;document.dispatchEvent(new Event('usfans-rendered'));
 shop.renderCatalog();
+shop.renderImageSearch?.();
 shop.formatPrices();
 }
 window.usfansRender=render;

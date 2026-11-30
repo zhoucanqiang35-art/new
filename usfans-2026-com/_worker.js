@@ -149,12 +149,93 @@ async function product(url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!['/api/catalog', '/api/product'].includes(url.pathname)) return env.ASSETS.fetch(request);
+    if (!['/api/catalog', '/api/product', '/api/product-qc'].includes(url.pathname)) return env.ASSETS.fetch(request);
     if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+    if (url.pathname === '/api/product-qc') return catalogQc(url, env);
     try {
       return await (url.pathname === '/api/catalog' ? catalog(url) : product(url));
     } catch {
-      return Response.json({ error: 'upstream unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      return await snapshotResponse(url, env).catch(() => Response.json({ error: 'upstream unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } }));
     }
   },
 };
+
+async function snapshotAsset(url, env, file) {
+  const response = await env.ASSETS.fetch(new Request(new URL('/preview-data/' + file, url)));
+  if (!response.ok) throw new Error('Snapshot unavailable');
+  return response.json();
+}
+
+async function snapshotProduct(url, env, link) {
+  const records = await snapshotAsset(url, env, 'catalog.json');
+  return records.find(item => item.id === link.id && item.source === link.source);
+}
+
+async function catalogQc(url, env) {
+  const link = listing(url.searchParams.get('source'));
+  if (!link) return Response.json({}, { status: 404 });
+  try {
+    const item = await snapshotProduct(url, env, link);
+    const productId = item?.productId;
+    if (!/^\d{6,15}$/.test(productId || '')) return Response.json({}, { status: 404 });
+    let images;
+    try {
+      images = (await qualityPhotos(productId)).filter(currentQc);
+    } catch (error) {
+      const backup = await snapshotAsset(url, env, 'verified-qc.json');
+      images = backup[productId];
+      if (!Array.isArray(images) || !images.length) throw error;
+    }
+    return Response.json({ images, productId }, { headers:{ 'Cache-Control':'private, max-age=60' } });
+  } catch {
+    return Response.json({ error:'QC source unavailable' }, { status:503, headers:{ 'Cache-Control':'no-store' } });
+  }
+}
+
+function currentQc(value) {
+  const image = photo(value);
+  if (!image) return false;
+  const query = new URL(image).searchParams;
+  const stamp = query.get('X-Amz-Date');
+  if (!stamp) return true;
+  const match = stamp.match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/);
+  return match && Date.UTC(+match[1], +match[2] - 1, +match[3], +match[4], +match[5], +match[6]) +
+    Number(query.get('X-Amz-Expires')) * 1000 > Date.now() + 30000;
+}
+
+async function snapshotResponse(url, env) {
+  if (url.pathname === '/api/product') {
+    const link = listing(url.searchParams.get('source'));
+    if (!link) return Response.json({}, { status: 404 });
+    const item = await snapshotProduct(url, env, link);
+    if (!item) return Response.json({}, { status: 404 });
+    const itemId = /^\d{6,15}$/.test(item.productId || '') ? item.productId : '';
+    const buy = itemId ? usfans + '/product/3/' + itemId : '';
+    const image = photo(item.image);
+    const images = image ? [image] : [];
+    return Response.json({
+      ...link, title:item.title, itemId, hasBuy: Boolean(buy), buy: buy || main + link.source,
+      images, cny:Number(item.sourcePrice) || null,
+      qc:[], qcUnavailable:true,
+    });
+  }
+  const products = await snapshotAsset(url, env, 'catalog.json');
+  const category = url.searchParams.get('category') || 'AllProducts';
+  const raw = (url.searchParams.get('q') || '').trim().slice(0, 160);
+  const query = raw.match(/(?:itemID=|\/product\/\d+\/)(\d{6,15})/i)?.[1] || raw;
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const limit = 30;
+  const page = Math.min(500, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
+  const matching = products.filter(item => {
+    const path = listing(item.source);
+    if (!path || (!terms.length && category !== 'AllProducts' && path.category !== category)) return false;
+    const text = [item.title, item.id, item.productId, path.category].join(' ').toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
+  return Response.json({
+    products:matching.slice((page - 1) * limit, page * limit).map(item => ({
+      ...listing(item.source), title:item.title, image:photo(item.image), cny:Number(item.sourcePrice) || null,
+    })),
+    page, hasNext:matching.length > page * limit,
+  });
+}

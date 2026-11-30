@@ -61,7 +61,21 @@ window.USFansShop = {
         "shortSets": "Short Sets",
         "articles": "SEO Articles",
         "language": "Language",
-        "priceLabel": "Display currency"
+        "priceLabel": "Display currency",
+        "image": [
+          "Image search",
+          "Choose a photo to search the catalog.",
+          "Drop an image here or choose a file",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "Searching all indexed images…",
+          "Closest visual matches",
+          "Clear image",
+          "Please choose an image smaller than 10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "Featured products",
+        "searchHint": "Try sneakers, hoodies, or a product ID"
       }
     },
     "zh-CN": {
@@ -125,7 +139,21 @@ window.USFansShop = {
         "shortSets": "短装套装",
         "articles": "SEO 文章",
         "language": "语言",
-        "priceLabel": "显示货币"
+        "priceLabel": "显示货币",
+        "image": [
+          "以图搜索",
+          "选择照片以搜索商品目录。",
+          "将图片拖到这里，或点击选择文件",
+          "支持 JPG、PNG、WebP、AVIF，最大 10 MB。",
+          "图片仅在你的浏览器中处理。",
+          "正在搜索所有已索引图片…",
+          "外观最相似的商品",
+          "清除图片",
+          "请选择小于10 MB的图片。",
+          "暂时无法搜索，请重试。"
+        ],
+        "featuredHeading": "精选商品",
+        "searchHint": "搜索全部8,911件商品 · 名称或商品ID"
       },
       "steps": [
         [
@@ -219,7 +247,21 @@ window.USFansShop = {
         "shortSets": "Conjuntos cortos",
         "articles": "Artículos SEO",
         "language": "Idioma",
-        "priceLabel": "Moneda de visualización"
+        "priceLabel": "Moneda de visualización",
+        "image": [
+          "Búsqueda por imagen",
+          "Elige una foto para buscar en el catálogo.",
+          "Arrastra una imagen aquí o elige un archivo",
+          "JPG, PNG, WebP o AVIF. Hasta 10 MB.",
+          "Tu imagen se queda en este navegador.",
+          "Buscando en todas las imágenes indexadas…",
+          "Coincidencias visuales más cercanas",
+          "Quitar imagen",
+          "Elige una imagen de menos de 10 MB.",
+          "No se pudo buscar la imagen. Prueba con otra o inténtalo de nuevo."
+        ],
+        "featuredHeading": "Productos destacados",
+        "searchHint": "Buscar en 8,911 productos · nombre o ID"
       }
     },
     "fr": {
@@ -283,7 +325,21 @@ window.USFansShop = {
         "shortSets": "Ensembles courts",
         "articles": "Articles SEO",
         "language": "Langue",
-        "priceLabel": "Devise d’affichage"
+        "priceLabel": "Devise d’affichage",
+        "image": [
+          "Recherche par image",
+          "Choisissez une photo pour chercher dans le catalogue.",
+          "Déposez une image ici ou choisissez un fichier",
+          "JPG, PNG, WebP ou AVIF. Jusqu’à 10 Mo.",
+          "Votre image reste dans ce navigateur.",
+          "Recherche parmi toutes les images indexées…",
+          "Résultats visuels les plus proches",
+          "Retirer l’image",
+          "Choisissez une image de moins de 10 MB.",
+          "La recherche a échoué. Réessayez ou choisissez une autre image."
+        ],
+        "featuredHeading": "Produits à découvrir",
+        "searchHint": "Rechercher parmi 8,911 produits · nom ou identifiant"
       }
     },
     "de": {
@@ -347,7 +403,21 @@ window.USFansShop = {
         "shortSets": "Shorts-Sets",
         "articles": "SEO-Artikel",
         "language": "Sprache",
-        "priceLabel": "Anzeigewährung"
+        "priceLabel": "Anzeigewährung",
+        "image": [
+          "Bildsuche",
+          "Wähle ein Foto für die Katalogsuche.",
+          "Bild hierher ziehen oder Datei wählen",
+          "JPG, PNG, WebP oder AVIF. Bis 10 MB.",
+          "Dein Bild bleibt im Browser.",
+          "Alle indexierten Bilder werden durchsucht…",
+          "Ähnlichste Bilder",
+          "Bild entfernen",
+          "Wähle ein Bild unter 10 MB.",
+          "Die Bildersuche ist fehlgeschlagen. Versuche es erneut."
+        ],
+        "featuredHeading": "Ausgewählte Produkte",
+        "searchHint": "Alle 8,911 Produkte durchsuchen · Name oder Produkt-ID"
       }
     },
     "it": {
@@ -411,7 +481,21 @@ window.USFansShop = {
         "shortSets": "Completi corti",
         "articles": "Articoli SEO",
         "language": "Lingua",
-        "priceLabel": "Valuta di visualizzazione"
+        "priceLabel": "Valuta di visualizzazione",
+        "image": [
+          "Ricerca per immagini",
+          "Scegli una foto per cercare nel catalogo.",
+          "Trascina qui un’immagine o scegli un file",
+          "JPG, PNG, WebP o AVIF. Fino a 10 MB.",
+          "L’immagine rimane nel browser.",
+          "Ricerca in tutte le immagini indicizzate…",
+          "Corrispondenze visive più vicine",
+          "Rimuovi immagine",
+          "Scegli un’immagine inferiore a 10 MB.",
+          "Ricerca non riuscita. Riprova o scegli un’altra immagine."
+        ],
+        "featuredHeading": "Prodotti in evidenza",
+        "searchHint": "Cerca tra 8,911 prodotti · nome o ID"
       }
     },
     "pt": {
@@ -475,7 +559,21 @@ window.USFansShop = {
         "shortSets": "Conjuntos curtos",
         "articles": "Artigos SEO",
         "language": "Idioma",
-        "priceLabel": "Moeda de apresentação"
+        "priceLabel": "Moeda de apresentação",
+        "image": [
+          "Pesquisa por imagem",
+          "Escolha uma foto para pesquisar no catálogo.",
+          "Larga uma imagem aqui ou escolhe um ficheiro",
+          "JPG, PNG, WebP ou AVIF. Até 10 MB.",
+          "A imagem fica neste navegador.",
+          "A pesquisar todas as imagens indexadas…",
+          "Resultados visualmente mais próximos",
+          "Remover imagem",
+          "Escolha uma imagem menor que 10 MB.",
+          "A pesquisa falhou. Tenta novamente."
+        ],
+        "featuredHeading": "Produtos em destaque",
+        "searchHint": "Pesquisar nos 8,911 produtos · nome ou ID do produto"
       }
     },
     "nl": {
@@ -539,7 +637,21 @@ window.USFansShop = {
         "shortSets": "Korte sets",
         "articles": "SEO-artikelen",
         "language": "Taal",
-        "priceLabel": "Weergavevaluta"
+        "priceLabel": "Weergavevaluta",
+        "image": [
+          "Zoeken op afbeelding",
+          "Kies een foto om in de catalogus te zoeken.",
+          "Sleep een afbeelding hierheen of kies een bestand",
+          "JPG, PNG, WebP of AVIF. Tot 10 MB.",
+          "Je afbeelding blijft in deze browser.",
+          "Alle geïndexeerde afbeeldingen doorzoeken…",
+          "Visueel beste overeenkomsten",
+          "Afbeelding wissen",
+          "Kies een afbeelding kleiner dan 10 MB.",
+          "Zoeken is mislukt. Probeer het opnieuw."
+        ],
+        "featuredHeading": "Uitgelichte producten",
+        "searchHint": "Alle 8,911 producten doorzoeken · naam of product-ID"
       }
     },
     "pl": {
@@ -603,7 +715,21 @@ window.USFansShop = {
         "shortSets": "Krótkie komplety",
         "articles": "Artykuły SEO",
         "language": "Język",
-        "priceLabel": "Waluta wyświetlania"
+        "priceLabel": "Waluta wyświetlania",
+        "image": [
+          "Wyszukiwanie obrazem",
+          "Wybierz zdjęcie, aby przeszukać katalog.",
+          "Przeciągnij zdjęcie lub wybierz plik",
+          "JPG, PNG, WebP lub AVIF. Do 10 MB.",
+          "Zdjęcie pozostaje w przeglądarce.",
+          "Wyszukiwanie we wszystkich zindeksowanych obrazach…",
+          "Najbliższe dopasowania wizualne",
+          "Usuń zdjęcie",
+          "Wybierz obraz mniejszy niż 10 MB.",
+          "Wyszukiwanie nie powiodło się. Spróbuj ponownie."
+        ],
+        "featuredHeading": "Polecane produkty",
+        "searchHint": "Przeszukaj 8,911 produktów · nazwa lub ID produktu"
       }
     },
     "ru": {
@@ -667,7 +793,21 @@ window.USFansShop = {
         "shortSets": "Комплекты с шортами",
         "articles": "SEO-статьи",
         "language": "Язык",
-        "priceLabel": "Валюта отображения"
+        "priceLabel": "Валюта отображения",
+        "image": [
+          "Поиск по фото",
+          "Выберите фото для поиска в каталоге.",
+          "Выбрать фото →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "Поиск по всем проиндексированным изображениям…",
+          "Самые похожие изображения",
+          "Clear image",
+          "Выберите изображение меньше 10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "Избранные товары",
+        "searchHint": "Поиск по 8,911 товарам · название или ID"
       },
       "steps": [
         [
@@ -761,7 +901,21 @@ window.USFansShop = {
         "shortSets": "Комплекти із шортами",
         "articles": "SEO-статті",
         "language": "Мова",
-        "priceLabel": "Валюта відображення"
+        "priceLabel": "Валюта відображення",
+        "image": [
+          "Пошук за фото",
+          "Виберіть фото для пошуку в каталозі.",
+          "Вибрати фото →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "Пошук серед усіх проіндексованих зображень…",
+          "Найбільш схожі зображення",
+          "Clear image",
+          "Виберіть зображення менше 10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "Рекомендовані товари",
+        "searchHint": "Пошук серед 8,911 товарів · назва чи ID"
       },
       "steps": [
         [
@@ -855,7 +1009,21 @@ window.USFansShop = {
         "shortSets": "Şort takımları",
         "articles": "SEO makaleleri",
         "language": "Dil",
-        "priceLabel": "Görüntüleme para birimi"
+        "priceLabel": "Görüntüleme para birimi",
+        "image": [
+          "Görselle arama",
+          "Katalogda aramak için bir fotoğraf seçin.",
+          "Fotoğraf seç →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "İndekslenmiş tüm görseller aranıyor…",
+          "Görsel olarak en yakın eşleşmeler",
+          "Clear image",
+          "10 MB’tan küçük bir görsel seçin.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "Öne çıkan ürünler",
+        "searchHint": "8,911 üründe ara · ad veya ürün kimliği"
       },
       "steps": [
         [
@@ -949,7 +1117,21 @@ window.USFansShop = {
         "shortSets": "أطقم شورت",
         "articles": "مقالات تحسين محركات البحث",
         "language": "اللغة",
-        "priceLabel": "عملة العرض"
+        "priceLabel": "عملة العرض",
+        "image": [
+          "البحث بالصورة",
+          "اختر صورة للبحث في الكتالوج.",
+          "اختر صورة →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "جارٍ البحث في جميع الصور المفهرسة…",
+          "أقرب النتائج بصرياً",
+          "Clear image",
+          "اختر صورة أصغر من 10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "منتجات مختارة",
+        "searchHint": "ابحث في جميع المنتجات الـ8,911 · الاسم أو معرف المنتج"
       },
       "steps": [
         [
@@ -1043,7 +1225,21 @@ window.USFansShop = {
         "shortSets": "סטים קצרים",
         "articles": "מאמרי SEO",
         "language": "שפה",
-        "priceLabel": "מטבע תצוגה"
+        "priceLabel": "מטבע תצוגה",
+        "image": [
+          "חיפוש תמונות",
+          "בחרו תמונה לחיפוש בקטלוג.",
+          "בחרו תמונה →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "חיפוש בכל התמונות שנוספו לאינדקס…",
+          "התאמות חזותיות קרובות",
+          "Clear image",
+          "בחרו תמונה קטנה מ-10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "מוצרים נבחרים",
+        "searchHint": "חפשו בכל 8,911 המוצרים · שם או מזהה מוצר"
       },
       "steps": [
         [
@@ -1137,7 +1333,21 @@ window.USFansShop = {
         "shortSets": "ショートセット",
         "articles": "SEO記事",
         "language": "言語",
-        "priceLabel": "表示通貨"
+        "priceLabel": "表示通貨",
+        "image": [
+          "画像検索",
+          "写真を選んでカタログを検索。",
+          "写真を選択 →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "索引済みの全画像を検索中…",
+          "見た目が最も近い商品",
+          "Clear image",
+          "10 MB未満の画像を選択してください。",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "注目の商品",
+        "searchHint": "全8,911商品を検索 · 名前または商品ID"
       },
       "steps": [
         [
@@ -1231,7 +1441,21 @@ window.USFansShop = {
         "shortSets": "반팔·반바지 세트",
         "articles": "SEO 글",
         "language": "언어",
-        "priceLabel": "표시 통화"
+        "priceLabel": "표시 통화",
+        "image": [
+          "이미지 검색",
+          "사진을 선택하여 목록을 검색하세요.",
+          "사진 선택 →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "색인된 모든 이미지를 검색하는 중…",
+          "외관이 가장 비슷한 상품",
+          "Clear image",
+          "10 MB보다 작은 이미지를 선택하세요.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "추천 상품",
+        "searchHint": "전체 8,911개 상품 검색 · 이름 또는 상품 ID"
       },
       "steps": [
         [
@@ -1325,7 +1549,21 @@ window.USFansShop = {
         "shortSets": "Bộ quần ngắn",
         "articles": "Bài viết SEO",
         "language": "Ngôn ngữ",
-        "priceLabel": "Tiền tệ hiển thị"
+        "priceLabel": "Tiền tệ hiển thị",
+        "image": [
+          "Tìm bằng ảnh",
+          "Chọn ảnh để tìm trong danh mục.",
+          "Chọn ảnh →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "Đang tìm trong tất cả hình ảnh đã lập chỉ mục…",
+          "Kết quả giống nhất về hình ảnh",
+          "Clear image",
+          "Vui lòng chọn ảnh nhỏ hơn 10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "Sản phẩm nổi bật",
+        "searchHint": "Tìm cả 8,911 sản phẩm · tên hoặc mã sản phẩm"
       },
       "steps": [
         [
@@ -1419,7 +1657,21 @@ window.USFansShop = {
         "shortSets": "ชุดขาสั้น",
         "articles": "บทความ SEO",
         "language": "ภาษา",
-        "priceLabel": "สกุลเงินที่แสดง"
+        "priceLabel": "สกุลเงินที่แสดง",
+        "image": [
+          "ค้นหาด้วยภาพ",
+          "เลือกภาพเพื่อค้นหาในแค็ตตาล็อก",
+          "เลือกภาพ →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "กำลังค้นหารูปภาพที่จัดทำดัชนีทั้งหมด…",
+          "ภาพที่ใกล้เคียงที่สุด",
+          "Clear image",
+          "โปรดเลือกภาพขนาดต่ำกว่า 10 MB",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "สินค้าแนะนำ",
+        "searchHint": "ค้นหาสินค้าทั้ง 8,911 รายการ · ชื่อหรือรหัสสินค้า"
       },
       "steps": [
         [
@@ -1513,7 +1765,21 @@ window.USFansShop = {
         "shortSets": "Set celana pendek",
         "articles": "Artikel SEO",
         "language": "Bahasa",
-        "priceLabel": "Mata uang tampilan"
+        "priceLabel": "Mata uang tampilan",
+        "image": [
+          "Pencarian gambar",
+          "Pilih foto untuk mencari dalam katalog.",
+          "Pilih foto →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "Mencari di semua gambar yang terindeks…",
+          "Kecocokan visual terdekat",
+          "Clear image",
+          "Pilih gambar lebih kecil dari 10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "Produk pilihan",
+        "searchHint": "Cari semua 8,911 produk · nama atau ID produk"
       },
       "steps": [
         [
@@ -1607,7 +1873,21 @@ window.USFansShop = {
         "shortSets": "Set seluar pendek",
         "articles": "Artikel SEO",
         "language": "Bahasa",
-        "priceLabel": "Mata wang paparan"
+        "priceLabel": "Mata wang paparan",
+        "image": [
+          "Carian gambar",
+          "Pilih gambar untuk mencari dalam katalog.",
+          "Pilih gambar →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "Mencari semua imej yang diindeks…",
+          "Padanan visual terdekat",
+          "Clear image",
+          "Sila pilih gambar lebih kecil daripada 10 MB.",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "Produk pilihan",
+        "searchHint": "Cari semua 8,911 produk · nama atau ID produk"
       },
       "steps": [
         [
@@ -1701,7 +1981,21 @@ window.USFansShop = {
         "shortSets": "शॉर्ट सेट",
         "articles": "एसईओ लेख",
         "language": "भाषा",
-        "priceLabel": "दिखाने की मुद्रा"
+        "priceLabel": "दिखाने की मुद्रा",
+        "image": [
+          "तस्वीर से खोज",
+          "सूची खोजने के लिए तस्वीर चुनें।",
+          "तस्वीर चुनें →",
+          "JPG, PNG, WebP or AVIF. Up to 10 MB.",
+          "Your image stays in this browser.",
+          "इंडेक्स की गई सभी तस्वीरों में खोज जारी है…",
+          "सबसे मिलती-जुलती तस्वीरें",
+          "Clear image",
+          "10 MB से छोटी तस्वीर चुनें।",
+          "Could not search this image. Try another photo or try again."
+        ],
+        "featuredHeading": "चुने हुए उत्पाद",
+        "searchHint": "सभी 8,911 उत्पाद खोजें · नाम या उत्पाद आईडी"
       },
       "steps": [
         [
@@ -1795,7 +2089,21 @@ window.USFansShop = {
         "shortSets": "Shortsset",
         "articles": "SEO-artiklar",
         "language": "Språk",
-        "priceLabel": "Visningsvaluta"
+        "priceLabel": "Visningsvaluta",
+        "image": [
+          "Bildsökning",
+          "Välj en bild för att söka i katalogen.",
+          "Dra en bild hit eller välj en fil",
+          "JPG, PNG, WebP eller AVIF. Upp till 10 MB.",
+          "Bilden stannar i webbläsaren.",
+          "Söker bland alla indexerade bilder…",
+          "Närmaste visuella träffar",
+          "Ta bort bilden",
+          "Välj en bild som är mindre än 10 MB.",
+          "Sökningen misslyckades. Försök igen."
+        ],
+        "featuredHeading": "Utvalda produkter",
+        "searchHint": "Sök bland 8,911 produkter · namn eller produkt-ID"
       }
     }
   },
@@ -1842,5 +2150,61 @@ window.USFansShop = {
     "nl",
     "pl",
     "sv"
+  ],
+  "homeProducts": [
+    {
+      "title": "Runner Sneakers",
+      "source": "/shoes/runner-sneakers-4509.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20260909/1-260Z91503412S.jpg",
+      "cny": 1020
+    },
+    {
+      "title": "Embroidered Pullover Hoodie",
+      "source": "/hoodies-sweaters/embroidered-pullover-hoodie-8627.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261009/1-261009202404328.webp",
+      "cny": 250
+    },
+    {
+      "title": "Embroidered Crewneck T-Shirt",
+      "source": "/t-shirts/embroidered-crewneck-t-shirt-8264.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261006/1-2610061R042558.webp",
+      "cny": 166
+    },
+    {
+      "title": "Embroidered Wide-Leg Jeans",
+      "source": "/pants-shorts/embroidered-wide-leg-jeans-8652.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261009/1-2610092342414H.webp",
+      "cny": 342
+    },
+    {
+      "title": "Monogram Knit Beanie",
+      "source": "/headwear/monogram-knit-beanie-8942.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P52Q28.jpg",
+      "cny": 80
+    },
+    {
+      "title": "Football Jersey and Shorts Set",
+      "source": "/jersey/football-jersey-and-shorts-collection-8367.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261007/1-26100G2260C34.webp",
+      "cny": 228
+    },
+    {
+      "title": "Portable Light-Up Speaker Pulse 5",
+      "source": "/electronics/portable-light-up-speaker-pulse-5-8708.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610100H052510.webp",
+      "cny": 336
+    },
+    {
+      "title": "Fragrance Collection - MF-2025",
+      "source": "/other-stuff/fragrance-collection-mf-2025-8177.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261006/1-26100615433Y08.jpg",
+      "cny": 240
+    },
+    {
+      "title": "Running T-Shirt and Shorts Set",
+      "source": "/ShortSets/running-t-shirt-and-shorts-set-8397.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261007/1-26100G23AB10.webp",
+      "cny": 386
+    }
   ]
 };

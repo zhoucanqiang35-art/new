@@ -9,6 +9,7 @@
   let rates = shop.rates;
   let currentView;
   let request;
+  let qcRequest;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const productLink = source => '/product-detail?' + new URLSearchParams({source: new URL(source, 'https://findspreadsheet.com').pathname});
   const catalogLink = (category, q, page) => {
@@ -79,7 +80,7 @@
   function searchForm(value = '') {
     const d = copy();
     return `<form class="canonical-home-search shop-search" action="/spreadsheet" role="search">
-      <input type="search" name="q" value="${escape(value)}" aria-label="${escape(d.search)}" placeholder="${escape(d.placeholder)}" aria-describedby="search-example" maxlength="160" required>
+      <input type="search" name="q" value="${escape(value)}" aria-label="${escape(d.search)}" placeholder="${escape(d.searchHint)}" aria-describedby="search-example" maxlength="160" required>
       <button>${escape(d.search)}</button></form>
       <p class="canonical-home-hint" id="search-example">${escape(d.example)}</p>`;
   }
@@ -95,22 +96,51 @@
     </div>${thumbnails}</div>`;
   }
 
-  function product(item) {
+  function refreshPurchaseGallery(item, images) {
+    if (images.length === item.images.length && images.every((url, index) => url === item.images[index])) return;
+    item.images = images;
+    const gallery = document.querySelector('.shop-detail-layout > :first-child');
+    if (gallery) gallery.outerHTML = productGallery(item);
+    const region = document.querySelector('.shop-qc');
+    if (region && !item.qc.length) region.innerHTML = productPhotos(item);
+  }
+
+  function productPhotos(item) {
     const d = copy();
-    const label = d[labels[categories.indexOf(item.category)]];
     const pictures = item.qc.length ? item.qc : item.images;
     const qcTitle = item.qc.length ? d.qc : d.productPhotos;
     const qcNote = item.qc.length ? '' : `<p>${escape(item.qcUnavailable ? d.unknownQc : d.emptyQc)}</p>`;
+    return `<h2>${escape(qcTitle)}</h2>${qcNote}
+      <div class="shop-qc-grid">${pictures.map((src, i) =>
+        `<a href="${escape(src)}" target="_blank" rel="noopener"><img src="${escape(src)}" alt="${escape(qcTitle)} ${i + 1}" decoding="async"></a>`).join('')}</div>`;
+  }
+
+  function refreshQc(item) {
+    if (qcRequest || !item.qcUnavailable || item.qc.length || !item.itemId) return;
+    qcRequest = fetch('/api/product-qc?' + new URLSearchParams({ source:item.source }))
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (data?.productId !== item.itemId || !Array.isArray(data.images)) return;
+        item.qc = data.images;
+        item.qcUnavailable = false;
+        const region = document.querySelector('.shop-qc');
+        if (region) region.innerHTML = productPhotos(item);
+      }).catch(() => {});
+  }
+
+  function product(item) {
+    const d = copy();
+    const label = d[labels[categories.indexOf(item.category)]];
     return `<a class="shop-back" href="${escape(catalogLink(item.category))}">${escape(label || d.browse)}</a>
       <div class="shop-detail-layout">${productGallery(item)}
         <div class="shop-detail-info"><h1 data-no-translate>${escape(item.title)}</h1>
         ${item.itemId ? `<p>${escape(d.productId)} <b data-no-translate>${escape(item.itemId)}</b></p>` : ''}
         <p class="shop-detail-price">${price(item)}</p><p class="shop-price-note">${escape(d.priceNote)}</p>
-        <a class="join-usfans shop-buy" href="${escape(item.buy)}" rel="nofollow">${escape(item.hasBuy ? d.buy.replace(/\s*→\s*$/, '') : d.source)}</a>
-        ${item.hasBuy ? `<a class="shop-original" href="https://findspreadsheet.com${escape(item.source)}">${escape(d.source)}</a>` : ''}</div></div>
-      <section class="shop-qc"><h2>${escape(qcTitle)}</h2>${qcNote}
-        <div class="shop-qc-grid">${pictures.map((src, i) =>
-          `<a href="${escape(src)}" target="_blank" rel="noopener"><img src="${escape(src)}" alt="${escape(qcTitle)} ${i + 1}" decoding="async"></a>`).join('')}</div></section>`;
+        <div class="shop-purchase-actions">
+          <a class="join-usfans shop-buy" href="${escape(item.buy)}" rel="nofollow">${escape(item.hasBuy ? d.buy.replace(/\s*→\s*$/, '') : d.source)}</a>
+          ${shop.otherPlatforms?.(item) || ''}
+        </div><div data-usfans-options></div></div></div>
+      <section class="shop-qc">${productPhotos(item)}</section>`;
   }
 
   function renderCatalog() {
@@ -142,7 +172,11 @@
     }
     target.innerHTML = currentView.failed ? `<p role="status">${escape(d.unavailable)}</p><a class="shop-back" href="/spreadsheet">${escape(d.browse)}</a>`
       : detail ? product(currentView) : contents(currentView);
-    if (detail && !currentView.failed) document.title = currentView.title + ' | USFans Spreadsheet 2026';
+    if (detail && !currentView.failed) {
+      document.title = currentView.title + ' | USFans Spreadsheet 2026';
+      shop.renderProductOptions?.(currentView);
+      refreshQc(currentView);
+    }
     formatPrices(target);
   }
 
@@ -198,5 +232,5 @@
       formatPrices();
     }).catch(() => {});
 
-  Object.assign(shop, { controls, catalogLink, productLink, formatPrices, searchForm, renderCatalog, categoryLabels: l => labels.map(key => shop.languages[l].copy[key]) });
+  Object.assign(shop, { card, escape, picker, controls, refreshPurchaseGallery, catalogLink, productLink, formatPrices, searchForm, renderCatalog, categoryLabels: l => labels.map(key => shop.languages[l].copy[key]) });
 })();
