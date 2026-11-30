@@ -322,6 +322,8 @@
     const [allGroups,unspecified] = qcFilters[locale.code] || qcFilters.en;
     const failed = locale.code === 'zh-CN' ? '部分验货图加载失败，可重新查询。'
       : locale.code === 'en' ? 'Some QC photos could not load. Check again.' : locale.unknownQc;
+    const cachedNotice = locale.code === 'zh-CN' ? '原图暂不可用，当前显示已保存的验货缩略图。'
+      : locale.code === 'en' ? 'Originals are temporarily unavailable. Saved QC thumbnails are shown.' : locale.unknownQc;
     const batch = window.matchMedia?.('(max-width: 760px)').matches ? 4 : 8;
     const number = new Intl.NumberFormat(locale.code);
     const photoLabel = index => locale.qc + ' ' + number.format(index+1);
@@ -358,6 +360,7 @@
     let openerId;
     let loading = false;
     let retriedAutomatically = false;
+    let usingCachedPhotos = false;
 
     function appendPhotos(amount = batch) {
       const end = Math.min(shown+amount,photos.length);
@@ -372,7 +375,7 @@
       grid.insertAdjacentHTML('beforeend',tiles);
       shown = end;
       moreButton.hidden = shown >= photos.length;
-      status.textContent = count(shown,photos.length);
+      status.textContent = count(shown,photos.length) + (usingCachedPhotos ? ' · ' + cachedNotice : '');
     }
 
     function applyFilter(amount) {
@@ -427,9 +430,10 @@
       if (received.length) {
         const currentId = photos[current]?.id;
         entries = received;
+        usingCachedPhotos = result.cached === true;
         updateGroups();
         applyFilter(shown || batch);
-        retryButton.hidden = true;
+        retryButton.hidden = !usingCachedPhotos;
         if (viewer.open) showPhoto(Math.max(0,photos.findIndex(entry => entry.id === currentId)));
         return;
       }
@@ -439,6 +443,7 @@
         return;
       }
       entries = [];
+      usingCachedPhotos = false;
       updateGroups();
       applyFilter();
       if (viewer.open) viewer.close();

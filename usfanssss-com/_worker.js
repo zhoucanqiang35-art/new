@@ -26,10 +26,10 @@ function getCatalog(env, url) {
   return catalogPromise;
 }
 
-async function upstream(url, ttl = 300) {
+async function upstream(url, ttl = 300, timeout = 4300) {
   const response = await fetch(url, {
     headers: {Accept: 'application/json', Language: 'en', Currency: 'USD'},
-    signal: AbortSignal.timeout(4300),
+    signal: AbortSignal.timeout(timeout),
     ...(ttl ? {cf: {cacheEverything: true, cacheTtlByStatus: {'200-299': ttl, '400-599': 0}}} : {cache:'no-store'}),
   });
   if (!response.ok) throw new Error('Upstream unavailable');
@@ -162,9 +162,9 @@ function qcGroup(label) {
 async function qc(url, env) {
   const id = url.searchParams.get('item') || '';
   if (!/^\d{6,16}$/.test(id)) return json({error: 'product'}, 404);
+  const refresh = url.searchParams.get('refresh') === '1';
   try {
-    const refresh = url.searchParams.get('refresh') === '1';
-    const data = await upstream(main + '/qcradar-qc.php?item=' + id, refresh ? 0 : 120);
+    const data = await upstream(main + '/qcradar-qc.php?item=' + id, refresh ? 0 : 120, 8000);
     if (String(data.itemId) !== id || data.platform !== 'weidian') throw new Error('QC item mismatch');
     if (data.status === 'ready') {
       const manifest = await asset(env, url, 'qc-thumbnails.json').catch(() => ({}));
@@ -194,6 +194,14 @@ async function qc(url, env) {
       : data.status === 'pending' || data.mirrorPending ? 'pending' : 'unavailable';
     return json({images: [], entries: [], status});
   } catch {
+    const cache = await asset(env, url, 'qc-photo-cache.json').catch(() => ({}));
+    const entries = (cache[id] || []).map(([key, group, takenAt]) => {
+      const thumbnail = '/qc-thumbnails/' + id + '/' + key + '.webp';
+      return {id: key, image: thumbnail, thumbnail, group, takenAt};
+    });
+    if (entries.length) {
+      return json({images: entries.map(entry => entry.image), entries, status: 'ready', cached: true}, 200, refresh ? 0 : 60);
+    }
     return json({images: [], entries: [], status: 'unavailable'});
   }
 }
