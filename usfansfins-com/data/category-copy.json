@@ -1,0 +1,376 @@
+{
+  "en-US": {
+    "overview": "Category guide",
+    "individual": "About this category",
+    "descriptions": [
+      "Explore sneakers, running shoes, slides and clogs. Compare your foot length with the seller’s chart, especially when the listing shows several sizing systems.",
+      "Browse pullovers, zip-up hoodies, knitwear and sweatshirts. Compare chest width, body length and sleeve length against a similar garment you already own.",
+      "Compare graphic tees, plain crewnecks and performance tops. Check the actual garment measurements and fabric description, especially for oversized cuts.",
+      "Find windbreakers, denim jackets, track jackets and other outerwear. Check the lining, closures and room for layers before selecting a size.",
+      "Browse jeans, joggers, trousers and shorts. Compare waist, rise, inseam and leg opening so you can judge both fit and silhouette.",
+      "Explore baseball caps, trucker caps, beanies and bucket hats. Check the stated circumference and whether the cap has an adjustable closure.",
+      "Find bags, backpacks, belts, watches and smaller accessories. Compare dimensions, pockets and hardware, and check what is included in each option.",
+      "Browse jerseys and football training tops. Check whether the listing is for a top or a complete set, and confirm any name or number options before ordering.",
+      "Compare headphones, speakers and other electronics. Check compatibility, included cables and power requirements. Ask USFans about transport options for products with batteries.",
+      "Look through assorted listings such as socks, small everyday items and personal goods. Confirm the exact number of pieces per option and check shipping eligibility before ordering liquids.",
+      "Browse matching T-shirt or shirt and shorts sets. Check which pieces are included and compare measurements for both pieces before choosing a size."
+    ]
+  },
+  "zh-CN": {
+    "overview": "类别详情介绍",
+    "individual": "本类别介绍",
+    "descriptions": [
+      "这里有运动鞋、跑鞋、拖鞋和洞洞鞋。不同卖家的尺码表可能不同，建议先量脚长，再对照商品页的厘米数和尺码选项。",
+      "可以查看套头卫衣、连帽拉链衫、针织衫和运动上衣。对照一件合身衣服的平铺胸宽、衣长与袖长，判断版型和穿着余量。",
+      "包含印花 T 恤、基础圆领和运动短袖。选购宽松版型前，先对照卖家提供的成衣尺寸和面料说明。",
+      "可浏览风衣、牛仔夹克、运动外套和其他外搭。注意有无里衬、拉链或纽扣类型，以及里面再穿一层时是否有足够空间。",
+      "有牛仔裤、束脚裤、长裤和短裤。建议同时核对腰围、前裆、内长与裤脚宽度，方便判断合身度及裤型。",
+      "这里有棒球帽、网帽、针织帽和渔夫帽。下单前先核对适用头围，并确认后扣或帽围能否调节。",
+      "可以查找背包、斜挎包、皮带、手表及小配件。注意尺寸、内袋、五金细节，以及所选规格是否含肩带或其他配件。",
+      "收录球衣、足球训练上衣和部分成套训练服。下单前确认单件还是套装，需要印名字或号码时，核对所选规格是否包含印制。",
+      "可比较耳机、音箱及其他电子产品。先核对兼容性、配件和供电要求。带电池的商品，可先在 USFans 查询适用的运输线路。",
+      "包含袜子、小型日用品和其他杂项。点进详情核对所选规格包含的件数；有液体等特殊物品时，先确认运输条件。",
+      "可浏览 T 恤配短裤、衬衫配短裤等搭配套装。下单前确认包含哪些单品，再分别比对上衣和短裤的尺寸。"
+    ]
+  },
+  "de-DE": {
+    "overview": "Kategorieratgeber",
+    "individual": "Über diese Kategorie",
+    "descriptions": [
+      "Sneaker, Laufschuhe und Pantoletten. Vergleiche deine Fußlänge mit der Größentabelle.",
+      "Hoodies und Strickpullover. Prüfe Brustweite, Länge und Ärmel.",
+      "T-Shirts und Sportoberteile. Achte auf Schnitt und Stoff.",
+      "Jacken und Windbreaker. Prüfe Futter, Verschluss und Platz für weitere Schichten.",
+      "Jeans, Jogginghosen und Shorts. Vergleiche Bundweite und Innenbeinlänge.",
+      "Caps, Mützen und Hüte. Prüfe Kopfumfang und Verstellbarkeit.",
+      "Taschen, Gürtel und Uhren. Vergleiche Maße und Lieferumfang.",
+      "Trikots und Trainingskleidung. Prüfe, welche Teile und Drucke enthalten sind.",
+      "Kopfhörer und Lautsprecher. Prüfe Anschlüsse, Zubehör und Versandbedingungen.",
+      "Socken und weitere Kleinigkeiten. Prüfe Stückzahl und Versandoptionen.",
+      "Kombis aus Oberteil und Shorts. Vergleiche die Maße beider Teile."
+    ]
+  },
+  "fr-FR": {
+    "overview": "Guide des catégories",
+    "individual": "À propos de cette catégorie",
+    "descriptions": [
+      "Baskets, chaussures de course et sandales. Comparez la longueur du pied au tableau du vendeur.",
+      "Sweats, gilets zippés et pulls. Vérifiez la largeur de poitrine et la longueur des manches.",
+      "T-shirts et hauts de sport. Comparez la coupe et le tissu indiqué.",
+      "Vestes et coupe-vent. Vérifiez la doublure, les fermetures et l’espace pour les couches.",
+      "Jeans, pantalons et shorts. Comparez le tour de taille et l’entrejambe.",
+      "Casquettes, bonnets et bobs. Vérifiez la circonférence et le réglage.",
+      "Sacs, ceintures et montres. Comparez les dimensions et les accessoires inclus.",
+      "Maillots et tenues d’entraînement. Vérifiez les pièces et le flocage.",
+      "Casques et enceintes. Vérifiez la compatibilité, les accessoires et les options de livraison.",
+      "Chaussettes et petits articles. Vérifiez le nombre de pièces et les conditions d’expédition.",
+      "Ensembles hauts et shorts. Contrôlez les mesures de chaque pièce."
+    ]
+  },
+  "es-ES": {
+    "overview": "Guía de categorías",
+    "individual": "Sobre esta categoría",
+    "descriptions": [
+      "Zapatillas, calzado deportivo y chanclas. Compara la longitud del pie con la tabla.",
+      "Sudaderas y jerséis. Comprueba el ancho de pecho y el largo de las mangas.",
+      "Camisetas y tops deportivos. Revisa el tejido y el corte.",
+      "Chaquetas y cortavientos. Comprueba forro, cierre y espacio para otras capas.",
+      "Vaqueros, pantalones y shorts. Compara cintura y entrepierna.",
+      "Gorras y gorros. Revisa la circunferencia y el ajuste.",
+      "Bolsos, cinturones y relojes. Comprueba medidas y accesorios incluidos.",
+      "Camisetas de fútbol y ropa de entrenamiento. Confirma las piezas y el estampado.",
+      "Auriculares y altavoces. Revisa la compatibilidad, los accesorios y el envío.",
+      "Calcetines y otros artículos. Verifica el número de unidades y las restricciones de envío.",
+      "Conjuntos de camiseta y shorts. Compara las medidas de ambas prendas."
+    ]
+  },
+  "it-IT": {
+    "overview": "Guida alle categorie",
+    "individual": "Informazioni sulla categoria",
+    "descriptions": [
+      "Sneaker, scarpe da corsa e ciabatte. Confronta la lunghezza del piede con la tabella.",
+      "Felpe e maglioni. Controlla larghezza del torace e lunghezza delle maniche.",
+      "T-shirt e maglie sportive. Verifica il tessuto e la vestibilità.",
+      "Giacche e giacche a vento. Controlla fodera, chiusure e spazio per gli strati.",
+      "Jeans, pantaloni e shorts. Confronta vita e lunghezza dell’interno gamba.",
+      "Cappellini e berretti. Verifica circonferenza e regolazione.",
+      "Borse, cinture e orologi. Confronta dimensioni e accessori inclusi.",
+      "Maglie da calcio e abbigliamento da allenamento. Verifica i pezzi e le stampe.",
+      "Cuffie e altoparlanti. Controlla compatibilità, accessori e opzioni di spedizione.",
+      "Calze e articoli vari. Verifica quantità e condizioni di spedizione.",
+      "Completi con maglia e pantaloncini. Confronta le misure di entrambi i capi."
+    ]
+  },
+  "nl-NL": {
+    "overview": "Categoriegids",
+    "individual": "Over deze categorie",
+    "descriptions": [
+      "Sneakers, hardloopschoenen en slippers. Vergelijk je voetlengte met de maattabel.",
+      "Hoodies en truien. Controleer borstbreedte en mouwlengte.",
+      "T-shirts en sporttops. Bekijk het materiaal en de pasvorm.",
+      "Jassen en windjacks. Controleer de voering, sluiting en ruimte voor lagen.",
+      "Jeans, broeken en shorts. Vergelijk taille en binnenbeenlengte.",
+      "Petten, mutsen en hoeden. Controleer de hoofdomtrek en verstelbaarheid.",
+      "Tassen, riemen en horloges. Vergelijk afmetingen en meegeleverde accessoires.",
+      "Shirts en trainingskleding. Controleer welke delen en prints zijn inbegrepen.",
+      "Koptelefoons en speakers. Controleer compatibiliteit, accessoires en verzendopties.",
+      "Sokken en diverse artikelen. Let op aantallen en verzendvoorwaarden.",
+      "Sets met top en short. Vergelijk de maten van beide kledingstukken."
+    ]
+  },
+  "pl-PL": {
+    "overview": "Przewodnik po kategoriach",
+    "individual": "O tej kategorii",
+    "descriptions": [
+      "Sneakersy, buty do biegania i klapki. Porównaj długość stopy z tabelą rozmiarów.",
+      "Bluzy i swetry. Sprawdź szerokość w klatce piersiowej oraz długość rękawa.",
+      "Koszulki i odzież sportowa. Sprawdź materiał i krój.",
+      "Kurtki i wiatrówki. Sprawdź podszewkę, zapięcie i miejsce na dodatkowe warstwy.",
+      "Dżinsy, spodnie i szorty. Porównaj talię i długość wewnętrzną nogawki.",
+      "Czapki i kapelusze. Sprawdź obwód głowy i regulację.",
+      "Torby, paski i zegarki. Porównaj wymiary i zawartość zestawu.",
+      "Koszulki piłkarskie i stroje treningowe. Sprawdź elementy zestawu i nadruk.",
+      "Słuchawki i głośniki. Sprawdź zgodność, akcesoria i opcje wysyłki.",
+      "Skarpetki i drobiazgi. Sprawdź liczbę sztuk i warunki wysyłki.",
+      "Komplety z koszulką i szortami. Porównaj wymiary obu części."
+    ]
+  },
+  "pt-PT": {
+    "overview": "Guia de categorias",
+    "individual": "Sobre esta categoria",
+    "descriptions": [
+      "Sapatilhas, calçado de corrida e chinelos. Compare o comprimento do pé com a tabela.",
+      "Sweatshirts e camisolas. Verifique a largura do peito e o comprimento das mangas.",
+      "T-shirts e camisolas desportivas. Confirme o tecido e o corte.",
+      "Casacos e corta-ventos. Verifique forro, fecho e espaço para outras camadas.",
+      "Ganga, calças e calções. Compare cintura e comprimento interior da perna.",
+      "Bonés, gorros e chapéus. Verifique o perímetro e o ajuste.",
+      "Malas, cintos e relógios. Compare dimensões e acessórios incluídos.",
+      "Camisolas de futebol e roupa de treino. Confirme as peças e a personalização.",
+      "Auscultadores e colunas. Verifique compatibilidade, acessórios e envio.",
+      "Meias e artigos variados. Confirme quantidade e condições de envio.",
+      "Conjuntos de camisola e calções. Compare as medidas de ambas as peças."
+    ]
+  },
+  "sv-SE": {
+    "overview": "Kategoriguide",
+    "individual": "Om kategorin",
+    "descriptions": [
+      "Sneakers, löparskor och sandaler. Jämför fotlängden med storlekstabellen.",
+      "Hoodies och tröjor. Kontrollera bröstvidd och ärmlängd.",
+      "T-shirts och träningstoppar. Jämför tyg och passform.",
+      "Jackor och vindjackor. Kolla foder, stängning och plats för lager.",
+      "Jeans, byxor och shorts. Jämför midjemått och innerbenslängd.",
+      "Kepsar, mössor och hattar. Kontrollera huvudmått och justering.",
+      "Väskor, bälten och klockor. Jämför mått och tillbehör.",
+      "Tröjor och träningskläder. Kontrollera delar och tryck.",
+      "Hörlurar och högtalare. Kontrollera kompatibilitet, tillbehör och frakt.",
+      "Strumpor och småsaker. Kontrollera antal och fraktvillkor.",
+      "Set med överdel och shorts. Jämför båda plaggens mått."
+    ]
+  },
+  "da-DK": {
+    "overview": "Kategoriguide",
+    "individual": "Om kategorien",
+    "descriptions": [
+      "Sneakers, løbesko og sandaler. Sammenlign fodlængde med størrelsesguiden.",
+      "Hættetrøjer og strik. Tjek brystbredde og ærmelængde.",
+      "T-shirts og træningstoppe. Tjek stof og pasform.",
+      "Jakker og vindjakker. Se efter foring, lukning og plads til flere lag.",
+      "Jeans, bukser og shorts. Sammenlign talje og indvendig benlængde.",
+      "Kasketter, huer og hatte. Tjek hovedmål og justering.",
+      "Tasker, bælter og ure. Sammenlign mål og medfølgende tilbehør.",
+      "Fodboldtrøjer og træningstøj. Tjek dele og tryk.",
+      "Hovedtelefoner og højttalere. Kontrollér kompatibilitet, tilbehør og fragt.",
+      "Strømper og diverse artikler. Tjek antal og fragtvilkår.",
+      "Sæt med top og shorts. Sammenlign målene på begge dele."
+    ]
+  },
+  "nb-NO": {
+    "overview": "Kategoriguide",
+    "individual": "Om kategorien",
+    "descriptions": [
+      "Joggesko, løpesko og sandaler. Sammenlign fotlengden med størrelsestabellen.",
+      "Hettegensere og strikkegensere. Sjekk brystvidde og ermelengde.",
+      "T-skjorter og treningstopper. Sjekk stoff og passform.",
+      "Jakker og vindjakker. Sjekk fôr, lukking og plass til flere lag.",
+      "Jeans, bukser og shorts. Sammenlign livvidde og innvendig benlengde.",
+      "Capser, luer og hatter. Sjekk hodeomkrets og justering.",
+      "Vesker, belter og klokker. Sammenlign mål og tilbehør.",
+      "Trøyer og treningstøy. Sjekk hvilke deler og trykk som er inkludert.",
+      "Hodetelefoner og høyttalere. Sjekk kompatibilitet, tilbehør og frakt.",
+      "Sokker og småvarer. Sjekk antall og fraktvilkår.",
+      "Sett med overdel og shorts. Sammenlign målene på begge plagg."
+    ]
+  },
+  "fi-FI": {
+    "overview": "Tuoteryhmäopas",
+    "individual": "Tietoa tuoteryhmästä",
+    "descriptions": [
+      "Tennarit, juoksukengät ja sandaalit. Vertaa jalan pituutta kokotaulukkoon.",
+      "Hupparit ja neuleet. Tarkista rinnanympärys ja hihan pituus.",
+      "T-paidat ja treenipaidat. Tarkista materiaali ja istuvuus.",
+      "Takit ja tuulitakit. Tarkista vuori, kiinnitys ja tila välikerroksille.",
+      "Farkut, housut ja shortsit. Vertaa vyötäröä ja sisäsauman pituutta.",
+      "Lippikset, pipot ja hatut. Tarkista päänympärys ja säätömahdollisuus.",
+      "Laukut, vyöt ja kellot. Vertaa mittoja ja mukana tulevia osia.",
+      "Pelipaidat ja treeniasut. Tarkista osat ja painatukset.",
+      "Kuulokkeet ja kaiuttimet. Tarkista yhteensopivuus, varusteet ja toimitus.",
+      "Sukat ja pientavarat. Tarkista kappalemäärä ja toimitusehdot.",
+      "Paita- ja shortsisetit. Vertaa molempien vaatteiden mittoja."
+    ]
+  },
+  "cs-CZ": {
+    "overview": "Průvodce kategoriemi",
+    "individual": "O této kategorii",
+    "descriptions": [
+      "Tenisky, běžecká obuv a pantofle. Porovnejte délku chodidla s tabulkou.",
+      "Mikiny a svetry. Zkontrolujte šířku hrudníku a délku rukávu.",
+      "Trička a sportovní topy. Ověřte materiál a střih.",
+      "Bundy a větrovky. Prověřte podšívku, zapínání a prostor na vrstvení.",
+      "Džíny, kalhoty a šortky. Porovnejte pas a vnitřní délku nohavice.",
+      "Kšiltovky, čepice a klobouky. Ověřte obvod hlavy a nastavitelnost.",
+      "Tašky, pásky a hodinky. Porovnejte rozměry a příslušenství.",
+      "Dresy a tréninkové oblečení. Ověřte díly sady a potisk.",
+      "Sluchátka a reproduktory. Ověřte kompatibilitu, příslušenství a dopravu.",
+      "Ponožky a drobné zboží. Zkontrolujte počet kusů a podmínky dopravy.",
+      "Sady triček a šortek. Porovnejte rozměry obou částí."
+    ]
+  },
+  "ro-RO": {
+    "overview": "Ghidul categoriilor",
+    "individual": "Despre această categorie",
+    "descriptions": [
+      "Pantofi sport, pantofi de alergare și papuci. Compară lungimea piciorului cu tabelul.",
+      "Hanorace și pulovere. Verifică lățimea la piept și lungimea mânecii.",
+      "Tricouri și bluze sport. Verifică materialul și croiala.",
+      "Jachete și geci de vânt. Verifică dublura, închiderea și spațiul pentru straturi.",
+      "Blugi, pantaloni și șorturi. Compară talia și lungimea interioară.",
+      "Șepci, căciuli și pălării. Verifică circumferința și reglajul.",
+      "Genți, curele și ceasuri. Compară dimensiunile și accesoriile incluse.",
+      "Tricouri de fotbal și echipament. Verifică piesele și imprimeurile.",
+      "Căști și boxe. Verifică compatibilitatea, accesoriile și livrarea.",
+      "Șosete și articole diverse. Verifică numărul de bucăți și condițiile de livrare.",
+      "Seturi cu tricou și șort. Compară dimensiunile ambelor piese."
+    ]
+  },
+  "hu-HU": {
+    "overview": "Kategóriaútmutató",
+    "individual": "A kategóriáról",
+    "descriptions": [
+      "Edzőcipők, futócipők és papucsok. Vesd össze a talphosszt a mérettáblázattal.",
+      "Kapucnis felsők és pulóverek. Ellenőrizd a mellbőséget és az ujjhosszt.",
+      "Pólók és sportfelsők. Nézd meg az anyagot és a szabást.",
+      "Dzsekik és széldzsekik. Ellenőrizd a bélést, a záródást és a rétegek helyét.",
+      "Farmerek, nadrágok és rövidnadrágok. Hasonlítsd össze a derekat és a belső szárhosszt.",
+      "Sapkák és kalapok. Ellenőrizd a fejkerületet és az állíthatóságot.",
+      "Táskák, övek és órák. Nézd meg a méreteket és a tartozékokat.",
+      "Mezek és edzőruhák. Ellenőrizd a szett darabjait és a nyomtatást.",
+      "Fejhallgatók és hangszórók. Ellenőrizd a kompatibilitást, tartozékokat és szállítást.",
+      "Zoknik és kisebb cikkek. Nézd meg a darabszámot és a szállítás feltételeit.",
+      "Felsőből és rövidnadrágból álló szettek. Hasonlítsd össze mindkét darab méreteit."
+    ]
+  },
+  "el-GR": {
+    "overview": "Οδηγός κατηγοριών",
+    "individual": "Σχετικά με αυτήν την κατηγορία",
+    "descriptions": [
+      "Αθλητικά παπούτσια και παντόφλες. Σύγκρινε το μήκος του ποδιού με τον πίνακα.",
+      "Φούτερ και πουλόβερ. Έλεγξε το πλάτος στο στήθος και το μήκος του μανικιού.",
+      "Μπλουζάκια και αθλητικά τοπ. Έλεγξε το ύφασμα και τη γραμμή.",
+      "Μπουφάν και αντιανεμικά. Έλεγξε φόδρα, κλείσιμο και χώρο για στρώσεις.",
+      "Τζιν, παντελόνια και σορτς. Σύγκρινε τη μέση και το εσωτερικό μήκος.",
+      "Καπέλα και σκούφοι. Έλεγξε την περίμετρο και τη ρύθμιση.",
+      "Τσάντες, ζώνες και ρολόγια. Σύγκρινε διαστάσεις και παρελκόμενα.",
+      "Φανέλες και ρούχα προπόνησης. Έλεγξε τα κομμάτια και την εκτύπωση.",
+      "Ακουστικά και ηχεία. Έλεγξε συμβατότητα, παρελκόμενα και αποστολή.",
+      "Κάλτσες και διάφορα είδη. Έλεγξε τα τεμάχια και τους όρους αποστολής.",
+      "Σετ μπλούζας και σορτς. Σύγκρινε τις διαστάσεις και των δύο κομματιών."
+    ]
+  },
+  "bg-BG": {
+    "overview": "Ръководство за категориите",
+    "individual": "За тази категория",
+    "descriptions": [
+      "Маратонки и чехли. Сравнете дължината на стъпалото с таблицата.",
+      "Суитшърти и пуловери. Проверете ширината на гърдите и дължината на ръкава.",
+      "Тениски и спортни блузи. Проверете материята и кройката.",
+      "Якета и ветровки. Проверете подплатата, закопчаването и мястото за слоеве.",
+      "Дънки, панталони и шорти. Сравнете талията и вътрешната дължина на крачола.",
+      "Шапки и плетени шапки. Проверете обиколката и регулирането.",
+      "Чанти, колани и часовници. Сравнете размерите и аксесоарите.",
+      "Футболни фланелки и екипи. Проверете частите и щампата.",
+      "Слушалки и тонколони. Проверете съвместимостта, аксесоарите и доставката.",
+      "Чорапи и дребни стоки. Проверете броя и условията за доставка.",
+      "Комплекти с тениска и шорти. Сравнете мерките на двете части."
+    ]
+  },
+  "hr-HR": {
+    "overview": "Vodič kroz kategorije",
+    "individual": "O ovoj kategoriji",
+    "descriptions": [
+      "Tenisice i natikače. Usporedite duljinu stopala s tablicom veličina.",
+      "Majice s kapuljačom i puloveri. Provjerite širinu prsa i duljinu rukava.",
+      "Majice i sportski gornji dijelovi. Provjerite tkaninu i kroj.",
+      "Jakne i vjetrovke. Provjerite podstavu, kopčanje i prostor za slojeve.",
+      "Traperice, hlače i kratke hlače. Usporedite struk i unutarnju duljinu nogavice.",
+      "Kape i šeširi. Provjerite opseg glave i mogućnost podešavanja.",
+      "Torbe, remeni i satovi. Usporedite dimenzije i dodatke.",
+      "Dresovi i odjeća za trening. Provjerite dijelove i tisak.",
+      "Slušalice i zvučnici. Provjerite kompatibilnost, dodatke i dostavu.",
+      "Čarape i sitni proizvodi. Provjerite količinu i uvjete dostave.",
+      "Kompleti majice i kratkih hlača. Usporedite mjere oba dijela."
+    ]
+  },
+  "sk-SK": {
+    "overview": "Sprievodca kategóriami",
+    "individual": "O tejto kategórii",
+    "descriptions": [
+      "Tenisky, bežecká obuv a šľapky. Porovnajte dĺžku chodidla s tabuľkou.",
+      "Mikiny a svetre. Skontrolujte šírku hrudníka a dĺžku rukáva.",
+      "Tričká a športové topy. Skontrolujte materiál a strih.",
+      "Bundy a vetrovky. Skontrolujte podšívku, zapínanie a miesto na vrstvy.",
+      "Džínsy, nohavice a šortky. Porovnajte pás a vnútornú dĺžku nohavice.",
+      "Šiltovky, čiapky a klobúky. Overte obvod hlavy a nastaviteľnosť.",
+      "Tašky, opasky a hodinky. Porovnajte rozmery a príslušenstvo.",
+      "Dresy a tréningové oblečenie. Overte diely súpravy a potlač.",
+      "Slúchadlá a reproduktory. Overte kompatibilitu, príslušenstvo a dopravu.",
+      "Ponožky a drobný tovar. Skontrolujte počet kusov a podmienky dopravy.",
+      "Súpravy tričiek a šortiek. Porovnajte miery oboch častí."
+    ]
+  },
+  "sl-SI": {
+    "overview": "Vodnik po kategorijah",
+    "individual": "O tej kategoriji",
+    "descriptions": [
+      "Superge, tekaški čevlji in natikači. Primerjaj dolžino stopala s tabelo.",
+      "Puloverji in jopice s kapuco. Preveri širino prsi in dolžino rokava.",
+      "Majice in športni topi. Preveri tkanino in kroj.",
+      "Jakne in vetrovke. Preveri podlogo, zapiranje in prostor za plasti.",
+      "Kavbojke, hlače in kratke hlače. Primerjaj pas in notranjo dolžino hlačnice.",
+      "Kape in klobuki. Preveri obseg glave in nastavljivost.",
+      "Torbe, pasovi in ure. Primerjaj mere in priložene dodatke.",
+      "Dresi in oblačila za vadbo. Preveri kose kompleta in tisk.",
+      "Slušalke in zvočniki. Preveri združljivost, dodatke in dostavo.",
+      "Nogavice in drobni izdelki. Preveri število kosov in pogoje dostave.",
+      "Kompleti majic in kratkih hlač. Primerjaj mere obeh kosov."
+    ]
+  },
+  "et-EE": {
+    "overview": "Kategooriajuhend",
+    "individual": "Kategooria kohta",
+    "descriptions": [
+      "Tossud, jooksujalatsid ja plätud. Võrdle jalalaba pikkust suurustabeliga.",
+      "Pusad ja kampsunid. Kontrolli rinna laiust ja varruka pikkust.",
+      "T-särgid ja spordisärgid. Vaata kangast ja lõiget.",
+      "Joped ja tuulejoped. Kontrolli voodrit, kinnitusi ja ruumi aluskihtidele.",
+      "Teksad, püksid ja lühikesed püksid. Võrdle vöökohta ja sääre sisepikkust.",
+      "Nokamütsid, mütsid ja kübarad. Kontrolli peaümbermõõtu ja reguleerimist.",
+      "Kotid, vööd ja kellad. Võrdle mõõte ja komplekti sisu.",
+      "Mängusärgid ja trenniriided. Kontrolli komplekti osi ja trükki.",
+      "Kõrvaklapid ja kõlarid. Kontrolli ühilduvust, lisavarustust ja saatmist.",
+      "Sokid ja väiketarbed. Vaata tükkide arvu ja saatmistingimusi.",
+      "Särgi ja lühikeste pükste komplektid. Võrdle mõlema osa mõõte."
+    ]
+  }
+}

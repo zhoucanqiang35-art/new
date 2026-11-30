@@ -1,0 +1,405 @@
+{
+  "sources": {
+    "guide": [
+      "USFans Beginner’s Guide",
+      "USFans 新手指南",
+      "https://usfans.com/beginner-guide"
+    ],
+    "help": [
+      "USFans Help Center",
+      "USFans 帮助中心",
+      "https://usfans.com/help/category/all"
+    ],
+    "example": [
+      "USFans example listing",
+      "USFans 官方商品示例",
+      "https://www.usfans.com/product/1/990387291554"
+    ],
+    "qc": [
+      "USFans inspection policy",
+      "USFans 验货说明",
+      "https://www.usfans.com/help/HCON_STATIC_014"
+    ],
+    "storage": [
+      "USFans storage period",
+      "USFans 仓储期限",
+      "https://usfans.com/help/HCON_STATIC_071"
+    ],
+    "returns": [
+      "USFans return and exchange terms",
+      "USFans 退换条款",
+      "https://www.usfans.com/help/HCON_STATIC_006"
+    ],
+    "estimate": [
+      "USFans shipping estimator",
+      "USFans 运费估算",
+      "https://usfans.com/estimation"
+    ],
+    "billing": [
+      "USFans billing weight policy",
+      "USFans 计费重量规则",
+      "https://www.usfans.com/help/HCON_STATIC_053"
+    ],
+    "terms": [
+      "USFans Service Agreement",
+      "USFans 服务协议",
+      "https://www.usfans.com/page/serviceAgreement"
+    ],
+    "register": [
+      "USFans registration",
+      "USFans 注册",
+      "https://www.usfans.com/register?ref=T2JMMC"
+    ],
+    "products": [
+      "Browse products",
+      "浏览商品",
+      "/products/"
+    ],
+    "image": [
+      "Image search",
+      "图片搜索",
+      "/image-search/"
+    ]
+  },
+  "topics": [
+    {
+      "id": "about",
+      "en": "Getting started",
+      "zh": "入门与站点使用",
+      "questions": [
+        [
+          "independent",
+          "site",
+          "What is USFans Fins, and who handles my purchase?",
+          "USFans Fins is an independent catalog and research guide. Search and compare listings here, then open the corresponding listing on USFans or another displayed agent. The platform you select handles login, payment, warehousing, shipping and support for that order.",
+          "USFans Fins 是什么？由谁收款和发货？",
+          "USFans Fins 是独立商品目录和购物指南。你可以在这里搜索、比较，再打开 USFans 或所选代购平台的对应商品。登录、付款、仓储、发货和售后都由你下单的平台处理。"
+        ],
+        [
+          "agent",
+          "guide",
+          "How does the USFans shopping agent service work?",
+          "You submit a listing link and choose the item details. USFans buys it from the seller and receives it at a warehouse in China. After you review the item and its inspection photos, you submit a separate international parcel order and choose an available route.",
+          "USFans 代购是怎样运作的？",
+          "提交商品链接和所需规格后，USFans 向卖家采购，卖家将商品寄往中国仓库。入库后检查商品和验货图，再单独提交国际包裹并选择可用线路。"
+        ],
+        [
+          "marketplaces",
+          "guide",
+          "Which marketplaces can I buy from?",
+          "USFans public materials describe purchasing from Taobao, 1688 and Weidian. Link support and purchase eligibility vary by listing. If a public seller URL fails to resolve, verify that it still works on the marketplace and ask USFans support whether the item can be processed.",
+          "能从哪些平台买？",
+          "USFans 公开资料列出淘宝、1688 和微店。链接能否读取及商品能否购买，要看具体订单。链接无法识别时，先确认原平台商品页仍可打开，再询问 USFans 客服是否支持。"
+        ],
+        [
+          "search",
+          "products",
+          "What can I enter in the USFans Fins search box?",
+          "Try a product name, keyword, catalog ID, Weidian item ID, or a supported seller or catalog product URL. The category row narrows the current result set. Select all products to remove the category filter, or clear the search box and run the search again to remove the keyword.",
+          "本站搜索框支持哪些输入？",
+          "可以输入商品名、关键词、本站编号、微店商品编号，或受支持的卖家和目录商品链接。分类栏会筛选当前结果。点「查看全部商品」可清除分类，清空搜索框再搜索可去掉关键词。"
+        ],
+        [
+          "image",
+          "image",
+          "How does image search work, and do you store my upload?",
+          "Choose or drop a JPG, PNG, WebP or AVIF image up to 10 MB. Matching runs in your browser against indexed catalog images, and the image you select stays in the browser. Results rank visual resemblance. Use a close crop of one product, then verify the model and options on its detail page.",
+          "如何以图搜图？上传的图片会保存吗？",
+          "选择或拖入 10 MB 以内的 JPG、PNG、WebP 或 AVIF 图片。浏览器使用目录图片索引就地比对，你选择的原图留在浏览器里。结果按视觉相似度排序，建议裁到只剩一件商品，再进详情核对型号和规格。"
+        ],
+        [
+          "register",
+          "register",
+          "Where do I open a USFans account and get account support?",
+          "Use Join USFans to open the USFans registration page. Complete verification there and use the official help center or in-account support for password, login, account checks and payment questions. Keep verification codes and payment details in the official flow.",
+          "在哪里注册 USFans？账号问题找谁？",
+          "点击「加入 USFans」打开官方网站注册，验证也在官网完成。遇到登录、密码、账号审核或支付问题，应使用官网帮助中心或登录后的客服入口。验证码和支付信息只填在官方流程中。"
+        ]
+      ]
+    },
+    {
+      "id": "orders",
+      "en": "Ordering and payment",
+      "zh": "下单与付款",
+      "questions": [
+        [
+          "order",
+          "guide",
+          "How do I place my first order?",
+          "Open the seller listing in USFans, then confirm the color or style, size, quantity and any seller minimum. Check the seller price and China domestic delivery fee before you submit the order. Save the order number and review any request from the agent for missing instructions.",
+          "第一次怎么下单？",
+          "在 USFans 打开卖家商品，确认颜色或款式、尺码、数量，以及卖家的起订要求。提交前查清商品价和中国境内运费。保存订单编号，留意代购员是否请你补充规格或备注。"
+        ],
+        [
+          "variants",
+          "guide",
+          "Why might the variant or price differ between the subsite and USFans?",
+          "The subsite shows catalog data and reference prices. Seller listings can update, and sizes or colors may have different prices, minimum quantities or stock. Check the exact option and quantity on USFans immediately before payment. If the purchase page does not show the same variant, use the original listing link to confirm it.",
+          "为什么本站与 USFans 的规格或价格不一样？",
+          "本站显示目录数据和参考价格。卖家可能更新商品，不同尺码、颜色也可能有各自价格、库存或起订量。付款前以 USFans 的实际所选规格和数量为准。购买页找不到同款时，打开原商品链接核实。"
+        ],
+        [
+          "cost",
+          "guide",
+          "Which charges appear before and after warehouse arrival?",
+          "The item stage can include the seller price and China domestic shipping. The parcel stage can include international shipping, optional packaging or warehouse services, and route-specific charges. Checkout and the parcel estimate show what applies. Review each stage separately when budgeting.",
+          "到仓前后分别可能需要付哪些钱？",
+          "商品阶段可能包含货价和中国境内运费。包裹阶段可能包含国际运费、可选的包装或仓库服务，以及所选线路的其他费用。到下单和包裹估算页面查看实际账单，预算时分开计算这两个阶段。"
+        ],
+        [
+          "currency",
+          "site",
+          "Does the currency selector change the amount USFans charges?",
+          "It converts the subsite display from the catalog's CNY price using the reference exchange rate dated beside the listing price. It is independent of the language setting. USFans and your payment provider determine the checkout exchange rate, available payment currency and any processing fee.",
+          "币种切换会改变 USFans 扣款金额吗？",
+          "本站根据商品价旁标明日期的参考汇率换算目录中的人民币价格。语言与币种独立设置。实际结算汇率、可支付币种和处理费用由 USFans 及支付渠道决定。"
+        ],
+        [
+          "payment",
+          "help",
+          "How do I choose a payment method, and what if payment is pending?",
+          "Use a method displayed on your own USFans checkout screen. Availability can vary by currency, region, account or transaction. If the provider has charged you but USFans still shows payment pending, check both sides and contact official payment support with the order and transaction references before paying again.",
+          "如何选择付款方式？已扣款但订单待付款怎么办？",
+          "使用你在 USFans 收银台能看到的方式，选项会因币种、地区、账号或交易而异。支付渠道已经扣款但 USFans 仍显示待付款时，先查双方记录，带上订单号和交易流水号联系官方付款客服，再决定是否重新付款。"
+        ],
+        [
+          "domestic",
+          "guide",
+          "What is domestic shipping, and can orders from one store share it?",
+          "Domestic shipping is the seller-to-warehouse leg inside China. A seller may combine items from the same store or charge each separately based on the order, weight and product rules. Confirm the amount shown for your cart rather than assuming that two listings have the same fee.",
+          "中国境内运费是什么？同店商品能合算吗？",
+          "这是卖家到中国仓库这一段的运费。卖家是否合算，要看订单、重量和商品规则。即使同店购买，也要以确认购物车时显示的金额为准。"
+        ],
+        [
+          "status",
+          "guide",
+          "What should I do if the agent needs my confirmation, or the seller is out of stock?",
+          "Open the official order details and read the order message. A seller may change its available options or ask for extra information before an order can proceed. Confirm a different item or extra charge only after checking it. If the original cannot be purchased, ask USFans which cancellation or refund option applies.",
+          "代购员等我确认，或者卖家缺货，怎么办？",
+          "打开官网订单详情查看消息。卖家可能变更可选规格，或者需要你补充信息。接受换款或补差价前先核对。如原商品无法采购，查看 USFans 提供的取消或退款选项。"
+        ],
+        [
+          "change",
+          "help",
+          "Can I change a size or cancel after submitting an order?",
+          "Contact USFans from the order page as soon as you notice an error. Whether the agent can change or stop the order depends on whether it has purchased it, whether the seller has dispatched it, and what the seller allows. If it has already arrived, use the applicable after-sales process.",
+          "提交订单后还能改尺码或取消吗？",
+          "发现错误后尽快从 USFans 订单页联系代购员。是否能改或撤，要看平台是否已采购、卖家是否已发货，以及卖家规则。已经到仓的商品应走适用的售后流程。"
+        ]
+      ]
+    },
+    {
+      "id": "warehouse",
+      "en": "Warehouse, QC and storage",
+      "zh": "到仓、验货与存放",
+      "questions": [
+        [
+          "arrival",
+          "guide",
+          "Why does the order say received while the item is missing from My Warehouse?",
+          "Carrier delivery to the warehouse and stock-in are separate events. USFans still needs to identify, inspect, photograph and register the item. Check the order status and warehouse view. If it remains unmatched, give support the order ID and domestic tracking number.",
+          "物流显示签收，为什么仓库里还没有商品？",
+          "快递签收和商品入库是两件事。仓库通常还需认领、检查、拍照并登记。先查订单状态和仓库页面，如长时间未匹配，把订单编号和境内运单号提供给客服。"
+        ],
+        [
+          "official-photos",
+          "qc",
+          "Where can I see my own warehouse QC photos?",
+          "In USFans, open your account's Warehouse view after the item is stocked in, then open the item and its inspection photos. Compare the ordered option with the visible labels, color, count and condition. Product pages may show example QC images. Use photos from your own order when deciding whether to ship.",
+          "在哪里查看我这一单的验货图？",
+          "商品入库后，在 USFans 个人中心进入仓库，打开该商品的验货照片。对照订单检查型号标签、颜色、数量和可见状态。公开商品页的示例图可供参考，是否发货应以你这一单的仓库照片为依据。"
+        ],
+        [
+          "photo-count",
+          "example",
+          "How many free photos will my order receive?",
+          "Photo counts shown on USFans vary by page and inspection arrangement. A current official product page reviewed for this guide displays an advertised range of 3–7 photos. Treat the photos and any additional photo options shown for your own warehouse item as the applicable information.",
+          "一单会收到几张免费验货图？",
+          "USFans 不同页面和验货安排展示的数量可能不同。本次核对的一张官网商品页标示 3–7 张。以你自己仓库商品页面实际收到的照片和可选补拍服务为准。"
+        ],
+        [
+          "subsite-photos",
+          "site",
+          "What is the difference between Seller photos and QC on this subsite?",
+          "Seller photos come from the listing gallery and help you compare variants. A section labeled QC uses warehouse images supplied by the catalog source for that listing, when available. Those public images are reference material. Your order's warehouse photos are in your USFans account.",
+          "本站的「卖家图片」和「QC」有什么区别？",
+          "卖家图片来自商品轮播或详情图，用来对比款式。标为 QC 的图来自目录数据源提供的对应商品仓库图片，有数据时才会展示。公开图片是参考资料，你自己的订单照片请到 USFans 账号仓库查看。"
+        ],
+        [
+          "scope",
+          "qc",
+          "What can a standard QC check actually verify?",
+          "USFans describes checking visible features such as a garment's color, marked size and obvious damage. Photos may miss fine flaws, fit, internal defects and the quality of materials. Its help page says a standard electronics inspection checks appearance and accessories, without powering the item on. Use the seller specs for performance and sizing information.",
+          "普通验货到底能查什么？",
+          "USFans 说明通常可核对衣物颜色、所标尺码及明显破损等可见问题。图片可能看不到细小瑕疵、实际合身度、内部故障或材质细节。官方帮助页说明，普通电子产品验货只核对外观和配件，不通电测试。性能与尺寸仍要核对卖家规格。"
+        ],
+        [
+          "authenticity",
+          "terms",
+          "Do photos establish whether an item is authentic?",
+          "Photos can help compare visible condition and the received option. Authenticity requires evidence from the seller, brand or an independent authentication service. If authenticity matters, check the seller's documentation before ordering.",
+          "验货图能证明商品是正品吗？",
+          "验货图可以帮助核对外观状态和收到的款式。真伪需另行核查卖家、品牌或独立鉴定服务能提供的证据。如果你重视真伪，建议在下单前核对卖家凭证。"
+        ],
+        [
+          "extra",
+          "help",
+          "How do I ask for additional measurements or close-up photos?",
+          "Check the warehouse item's detailed-photo or value-added options. State the exact shot or measurement you need, such as an insole length with a ruler or a photo of an inside label. Review any fee and wait for the answer before submitting the parcel.",
+          "想补拍近照或测量尺寸，怎么要求？",
+          "查看仓库商品的细节拍照或增值服务，明确写出需要的角度或尺寸，例如用尺拍鞋垫长度、拍内侧尺码标。先确认费用，收到结果后再提交包裹。"
+        ],
+        [
+          "storage",
+          "storage",
+          "How long can items stay in the warehouse?",
+          "The official storage article lists 90 days for purchasing-agent parcels and 60 days for forwarding parcels, counted from the warehoused status. Check the deadline for the actual item in your account. After the applicable limit, the help page says unhandled goods can be treated as abandoned and disposed of.",
+          "仓库能存多久？",
+          "官方帮助文章写明，代购件存放 90 天，转运件存放 60 天，从进入已入库状态计算。以账号内该商品显示的截止日期为准。超期又未安排处理的货物，官方说明可能按弃置处理。"
+        ],
+        [
+          "wrong-item",
+          "qc",
+          "What if the QC photos show the wrong color, quantity or damage?",
+          "Save the QC photos and the original seller listing, identify the exact mismatch, and contact USFans using that order's after-sales entry. Keep the item in the warehouse while the agent checks with the seller. A quality issue and a change-of-mind return follow different responsibility and fee rules.",
+          "QC 图看出颜色、数量不对或有损坏，怎么办？",
+          "保存验货图和原商品记录，写清具体差异，通过该订单的售后入口联系 USFans。代购员与卖家核实期间先不要合包发出。质量问题与无理由退货的责任认定、费用规则不同。"
+        ]
+      ]
+    },
+    {
+      "id": "shipping",
+      "en": "Consolidation and international shipping",
+      "zh": "合包与国际运输",
+      "questions": [
+        [
+          "combine",
+          "guide",
+          "Can I ship items from different sellers together?",
+          "When all selected items are stored, open My Warehouse and select the eligible items you want in one parcel. Compare the bundled route and total against separate parcels when the items are large or have different shipping restrictions. Consolidation may change the options and final chargeable weight.",
+          "不同卖家的商品可以合包发吗？",
+          "所选商品都入库后，在「我的仓库」选择符合条件的商品合包。体积较大或运输限制不同的商品，可比较合包和分开发送的线路及总价。合包会影响可选线路及最终计费重量。"
+        ],
+        [
+          "estimate",
+          "estimate",
+          "How can I estimate international shipping before I order?",
+          "Open USFans Shipping Fee Estimation. Enter the destination, then use the estimator option for item link or weight. For a weight-based estimate, use realistic packed weight and dimensions, and add category or postal code where the form requests them. Once the warehouse packs the parcel, consult the updated amount.",
+          "下单前怎样预估国际运费？",
+          "打开 USFans 运费估算，选目的地，再按页面提供的商品链接或重量模式查询。按重量估算时用接近实际的包装后重量和尺寸，需要时填商品类别和邮编。仓库打包后再核对更新后的费用。"
+        ],
+        [
+          "volume",
+          "billing",
+          "What is the difference between actual and volumetric weight?",
+          "Actual weight is what the scale measures. Volumetric weight reflects parcel size using the route's calculation. On routes that bill for volume, a bulky parcel can be charged at the greater of the actual and volumetric figures. Check the selected route for the divisor, rounding unit and limits.",
+          "实重、体积重有什么区别？",
+          "实重是称出的实际重量。体积重是按所选线路规则将包裹体积换算出的重量。按体积计费的线路可能取实重和体积重中较高者。除数、进位单位和限额以所选线路规则为准。"
+        ],
+        [
+          "adjustment",
+          "billing",
+          "Why did my international shipping amount change after payment?",
+          "The initial amount can use the warehouse system's estimated packaging and weight. Final packing, measurement or a carrier adjustment can change the billed amount. The official billing article describes notices for underpayment and credits to USFans balance for qualifying overpayments. Check the parcel's actual billing detail and adjustment entry.",
+          "为什么付完国际运费，金额还会变化？",
+          "初始金额可能按系统估算的包装和重量计算。实际打包、复称复量或承运方调整后，计费金额可能改变。官方说明差额不足会提示补款，符合条件的多收款会退到 USFans 余额。到包裹详情核对实计重量和差额记录。"
+        ],
+        [
+          "no-route",
+          "estimate",
+          "What if no shipping line is available for my parcel?",
+          "Check the destination details, item profiles and package dimensions. A route can be unavailable because of the item mix, category restrictions, or parcel size and weight. Ask USFans whether a compliant split or a different available line would work before submitting the parcel.",
+          "没有线路可选怎么办？",
+          "先检查目的地地址、商品分类和包裹尺寸。商品组合、分类限制或包裹尺寸重量都可能导致没有可选线路。正式提交前可请 USFans 核实是否能合规拆包或改走其他可用线路。"
+        ],
+        [
+          "packaging",
+          "guide",
+          "Which packaging choices should I review before submitting?",
+          "Check whether the route offers box removal, reinforcement or other packaging services. Removing packaging may reduce volume, while preserving it can matter for damage protection, resale requirements, or receipts. Review any packing charge and how it changes the estimated parcel size.",
+          "提交前要看哪些包装选项？",
+          "查看所选线路是否提供去盒、加固等包装服务。去包装可能减少体积，保留包装可能关系运输保护、退换时的二次销售要求或收货核对。提交前查清包装费用和对体积预估的影响。"
+        ],
+        [
+          "customs",
+          "terms",
+          "How do I check customs duties and shipment restrictions?",
+          "Review the selected route's item restrictions and any tax or duties description. Use accurate item and value information in the requested declaration. Who pays duties and whether documents are needed depend on the route and rules at the destination. Use current official customs guidance for the receiving country.",
+          "如何核对海关税费与运输限制？",
+          "查所选线路的商品限制和税费说明，并按要求提供准确的商品及价值信息。税费由谁承担、是否需要补充文件，取决于线路和收件地规定。查收件地海关发布的现行官方指引。"
+        ],
+        [
+          "timeline",
+          "help",
+          "How long does international delivery take?",
+          "Read the route estimate shown for your destination and parcel. Seller dispatch, warehouse handling and international transit are separate stages. Holidays, tracking handoffs and customs processing can affect the actual date. Check the carrier's tracking after dispatch for the most recent scan.",
+          "国际快递多久能到？",
+          "查看符合你目的地及包裹条件的线路预估。卖家发货、仓库处理和国际运输是不同阶段，遇到节假日、交接或海关处理，实际日期会变化。发货后看承运方最新扫描记录。"
+        ]
+      ]
+    },
+    {
+      "id": "support",
+      "en": "Tracking, returns and support",
+      "zh": "物流、退换与售后",
+      "questions": [
+        [
+          "track",
+          "guide",
+          "Where do I find my international tracking number?",
+          "Open the parcel list in your USFans account and select the dispatched parcel. Use the tracking number shown with the route and, where applicable, the last-mile number provided later. A shipping label can be created before the first carrier scan appears.",
+          "国际运单号在哪里找？",
+          "登录 USFans，进入账号的包裹列表，打开已发出的包裹。使用线路详情里的追踪号码；若后续另有末端派送单号，也可用它查询。已建运单标签时，承运方首条扫描记录可能还未产生。"
+        ],
+        [
+          "tracking-gap",
+          "help",
+          "What if tracking stops updating?",
+          "Check both the tracking shown by USFans and the carrier's own page. If the parcel has passed the route's normal investigation threshold or the carrier requests documents, contact USFans with the parcel ID, tracking number and latest event. Keep screenshots and the date of the last scan.",
+          "物流长时间没更新怎么办？",
+          "同时查看 USFans 和承运方官网的物流记录。超过线路所列的查件时间，或承运方要求补材料时，把包裹编号、运单号和最新一条事件发给 USFans。保留截屏和最后扫描日期。"
+        ],
+        [
+          "return",
+          "returns",
+          "Can I request a no-reason return, and when does the clock begin?",
+          "The indexed USFans help article describes a 120-hour request window for eligible goods after stock-in, starting from the following hour. Seller acceptance, resale condition, item category and the account's displayed deadline matter. Start through the order's after-sales entry while the goods are still at the warehouse.",
+          "支持无理由退货吗？从什么时候开始计时？",
+          "USFans 帮助文章写明，符合条件的商品在入库后有 120 小时提交申请，按状态变更后下一小时计时。是否受理还要看卖家承诺、可二次销售状态、类目和订单页截止时间。商品还在仓时，从订单的售后入口发起。"
+        ],
+        [
+          "return-cost",
+          "returns",
+          "Does a free return service mean there are no shipping charges?",
+          "The service-fee allowance and the shipping costs are separate. For a change-of-mind return, the order can still incur domestic shipping, seller-to-warehouse charges or exchange delivery fees. For a quality issue, upload evidence so the agent can verify responsibility and show the applicable amount.",
+          "免费退换是不是不用出运费？",
+          "服务费减免与物流费分别计算。无理由退换仍可能涉及寄回卖家、首次寄到仓库或换货重寄的境内运费。质量问题应上传证据，由代购员核实责任后确认适用费用。"
+        ],
+        [
+          "after-delivery",
+          "help",
+          "What should I do if the delivered parcel has missing or damaged items?",
+          "Keep the outer box, shipping label and inner packing. Document the arrival and condition, including damaged areas and missing line items. Open the official parcel after-sales entry promptly and attach clear photos or an unboxing video if available. The route's claim conditions and deadlines determine next steps.",
+          "收到包裹后发现少件或破损怎么办？",
+          "保留外箱、物流面单和内包装。记录包裹签收和商品状态，拍清破损部位并列出缺少的商品。尽快从官网包裹售后入口提交，附清晰照片，有开箱视频也可提供。后续按所选线路的索赔条件和截止时间处理。"
+        ],
+        [
+          "insurance",
+          "terms",
+          "How does parcel insurance affect a loss or damage claim?",
+          "Before purchase, read the route's coverage, limits, excluded items and required evidence. Keep the parcel details and proof of shipment. After an incident, send USFans the case and supporting records through the official parcel channel, which can direct you to the appropriate provider and procedure.",
+          "包裹保险对丢件或破损理赔有什么影响？",
+          "购买前要读所选线路的保障范围、赔付上限、除外项目和证据要求，留好包裹资料及发货凭证。出问题后通过官方包裹渠道提交情况和证明，按适用的承运或理赔流程继续处理。"
+        ],
+        [
+          "refund",
+          "help",
+          "Where can I check a refund and what details should I provide to support?",
+          "Open the related product order or parcel to see the refund event. Distinguish an account-balance adjustment from a return to the original payment method, and check the payment record for timing. Give support the specific order or parcel number, payment reference, date and relevant screenshots.",
+          "在哪里查退款？找客服需要提供什么？",
+          "打开对应商品订单或包裹，看是否有退款记录。区分退回平台余额与原支付渠道退款，并核对付款记录的到账进度。联系客服时提供对应订单号或包裹号、付款流水、日期及相关截图。"
+        ]
+      ]
+    }
+  ]
+}
