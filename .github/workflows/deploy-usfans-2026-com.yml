@@ -1,0 +1,33 @@
+name: Deploy USFans 2026 Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-usfans-2026-com.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: usfans-2026-com-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check build output
+        run: |
+          node --check usfans-2026-com/_worker.js
+          node --check usfans-2026-com/shop.js
+          test -s usfans-2026-com/index.html
+          test -s usfans-2026-com/preview-data/catalog.json
+      - name: Publish USFans 2026 to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler pages deploy usfans-2026-com --project-name usfans-2026-com --branch main --commit-hash "$GITHUB_SHA"
