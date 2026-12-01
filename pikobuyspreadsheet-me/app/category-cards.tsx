@@ -14,31 +14,29 @@ const labels = {
 } as const;
 
 const categoryData = [
-  { route: "shoes", icon: Footprints },
-  { route: "shoes", icon: Footprints },
-  { route: "t-shirts", icon: Shirt },
-  { route: "hoodies-sweaters", icon: Shirt },
-  { route: "jackets", icon: Layers3 },
-  { route: "pants-shorts", icon: PanelTop },
-  { route: "bags", icon: ShoppingBag },
-  { route: "pants-shorts", icon: PanelTop },
-  { route: "accessories", icon: Glasses },
-  { route: "accessories", icon: Gem },
-  { route: "accessories", icon: Watch },
-  { route: "hoodies-sweaters", icon: Shirt },
+  { id: "shoes", icon: Footprints },
+  { id: "sneakers", icon: Footprints },
+  { id: "t-shirts", icon: Shirt },
+  { id: "hoodies", icon: Shirt },
+  { id: "jackets", icon: Layers3 },
+  { id: "pants", icon: PanelTop },
+  { id: "bags", icon: ShoppingBag },
+  { id: "shorts", icon: PanelTop },
+  { id: "accessories", icon: Glasses },
+  { id: "jewelry", icon: Gem },
+  { id: "watches", icon: Watch },
+  { id: "sweaters", icon: Shirt },
 ] as const;
-
-const filterKeys = ['shoes','sneakers','t-shirts','hoodies-sweaters','jackets','pants-shorts','bags','shorts','accessories','jewelry','watches','sweaters'];
 
 export default function CategoryCards({ lang = "en" }: { lang?: Language }) {
   const root = prefix(lang);
-  const names = lang in labels ? labels[lang as keyof typeof labels] : filterKeys.map(key => catalogCategories(lang).find(row => row.id === key)?.name);
+  const names = lang in labels ? labels[lang as keyof typeof labels] : categoryData.map(({id}) => catalogCategories(lang).find(row => row.id === id)?.name);
 
   return <div className="category-icon-grid">
-    {categoryData.map(({ route, icon: Icon }, index) => <a
+    {categoryData.map(({ id, icon: Icon }, index) => <a
       className="category-icon-card"
-      href={`${root}/categories/${route}`}
-      key={`${route}-${index}`}
+      href={`${root}/search?category=${id}`}
+      key={id}
     >
       <span className="category-icon"><Icon size={29} strokeWidth={1.8}/></span>
       <strong>{names[index]}</strong>

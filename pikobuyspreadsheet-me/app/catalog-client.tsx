@@ -31,6 +31,8 @@ const retryLabel: Record<Language, string> = {
   ro: 'Încearcă din nou', hu: 'Próbáld újra', el: 'Δοκιμάστε ξανά',
 };
 const categoryAliases: Record<string, RegExp> = {
+  hoodies: /\b(?:hoodies?|hooded (?:sweatshirts?|pullovers?))\b/i,
+  pants: /\b(?:pants|trousers|jeans|joggers|sweatpants|chinos|leggings|corduroys|overalls)\b/i,
   bags: /\b(?:bags?|backpacks?|totes?|crossbod(?:y|ies)|handbags?|satchels?|rucksacks?)\b/i,
   sneakers: /\b(?:sneakers?|trainers?|running shoes|basketball shoes|dunks?|jordans?|air force|yeezy|new balance|samba)\b/i,
   shorts: /\b(?:shorts|bermudas|cargo short)\b/i,
@@ -42,9 +44,19 @@ const queryCategories: Record<string,string> = {
   sneakers: 'shoes', '运动鞋': 'shoes', '鞋': 'shoes', 'スニーカー': 'shoes', '운동화': 'shoes',
   hoodies: 'hoodies-sweaters', '卫衣': 'hoodies-sweaters', 'パーカー': 'hoodies-sweaters', '후드티': 'hoodies-sweaters',
 };
+const parentCategory: Record<string, string> = {
+  sneakers: 'shoes',
+  pants: 'pants-shorts',
+  shorts: 'pants-shorts',
+  hoodies: 'hoodies-sweaters',
+  sweaters: 'hoodies-sweaters',
+};
 function matchesCategory(row: Row, category: string) {
-  return row[3].startsWith('/' + category + '/') ||
-    (Object.hasOwn(categoryAliases, category) && categoryAliases[category].test(row[2] + ' ' + row[3].replaceAll('-', ' ')));
+  const [, source, slug = ''] = row[3].split('/');
+  if (source === category) return true;
+  const parent = parentCategory[category];
+  if (parent && source !== parent) return false;
+  return Object.hasOwn(categoryAliases, category) && categoryAliases[category].test(row[2] + ' ' + slug.replaceAll('-', ' '));
 }
 
 async function json<T>(url: string): Promise<T> {

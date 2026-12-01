@@ -24,8 +24,9 @@ export async function CatalogSearchPage({lang = 'en', searchParams, heading, chi
   const category = string('category').slice(0, 40);
   const page = Math.min(10000, Math.max(1, Number.parseInt(string('page'), 10) || 1));
   const t = labels(lang);
+  const categoryName = category && catalogCategories(lang).find(item => item.id === category)?.name;
   return <><SiteHeader lang={lang}/><main className="piko-content piko-catalog-page">
-    <h1>{heading || (query ? t.results : t.catalog)}</h1>
+    <h1>{heading || (query ? t.results : categoryName || t.catalog)}</h1>
     <CatalogListing lang={lang} query={query} category={category} page={page}/>
     {children}
   </main><SiteFooter lang={lang}/></>;
