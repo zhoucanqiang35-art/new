@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import Site from "../site";
+import { notFound } from "next/navigation";
+import Site, { type Section } from "../site";
+import { isLanguage, labels, localeList, prefix } from "../catalog-language";
 import { researchArticles } from "../articles";
 import contentTranslations from "../content-translations.json";
+import { extraEditorial, homeTitle } from "../additional-editorial";
 import { localizedArticleFallback } from "../editorial-localization";
 
-type Props = { params: Promise<{ path?: string[] }> };
-const langs = new Set(["de","fr","es","it","pt","nl","pl","sv"]);
-const sections = new Set(["categories","products","guides","articles","faq"]);
+type Props = {
+  params: Promise<{ path?: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+const sections = new Set<Section>(["categories","products","guides","articles","faq","image-search","product"]);
+const editorialLocales = ["en","de","fr","es","it","pt","nl","pl","sv"];
 const localizedMeta: Record<string, Record<string, { title: string; description: string }>> = {
   de: {
     home: { title: "PikoBuy Spreadsheet 2026 | Funde, QC & Versand", description: "Unabhängige PikoBuy-Spreadsheet-Recherche: Funde suchen, Listings vergleichen, QC-Fotos prüfen und Versand planen." },
@@ -25,15 +31,24 @@ const localizedMeta: Record<string, Record<string, { title: string; description:
 };
 
 function parse(path: string[] = []) {
-  const lang = path[0] && langs.has(path[0]) ? path[0] : "en";
-  const candidate = lang === "en" ? path[0] : path[1];
-  const section = candidate && sections.has(candidate) ? candidate : "home";
-  const articleSlug = section === "articles" ? (lang === "en" ? path[1] : path[2]) : undefined;
-  return { lang, section, articleSlug };
+  const [first, ...tail] = path;
+  const lang = isLanguage(first) ? first : "en";
+  const [candidate, detail, ...rest] = isLanguage(first) ? tail : path;
+  const section = candidate === "search" ? "products" : (candidate || "home") as Section;
+  if ((candidate && !sections.has(section)) || rest.length) notFound();
+  if (section === "product") {
+    if (!detail || !/^\d{6,16}$/.test(detail)) notFound();
+    return {lang, section, id:detail};
+  }
+  if (detail && (section !== "articles" || !researchArticles.some(article => article.slug === detail))) notFound();
+  return {lang, section, articleSlug:section === "articles" ? detail : undefined};
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { lang, section, articleSlug } = parse((await params).path);
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const { lang, section, articleSlug, id } = parse((await params).path);
+  const t = labels(lang);
+  const filters = await searchParams;
+  const filtered = section === "products" && ["q", "keywords", "category", "page"].some(key => Boolean(filters[key]));
   const title: Record<string,string> = {
     home:"PikoBuy Spreadsheet 2026 | Finds, QC & Shipping Research",
     categories:"PikoBuy Spreadsheet Categories | Shoes, Clothing & More",
@@ -44,24 +59,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
   const localizedArticles = lang === "en" ? researchArticles : ((contentTranslations as unknown as Record<string,{researchArticles:typeof researchArticles}>)[lang]?.researchArticles || []);
   const baseArticle = researchArticles.find(item=>item.slug===articleSlug);
-  const article = localizedArticles.find(item=>item.slug===articleSlug) || (lang === "en" || !baseArticle ? baseArticle : localizedArticleFallback(lang as "de" | "fr" | "es" | "it" | "pt" | "nl" | "pl" | "sv", baseArticle));
-  const current = section === "home" ? "" : article ? `articles/${article.slug}` : section;
-  const canonical=lang === "en" ? `/${current}` : `/${lang}/${current}`;
-  const languageAlternates=Object.fromEntries([
-    ["en",`/${current}`],
-    ...["de","fr","es","it","pt","nl","pl","sv"].map(code=>[code,`/${code}/${current}`]),
-    ["x-default",`/${current}`]
-  ]);
+  const article = localizedArticles.find(item=>item.slug===articleSlug) || (lang === "en" || !baseArticle ? baseArticle : editorialLocales.includes(lang) ? localizedArticleFallback(lang as "de" | "fr" | "es" | "it" | "pt" | "nl" | "pl" | "sv", baseArticle) : undefined);
+  const current = section === "home" ? "" : articleSlug ? `articles/${articleSlug}` : id ? `product/${id}` : section;
+  const localeUrl = (code: typeof lang) => (prefix(code) + (current ? "/" + current : "")) || "/";
+  const noIndex = section === "product" || filtered || Boolean(articleSlug && !editorialLocales.includes(lang));
+  const eligibleLocales = articleSlug ? localeList.filter(code => editorialLocales.includes(code)) : localeList;
+  const languageAlternates = Object.fromEntries([...eligibleLocales.map(code => [code, localeUrl(code)]), ["x-default", localeUrl("en")]]);
+  const storefrontTitle = {products:t.catalog, "image-search":t.image, product:id ? t.details + " " + id : t.details};
+  const customTitle = storefrontTitle[section as keyof typeof storefrontTitle];
+  const extra = extraEditorial(lang);
   const local = localizedMeta[lang]?.[section];
+  const extraPageTitle = extra && {home:homeTitle(lang), categories:t.categories, guides:t.works, articles:t.articles, faq:t.faq}[section as "home" | "categories" | "guides" | "articles" | "faq"];
+  const extraArticleTitle = articleSlug && extra?.articleTitles[researchArticles.findIndex(entry => entry.slug === articleSlug)];
   return {
-    title: article ? (article.seoTitle || `${article.title} | PikoBuy Spreadsheet`) : (local?.title || title[section]),
-    description:article?.description || local?.description || "Independent PikoBuy spreadsheet research for US and European shoppers. Search FindSpreadsheet products, check listings and plan warehouse QC and shipping.",
+    title: extraArticleTitle ? extraArticleTitle + " | PikoBuy Spreadsheet" : article ? (article.seoTitle || `${article.title} | PikoBuy Spreadsheet`) : (customTitle ? customTitle + " | PikoBuy Spreadsheet" : local?.title || extraPageTitle || title[section]),
+    description:article?.description || (section === "image-search" ? t.drop : undefined) || local?.description || extra?.search || "Independent PikoBuy spreadsheet research for US and European shoppers. Search FindSpreadsheet products, check listings and plan warehouse QC and shipping.",
     keywords:article?.keywords,
-    robots:{index:true,follow:true},
-    alternates:{canonical,languages:languageAlternates},
+    robots:{index:!noIndex,follow:true},
+    alternates:{canonical:localeUrl(lang),languages:noIndex ? undefined : languageAlternates},
   };
 }
 
-export default async function Page({ params }: Props) {
-  return <Site {...parse((await params).path)} />;
+export default async function Page({ params, searchParams }: Props) {
+  const {path} = await params;
+  const props = parse(path);
+  const query = await searchParams;
+  const get = (key: string) => typeof query[key] === "string" ? query[key] : "";
+  return <Site {...props}
+    query={(get("q") || get("keywords")).trim().slice(0, 180)}
+    category={get("category").slice(0, 40)}
+    page={Math.max(1, Number.parseInt(get("page"), 10) || 1)}
+  />;
 }

@@ -3,8 +3,9 @@ import { join } from "node:path";
 
 const origin = "https://pikobuyspreadsheet.us";
 const output = join(process.cwd(), "dist", "client");
-const languages = ["", "de", "fr", "es", "it", "pt", "nl", "pl", "sv"];
-const sections = ["", "categories", "products", "guides", "articles", "faq"];
+const editorialLanguages = ["", "de", "fr", "es", "it", "pt", "nl", "pl", "sv"];
+const languages = [...editorialLanguages, "zh", "ja", "ko", "ar", "ru", "tr", "da", "no", "fi", "cs", "ro", "hu", "el"];
+const sections = ["", "categories", "products", "guides", "articles", "faq", "image-search"];
 const articles = [
   "pikobuy-shipping-to-us-real-estimate",
   "pikobuy-shipping-europe-vat-routes",
@@ -19,8 +20,8 @@ const articles = [
 const urls = languages.flatMap((language) => {
   const prefix = language ? `/${language}` : "";
   return [
-    ...sections.map((section) => `${origin}${prefix}${section ? `/${section}` : "/"}`),
-    ...articles.map((slug) => `${origin}${prefix}/articles/${slug}`),
+    ...sections.map((section) => `${origin}${prefix}${section ? `/${section}` : prefix ? "" : "/"}`),
+    ...(editorialLanguages.includes(language) ? articles : []).map((slug) => `${origin}${prefix}/articles/${slug}`),
   ];
 });
 

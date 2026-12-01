@@ -51,11 +51,15 @@ cat > "${SITES_PROJECT_ROOT}/dist/client/_routes.json" <<'EOF'
   "exclude": [
     "/assets/*",
     "/favicon.svg",
+    "/pikobuy-icon.png",
+    "/data/*",
+    "/guide/*",
+    "/agent-logos/*",
+    "/qc-thumbnails/*",
     "/file.svg",
     "/globe.svg",
     "/window.svg",
     "/pikobuy-logo.png",
-    "/pikobuy-spreadsheet-us-hero.png",
     "/robots.txt",
     "/sitemap.xml",
     "/sitemap-google.txt"
