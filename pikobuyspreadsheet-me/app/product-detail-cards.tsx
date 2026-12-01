@@ -1,3 +1,4 @@
+import { prefix, type Language } from "./catalog-language";
 import { ArrowRight, Camera, ExternalLink, PackageCheck, Ruler } from "lucide-react";
 
 type Locale = "en"|"de"|"fr"|"es"|"it"|"pt"|"nl"|"pl";
@@ -14,7 +15,7 @@ const copy: Record<Locale,{inspect:string;source:string;sourceText:string;qc:str
   pl:{inspect:"KONTROLE WŁAŚCIWE DLA PRODUKTU",source:"Źródło i wariant",sourceText:"Zapisz stronę źródłową, wybrany wariant i aktualną cenę.",qc:"Decyzja QC",qcText:"Porównaj otrzymany produkt z wyborem i poproś o brakujące ujęcie.",parcel:"Dane paczki",parcelText:"Zapisz wagę magazynową i wymiary paczki przed wyborem trasy.",live:"Sprawdź aktualne dane",view:"Zobacz produkty"}
 };
 
-export default function ProductDetailCards({items,lang="en"}:{items:readonly ProductItem[];lang?:Locale}){
+export default function ProductDetailCards({items,lang="en",routeLang=lang}:{items:readonly ProductItem[];lang?:Locale;routeLang?:Language}){
   const t=copy[lang];
   return <div className="product-detail-grid">{items.map(([name,checks,route],index)=><article className="product-detail-card" key={name}>
     <div className="detail-card-head"><div className="detail-number">{String(index+1).padStart(2,"0")}</div><div><span>{t.inspect}</span><h3>{name}</h3></div></div>
@@ -24,6 +25,6 @@ export default function ProductDetailCards({items,lang="en"}:{items:readonly Pro
       <div><Camera/><p><b>{t.qc}</b>{t.qcText}</p></div>
       <div><Ruler/><p><b>{t.parcel}</b>{t.parcelText}</p></div>
     </div>
-    <div className="detail-card-foot"><span><PackageCheck size={15}/>{t.live}</span><a href={`${lang === "en" ? "" : `/${lang}`}/search?category=${encodeURIComponent(route)}`}>{t.view}<ArrowRight size={15}/></a></div>
+    <div className="detail-card-foot"><span><PackageCheck size={15}/>{t.live}</span><a href={`${prefix(routeLang)}/search?category=${encodeURIComponent(route)}`}>{t.view}<ArrowRight size={15}/></a></div>
   </article>)}</div>;
 }

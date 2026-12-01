@@ -1,6 +1,12 @@
 import { labels, prefix, type Language } from './catalog-language';
-import SearchBox from './search-box';
+import HomeSearch from './home-search';
+import CategoryCards from './category-cards';
+import { Camera, CheckCircle2, Truck } from 'lucide-react';
+import BuyingSteps from './buying-steps';
+import SeoArticlesView from './seo-articles-view';
+import ProductDetailsView from './product-details-view';
 import { SiteFooter, SiteHeader } from './site-chrome';
+import { EnglishFallbackArticle, isEnglishArticle } from './english-fallback-articles';
 
 export const editorialRoutes = {
   'product-details': 'details', 'how-pikobuy-works': 'works', 'shipping-guide': 'shipping',
@@ -55,33 +61,41 @@ export function additionalCategory(lang: Language, slug: string) {
   return categoryNames[lang]?.split('|')[categoryKeys.indexOf(slug)];
 }
 
-export function AdditionalHome({ lang }: {lang: Language}) {
+export function AdditionalHome({ lang, panels }: {lang: Language; panels?: React.ReactNode}) {
   const t = labels(lang);
   const p = prefix(lang);
-  return <><SiteHeader lang={lang}/><main className="piko-content piko-locale-home">
-    <h1>PikoBuy Spreadsheet</h1><p>{summaries[lang]?.split('|')[0]}</p><SearchBox lang={lang}/>
-    <div className="piko-pager"><a className="piko-button primary" href={p + '/image-search'}>{t.image}</a>
-      <a className="piko-button" href={p + '/search'}>{t.catalog}</a></div>
-    <section id="categories"><h2>{t.categories}</h2><div className="piko-locale-links">
-      {categoryKeys.map(slug => <a className="piko-button" href={p + '/categories/' + slug} key={slug}>{additionalCategory(lang, slug)}</a>)}
+  const [lead, , , , scope] = summaries[lang]?.split('|') || [];
+  return <main className="piko-home" lang={lang} dir={lang === "ar" ? "rtl" : undefined}>
+    <SiteHeader lang={lang}/>
+    <HomeSearch lang={lang} lead={lead || t.hint}>
+      <div className="trust-row">
+        <span><CheckCircle2 size={17}/>{t.id}</span>
+        <span><Camera size={17}/>{t.qc}</span>
+        <span><Truck size={17}/>{t.shipping}</span>
+      </div>
+    </HomeSearch>
+    <section className="section" id="categories">
+      <div className="section-heading"><h2>{t.categories}</h2></div>
+      <CategoryCards lang={lang}/>
+      <div className="piko-locale-links"><a className="piko-button" href={p+'/categories/electronics'}>{additionalCategory(lang,'electronics')}</a></div>
+    </section>
+    <BuyingSteps lang={lang} home/>
+    <section className="source-note"><h2>{t.qc}</h2><p>{scope}</p></section>
+    <section className="section"><div className="piko-locale-links">
+      <a className="piko-button" href={p+'/product-details'}>{t.details}</a>
+      <a className="piko-button" href={p+'/faq'}>{t.faq}</a>
+      <a className="piko-button" href={p+'/seo-articles'}>{t.articles}</a>
     </div></section>
-    <section><h2>{t.works}</h2><p>{summaries[lang]?.split('|')[1]}</p><div className="piko-locale-links">
-      {Object.entries(editorialRoutes).map(([page, key]) => <a className="piko-button" href={p + '/' + page} key={page}>{t[key]}</a>)}
-    </div></section>
-  </main><SiteFooter lang={lang}/></>;
+    {panels}
+    <SiteFooter lang={lang}/>
+  </main>;
 }
 
-export function AdditionalEditorial({lang, page}: {lang: Language; page: string}) {
-  const t = labels(lang);
+export function AdditionalEditorial({lang, page, embedded}: {lang: Language; page: string; embedded?: boolean}) {
   const index = Object.keys(editorialRoutes).indexOf(page);
-  const key = editorialRoutes[page as keyof typeof editorialRoutes] || 'articles';
-  const heading = t[key];
-  return <><SiteHeader lang={lang}/><main className="piko-content">
-    <h1>{heading}</h1><p>{summaries[lang]?.split('|')[index < 0 ? 5 : index]}</p>
-    <div className="piko-pager"><a className="piko-button" href={prefix(lang) + '/search'}>{t.catalog}</a>
-      <a className="piko-button" href={'/' + page} lang="en">{heading} · English</a></div>
-    {page === 'seo-articles' && <div className="piko-locale-links">{englishEditorial.map(slug => <a href={'/' + slug} className="piko-button" lang="en" key={slug}>
-      {slug.replaceAll('-', ' ')}
-    </a>)}</div>}
-  </main><SiteFooter lang={lang}/></>;
+  const intro = summaries[lang]?.split('|')[index < 0 ? 5 : index];
+  if (isEnglishArticle(page)) return <EnglishFallbackArticle page={page} lang={lang} intro={intro} embedded={embedded}/>;
+  if (page === 'seo-articles') return <SeoArticlesView lang={lang} intro={intro} embedded={embedded}/>;
+  if (page === 'product-details') return <ProductDetailsView lang={lang} intro={intro}/>;
+  return null;
 }

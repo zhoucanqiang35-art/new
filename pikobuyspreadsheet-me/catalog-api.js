@@ -49,32 +49,28 @@ async function getProduct(url, env) {
   const row = index.find(entry => entry[1] === id);
   if (!row && !listing) return json({error:'product'}, 404);
   const [internal, , title, source, image, cny] = row || [];
-  const pack = row ? await asset(env, url, 'details-' + (Number(internal) % 16) + '.json').catch(() => ({})) : {};
-  const gallery = photos(listing?.images || []);
+  const shard = Number(internal) % 16;
+  const [pack, indexed] = row ? await Promise.all([
+    asset(env, url, 'details-' + shard + '.json'),
+    asset(env, url, 'indexed-listing-' + shard + '.json'),
+  ]) : [{}, {}];
   const listingPhotos = photos([...(pack[internal]?.[1] || []), image]);
-  const detail = photos([...(listing?.description || '').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]));
+  const indexedPhotos = new Set([...listingPhotos, ...(indexed[internal] || [])]);
+  const gallery = photos(listing?.images || []).filter(image => indexedPhotos.has(image));
+  const detailUrls = [...(listing?.description || '').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
+  const detail = photos(detailUrls).filter(image => indexedPhotos.has(image));
   const {options, skus} = parseOfficialOptions(listing);
+  for (const group of options) {
+    for (const option of group.values) {
+      if (!indexedPhotos.has(option.image)) option.image = '';
+    }
+  }
   return json({
     id, title: title || listing?.titleEn || listing?.title || id, gallery: gallery.length ? gallery : listingPhotos,
     detail: detail.length ? detail.slice(0, 32) : listingPhotos,
     options, skus, cny: positive(listing?.discountPrice) || positive(listing?.price) || positive(cny),
     source: source ? new URL(source, main).href : '',
   }, 200, 120);
-}
-
-async function getQc(url, env) {
-  const id = url.searchParams.get('id') || '';
-  if (!weidianId.test(id)) return json({error:'product'}, 404);
-  try {
-    const data = await upstream(main + '/qcradar-qc.php?item=' + id, 120);
-    if (String(data.itemId) !== id || data.platform !== 'weidian') throw new Error('Wrong QC item');
-    if (data.status === 'none') return json({images:[], status:'none'}, 200, 120);
-    const images = photos((data.images || []).filter(item => !item.isVideo && !item.mimeType?.startsWith('video/')).map(item => item.display));
-    if (images.length) return json({images, status:'ready'}, 200, 120);
-  } catch {}
-  const cache = await asset(env, url, 'qc-photo-cache.json').catch(() => ({}));
-  const images = (cache[id] || []).map(([key]) => '/qc-thumbnails/' + id + '/' + key + '.webp');
-  return json({images, status: images.length ? 'ready' : 'unavailable'}, 200, 60);
 }
 
 async function getRates(url, env) {
@@ -85,7 +81,7 @@ async function getRates(url, env) {
   return json(await asset(env, url, 'usd-rates.json'), 200, 300);
 }
 
-const routes = new Map([['/api/catalog-product', getProduct], ['/api/catalog-qc', getQc], ['/api/catalog-rates', getRates]]);
+const routes = new Map([['/api/catalog-product', getProduct], ['/api/catalog-rates', getRates]]);
 export async function catalogResponse(request, env, url) {
   const handler = routes.get(url.pathname);
   if (!handler) return null;

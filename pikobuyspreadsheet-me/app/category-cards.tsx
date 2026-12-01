@@ -1,3 +1,5 @@
+import { catalogCategories } from "./catalog-categories";
+import { prefix, type Language } from "./catalog-language";
 import { Footprints, Gem, Glasses, Layers3, PanelTop, Shirt, ShoppingBag, Watch } from "lucide-react";
 
 const labels = {
@@ -26,16 +28,20 @@ const categoryData = [
   { route: "hoodies-sweaters", icon: Shirt },
 ] as const;
 
-export default function CategoryCards({ lang = "en" }: { lang?: keyof typeof labels }) {
-  const prefix = lang === "en" ? "" : `/${lang}`;
+const filterKeys = ['shoes','sneakers','t-shirts','hoodies-sweaters','jackets','pants-shorts','bags','shorts','accessories','jewelry','watches','sweaters'];
+
+export default function CategoryCards({ lang = "en" }: { lang?: Language }) {
+  const root = prefix(lang);
+  const names = lang in labels ? labels[lang as keyof typeof labels] : filterKeys.map(key => catalogCategories(lang).find(row => row.id === key)?.name);
+
   return <div className="category-icon-grid">
     {categoryData.map(({ route, icon: Icon }, index) => <a
       className="category-icon-card"
-      href={`${prefix}/categories/${route}`}
+      href={`${root}/categories/${route}`}
       key={`${route}-${index}`}
     >
       <span className="category-icon"><Icon size={29} strokeWidth={1.8}/></span>
-      <strong>{labels[lang][index]}</strong>
+      <strong>{names[index]}</strong>
     </a>)}
   </div>;
 }

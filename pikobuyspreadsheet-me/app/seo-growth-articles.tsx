@@ -1,3 +1,4 @@
+import type { Language } from "./catalog-language";
 import GuidePage, { type GuideSection } from "./guide-page";
 import { ui, type Locale } from "./localized-content";
 import { getExpandedUi, type ExtendedLocale } from "./expanded-locales";
@@ -86,7 +87,7 @@ export function isGrowthArticle(page:string):page is GrowthArticleSlug{return (g
 
 export function growthArticleMeta(lang:Lang,slug:GrowthArticleSlug){const item=articles[lang][slug];const path=lang === "en" ? `/${slug}` : `/${lang}/${slug}`;return {title:item.title,description:item.intro,canonical:`https://pikobuyspreadsheet.me${path}`};}
 
-export function GrowthArticle({lang,slug}:{lang:Lang;slug:GrowthArticleSlug}){
+export function GrowthArticle({lang,slug,chromeLang}:{lang:Lang;slug:GrowthArticleSlug;chromeLang?:Language}){
   const item=articles[lang][slug];
   const guideUi=lang === "en" ? undefined : (["de","fr","es","it"].includes(lang) ? ui[lang as Locale] : getExpandedUi(lang as ExtendedLocale));
   const meta=growthArticleMeta(lang,slug);
@@ -94,5 +95,5 @@ export function GrowthArticle({lang,slug}:{lang:Lang;slug:GrowthArticleSlug}){
     {"@context":"https://schema.org","@type":"Article",headline:item.title,description:item.intro,mainEntityOfPage:meta.canonical,inLanguage:lang,isAccessibleForFree:true,datePublished:"2026-10-20",dateModified:"2026-10-20"},
     {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:`https://pikobuyspreadsheet.me${lang === "en" ? "/" : `/${lang}`}`},{"@type":"ListItem",position:2,name:item.title,item:meta.canonical}]}
   ];
-  return <GuidePage lang={lang} ui={guideUi} kicker={item.kicker} title={item.title} intro={item.intro} sections={item.sections} reviewedDate="Reviewed 20 October 2026" structuredData={structuredData} relatedLinks={item.related}/>;
+  return <GuidePage lang={lang} chromeLang={chromeLang} ui={guideUi} kicker={item.kicker} title={item.title} intro={item.intro} sections={item.sections} reviewedDate="Reviewed 20 October 2026" structuredData={structuredData} relatedLinks={item.related}/>;
 }

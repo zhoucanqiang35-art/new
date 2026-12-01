@@ -36,7 +36,11 @@ function loadInputs() {
       if (!response.ok) throw new Error("Catalog unavailable");
       return response.json();
     }),
-    fetch("/data/image-features.bin").then(async response => {
+    fetch("/data/image-search-pages-v3.json").then(response => {
+      if (!response.ok) throw new Error("Site image index unavailable");
+      return response.json();
+    }),
+    fetch("/data/image-features-v3.bin").then(async response => {
       if (!response.ok) throw new Error("Image index unavailable");
       const index = new Uint8Array(await response.arrayBuffer());
       if (!index.length || index.length % recordSize !== 0) throw new Error("Invalid image index");
@@ -46,16 +50,24 @@ function loadInputs() {
   return inputs;
 }
 
-export async function searchImage(image) {
+async function siteImageHash(file) {
+  if (!file || !globalThis.crypto?.subtle) return '';
+  const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export async function searchImage(image, file) {
   const query = imageVector(image);
-  const [rows, index] = await loadInputs();
+  const [[rows, siteImages, index], hash] = await Promise.all([loadInputs(), siteImageHash(file)]);
   const positions = new Map(rows.flatMap((row, index) => /^\d{6,16}$/.test(row[1]) ? [[Number(row[0]), index]] : []));
   const scores = new Float32Array(rows.length).fill(Infinity);
+  const pages = [];
 
   for (let start = 0; start < index.length; start += recordSize) {
     const id = index[start] | (index[start + 1] << 8);
     const row = positions.get(id);
-    if (row === undefined) continue;
+    const page = siteImages[id];
+    if (row === undefined && !page) continue;
     let gray = 0, color = 0, available = 0, bits = 0;
     // The shared catalog stores 112 values at six bits per value, in 84 bytes.
     for (let i = 0, next = start + 2; i < query.length; i++) {
@@ -70,13 +82,22 @@ export async function searchImage(image) {
       else color += delta;
     }
     const score = gray / 64 * .55 + color / 48 * .45;
-    if (score < scores[row]) scores[row] = score;
+    if (page && (page.sha256 === hash || score < 9)) pages.push({ ...page, score: page.sha256 === hash ? -1 : score });
+    if (row !== undefined && score < scores[row]) scores[row] = score;
   }
 
-  const matches = Array.from(scores, (score, row) => ({ score, row }))
+  const ranked = Array.from(scores, (score, row) => ({ score, row }))
     .filter(({ score }) => Number.isFinite(score))
-    .sort((first, second) => first.score - second.score)
-    .slice(0, 24)
-    .map(({ row }) => rows[row]);
-  return { matches, compared: index.length / recordSize };
+    .sort((first, second) => first.score - second.score);
+  const matches = [];
+  const matchedIds = new Set();
+  for (const {row} of ranked) {
+    const product = rows[row];
+    if (matchedIds.has(product[1])) continue;
+    matchedIds.add(product[1]);
+    matches.push(product);
+    if (matches.length === 24) break;
+  }
+  pages.sort((first, second) => first.score - second.score);
+  return { matches, pages, compared: index.length / recordSize };
 }
