@@ -1,3 +1,4 @@
+import { localeList, prefix } from "./catalog-language";
 import Link from "next/link";
 import { ArrowRight, Camera, CheckCircle2, Globe2, PackageCheck, Ruler, ShieldCheck, Truck } from "lucide-react";
 import SearchBox from "./search-box";
@@ -7,7 +8,7 @@ import { SiteFooter, SiteHeader } from "./site-chrome";
 export const metadata = {
   title: "PikoBuy Spreadsheet 2026 | Finds, QC Photos, Links & Shipping",
   description: "Browse independent PikoBuy spreadsheet research for finds, source links, QC photos, sizing and shipping planning without invented seller or delivery claims.",
-  alternates: { canonical: "https://pikobuyspreadsheet.me/", languages: { en:"https://pikobuyspreadsheet.me/",de:"https://pikobuyspreadsheet.me/de",fr:"https://pikobuyspreadsheet.me/fr",es:"https://pikobuyspreadsheet.me/es",it:"https://pikobuyspreadsheet.me/it",pt:"https://pikobuyspreadsheet.me/pt",nl:"https://pikobuyspreadsheet.me/nl",pl:"https://pikobuyspreadsheet.me/pl" } },
+  alternates: { canonical: "https://pikobuyspreadsheet.me/", languages: Object.fromEntries(localeList.map(code=>[code,prefix(code)||"/"])) },
 };
 
 const guides = [
@@ -18,7 +19,7 @@ const guides = [
 ];
 
 export default function Home() {
-  const websiteData = {"@context":"https://schema.org","@type":"WebSite",name:"PikoBuy Spreadsheet Guide",url:"https://pikobuyspreadsheet.me/",description:"Independent PikoBuy spreadsheet research for source links, QC photos, sizing and parcel planning.",inLanguage:["en","de","fr","es","it","pt","nl","pl"]};
+  const websiteData = {"@context":"https://schema.org","@type":"WebSite",name:"PikoBuy Spreadsheet Guide",url:"https://pikobuyspreadsheet.me/",description:"Independent PikoBuy spreadsheet research for source links, QC photos, sizing and parcel planning.",inLanguage:localeList};
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(websiteData)}}/>
@@ -30,7 +31,7 @@ export default function Home() {
           <h1>A clearer way to use a <em>PikoBuy spreadsheet.</em></h1>
           <p className="hero-lead">Search product ideas, compare source links, review QC evidence, check sizing and think through shipping weight before you save a find.</p>
           <SearchBox />
-          <a className="hero-database-link" href="https://findspreadsheet.com/" target="_blank" rel="noopener noreferrer">Browse the complete product database <ArrowRight size={16}/></a>
+          <a className="hero-database-link" href="/search">Browse products <ArrowRight size={16}/></a>
           <div className="trust-row">
             <span><CheckCircle2 size={17}/> Official-process facts checked</span><span><ShieldCheck size={17}/> No “verified seller” claims</span><span><Globe2 size={17}/> Built for US, UK, Canada & Europe</span>
           </div>

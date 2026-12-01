@@ -20,6 +20,9 @@ cp public/robots.txt dist/pages/robots.txt
 # serves CSS, JavaScript, images, and other static assets before SSR routes.
 mv dist/pages/_worker.js/index.js dist/pages/_worker.js/app.js
 cp cloudflare-pages-worker.js dist/pages/_worker.js/index.js
+cp catalog-api.js dist/pages/_worker.js/
+mkdir -p dist/pages/_worker.js/lib
+cp lib/listing-options.js dist/pages/_worker.js/lib/
 
 test -f dist/pages/_worker.js/index.js
 test -f dist/pages/_worker.js/app.js

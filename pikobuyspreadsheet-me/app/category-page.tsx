@@ -19,7 +19,7 @@ export default function CategoryPage({ lang, slug }: { lang: SiteLocale; slug: C
     {[breadcrumb,collection,faq].map((data,index)=><script key={index} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data)}}/>)}
     <SiteHeader lang={lang}/>
     <nav className="category-breadcrumb" aria-label="Breadcrumb"><Link href={homePath}>{t.home}</Link><span>/</span><a href={`${homePath}#categories`}>{t.categories}</a><span>/</span><strong>{category.title}</strong></nav>
-    <section className="directory-hero category-landing-hero"><p className="kicker">{t.eyebrow}</p><h1>{t.title(category.title)}</h1><p>{t.intro(category.title, category.focus)}</p><a className="button-dark" href={`https://findspreadsheet.com/${category.destination}/`} target="_blank" rel="noopener noreferrer">{t.cta(category.title)} <ArrowRight size={16}/></a></section>
+    <section className="directory-hero category-landing-hero"><p className="kicker">{t.eyebrow}</p><h1>{t.title(category.title)}</h1><p>{t.intro(category.title, category.focus)}</p><a className="button-dark" href={`${lang === "en" ? "" : `/${lang}`}/search?category=${slug}`}>{t.cta(category.title)} <ArrowRight size={16}/></a></section>
     <section className="section category-evidence"><div className="section-heading"><div><p className="kicker">{category.title}</p><h2>{t.evidence}</h2></div><p>{t.evidenceIntro}</p></div><div className="category-evidence-grid">
       <article><ExternalLink/><h3>{t.source}</h3><p>{t.sourceText}</p></article>
       <article><CheckCircle2/><h3>{t.option}</h3><p>{t.optionText}</p></article>

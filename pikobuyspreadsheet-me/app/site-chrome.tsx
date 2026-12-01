@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LanguageSwitcher from "./language-switcher";
+import { labels, languages, prefix, type Language } from "./catalog-language";
 
 const chrome = {
   en: {home:"Home",categories:"Categories",details:"Product Details",works:"How It Works",shipping:"Shipping",checklist:"Checklist",faq:"FAQ",articles:"SEO Articles",explore:"Explore",guides:"Guides",notice:"Independent notice",tagline:"Independent research for clearer spreadsheet decisions.",legal:"This guide is not PikoBuy and does not process orders, payments, refunds or shipments.",homeLabel:"PikoBuy guide home",navLabel:"Primary navigation",languageLabel:"Choose language"},
@@ -12,24 +13,24 @@ const chrome = {
   pl: {home:"Strona główna",categories:"Kategorie",details:"Szczegóły produktów",works:"Jak to działa",shipping:"Wysyłka",checklist:"Lista kontrolna",faq:"FAQ",articles:"Artykuły SEO",explore:"Odkrywaj",guides:"Poradniki",notice:"Niezależna informacja",tagline:"Niezależne badania dla lepszych decyzji.",legal:"Ten poradnik nie jest serwisem PikoBuy i nie obsługuje zamówień, płatności, zwrotów ani przesyłek.",homeLabel:"Strona główna poradnika PikoBuy",navLabel:"Główna nawigacja",languageLabel:"Wybierz język"},
 };
 
-export function BrandLogo({lang="en"}:{lang?:keyof typeof chrome}) {
+export function BrandLogo({lang="en"}:{lang?:Language}) {
   const home=lang === "en" ? "/" : `/${lang}`;
-  return <Link href={home} className="logo-brand" aria-label={chrome[lang].homeLabel}><img src="/pikobuy-logo.png" alt="PikoBuy" width="216" height="80" /></Link>;
+  return <Link href={home} className="logo-brand" aria-label={labels(lang).home}><img src="/pikobuy-logo.png" alt="PikoBuy" width="204" height="48" /></Link>;
 }
 
-export function SiteHeader({ lang = "en" }: { lang?: keyof typeof chrome }) {
-  const t = chrome[lang]; const p = lang === "en" ? "" : `/${lang}`;
+export function SiteHeader({ lang = "en" }: { lang?: Language }) {
+  const t = { ...chrome.en, ...chrome[lang as keyof typeof chrome], ...labels(lang) }; const p = prefix(lang);
   return <header className="site-header">
     <BrandLogo lang={lang}/>
     <nav aria-label={t.navLabel}>
-      <Link href={p || "/"}>{t.home}</Link><Link href={`${p || ""}/#categories`}>{t.categories}</Link><Link href={`${p}/product-details`}>{t.details}</Link><Link href={`${p}/how-pikobuy-works`}>{t.works}</Link><Link href={`${p}/shipping-guide`}>{t.shipping}</Link><Link href={`${p}/buyer-checklist`}>{t.checklist}</Link><Link href={`${p}/faq`}>{t.faq}</Link><Link href={`${p}/seo-articles`}>{t.articles}</Link>
+      <Link href={p || "/"}>{t.home}</Link><Link href={`${p}/#categories`}>{t.categories}</Link><Link href={`${p}/search`}>{t.catalog}</Link><Link href={`${p}/image-search`}>{t.image}</Link><Link href={`${p}/product-details`}>{t.details}</Link><Link href={`${p}/how-pikobuy-works`}>{t.works}</Link><Link href={`${p}/shipping-guide`}>{t.shipping}</Link><Link href={`${p}/buyer-checklist`}>{t.checklist}</Link><Link href={`${p}/faq`}>{t.faq}</Link><Link href={`${p}/seo-articles`}>{t.articles}</Link>
     </nav>
-    <LanguageSwitcher current={lang} label={t.languageLabel}/>
+    <div className="header-actions"><LanguageSwitcher current={lang} label={lang in chrome ? t.languageLabel : languages[lang]} currencyLabel={t.currency}/><a className="piko-register" href="https://www.pikobuy.com/register?invitedCode=KPNJVF&amp;inviteUserId=1109716">{t.join}</a></div>
   </header>;
 }
 
-export function SiteFooter({ lang = "en" }: { lang?: keyof typeof chrome }) {
-  const t = chrome[lang]; const p = lang === "en" ? "" : `/${lang}`;
+export function SiteFooter({ lang = "en" }: { lang?: Language }) {
+  const t = { ...chrome.en, ...chrome[lang as keyof typeof chrome], ...labels(lang) }; const p = prefix(lang);
   return <footer>
     <div><BrandLogo lang={lang}/><p>{t.tagline}</p></div>
     <div><b>{t.explore}</b><Link href={p || "/"}>{t.home}</Link><Link href={`${p}/product-details`}>{t.details}</Link><Link href={`${p}/seo-articles`}>{t.articles}</Link></div>

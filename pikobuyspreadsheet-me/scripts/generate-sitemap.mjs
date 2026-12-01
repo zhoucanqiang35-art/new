@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 const base = "https://pikobuyspreadsheet.me";
 const output = process.argv[2] || "public/sitemap.xml";
 const locales = ["de", "fr", "es", "it", "pt", "nl", "pl"];
+const additionalLocales = ["zh", "ja", "ko", "ar", "ru", "tr", "sv", "da", "no", "fi", "cs", "ro", "hu", "el"];
 const categories = ["shoes", "t-shirts", "hoodies-sweaters", "jackets", "pants-shorts", "bags", "accessories", "electronics"];
 const pages = [
   { path: "", lastmod: "2026-08-29", changefreq: "weekly", priority: "1.0" },
@@ -42,6 +43,11 @@ urls.push({ path: "pikobuy-prohibited-items", url: `${base}/pikobuy-prohibited-i
 for (const locale of locales) for (const page of pages) urls.push({ ...page, url: `${base}/${locale}${page.path ? `/${page.path}` : ""}`, priority: page.path ? page.priority : "0.8" });
 for (const locale of locales) for (const page of growthPages) urls.push({ ...page, url: `${base}/${locale}/${page.path}` });
 for (const locale of ["", ...locales]) for (const category of categories) urls.push({ url: `${base}${locale ? `/${locale}` : ""}/categories/${category}`, lastmod: "2026-08-29", changefreq: "monthly", priority: "0.7" });
+
+for (const locale of additionalLocales) urls.push({ url: `${base}/${locale}`, lastmod: "2026-12-01", changefreq: "weekly", priority: "0.8" });
+for (const locale of ["", ...locales, ...additionalLocales]) urls.push({
+  url: `${base}${locale ? `/${locale}` : ""}/image-search`, lastmod: "2026-12-01", changefreq: "monthly", priority: "0.8"
+});
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(item => `  <url>\n    <loc>${item.url}</loc>\n    <lastmod>${item.lastmod}</lastmod>\n    <changefreq>${item.changefreq}</changefreq>\n    <priority>${item.priority}</priority>\n  </url>`).join("\n")}\n</urlset>\n`;
 writeFileSync(output, xml);
