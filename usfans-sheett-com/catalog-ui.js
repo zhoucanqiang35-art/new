@@ -226,7 +226,7 @@
   function galleryMarkup(images) {
     if (!images.length) return `<div class="missing-photo">${escape(locale.galleryEmpty)}</div>`;
     return `<div class="product-gallery" aria-label="${escape(locale.productPhotos)}">
-      <div class="gallery-stage"><a class="gallery-image-link" href="${escape(images[0])}" target="_blank" rel="noopener"><img class="gallery-photo" referrerpolicy="no-referrer" src="${escape(images[0])}" alt="${escape(locale.productPhotos)}"></a>
+      <div class="gallery-stage"><a class="gallery-image-link" href="${escape(images[0])}" target="_blank" rel="noopener"><img class="gallery-photo" fetchpriority="high" referrerpolicy="no-referrer" src="${escape(images[0])}" alt="${escape(locale.productPhotos)}"></a>
       ${images.length > 1 ? `<button type="button" class="gallery-prev" data-gallery-step="-1" aria-label="${escape(locale.prevImage)}">‹</button><button type="button" class="gallery-next" data-gallery-step="1" aria-label="${escape(locale.nextImage)}">›</button><span class="gallery-count" aria-live="polite">1 / ${images.length}</span>` : ''}</div>
       ${images.length > 1 ? `<div class="gallery-thumbnails">${images.map((image,index) => `<button type="button" data-photo-index="${index}" aria-label="${escape(locale.productPhotos)} ${index+1}" aria-pressed="${index === 0}"><img src="${escape(image)}" alt="" referrerpolicy="no-referrer" width="64" height="64"></button>`).join('')}</div>` : ''}
       </div>`;
@@ -312,9 +312,13 @@
     hi:['सभी स्टाइल और साइज़','निर्दिष्ट नहीं'],
   };
 
-  function renderQc(root, item) {
+  function renderQc(root, item, reference) {
+    const showReference = visible => {
+      if (reference) reference.hidden = !visible;
+    };
     if (item.channel !== '3' || !item.item) {
       root.textContent = locale.emptyQc;
+      showReference(true);
       return;
     }
 
@@ -368,7 +372,7 @@
         const index = shown+offset;
         const label = photoLabel(index);
         return `<button type="button" data-qc-index="${index}" aria-label="${escape(label)}"><img
-          src="${escape(entry.thumbnail || entry.image)}" alt="" width="180" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+          src="${escape(entry.thumbnail || entry.image)}" alt="" width="180" height="180" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer"
           ${entry.thumbnail ? 'data-qc-thumbnail' : ''}>
           <span aria-hidden="true">${number.format(index+1)}</span></button>`;
       }).join('');
@@ -428,6 +432,7 @@
       retryButton.disabled = false;
       const received = Array.isArray(result.entries) ? result.entries : [];
       if (received.length) {
+        showReference(false);
         const currentId = photos[current]?.id;
         entries = received;
         usingCachedPhotos = result.cached === true;
@@ -437,7 +442,7 @@
         if (viewer.open) showPhoto(Math.max(0,photos.findIndex(entry => entry.id === currentId)));
         return;
       }
-      if (result.status === 'unavailable' && entries.length) {
+      if (result.status !== 'none' && entries.length) {
         status.textContent = failed;
         retryButton.hidden = false;
         return;
@@ -448,6 +453,7 @@
       applyFilter();
       if (viewer.open) viewer.close();
       retryButton.hidden = result.status === 'none';
+      showReference(result.status !== 'pending');
       status.textContent = result.status === 'pending' ? pending
         : result.status === 'none' ? locale.emptyQc : locale.unknownQc;
     }
@@ -523,6 +529,7 @@
     const image = root.querySelector('.gallery-photo');
     function showPhoto(src, next = -1) {
       if (!src || !image) return;
+      if (next >= 0) index = next;
       delete image.dataset.fallbackAttempted;
       image.src = src;
       image.parentElement.href = src;
@@ -620,12 +627,20 @@
         <div data-options>${variantsMarkup(item.options)}</div>
         <p class="listing-note">${escape(locale.priceNote)}</p>
       </section></div>
-      <section class="listing-photos">${item.detail.length ? `<h2>${escape(field[6])}</h2>${photoTiles(item.detail,field[6])}` : ''}
-      <div class="qc-section"><h2>${escape(locale.qc)}</h2><div data-qc><p role="status">${escape(locale.loading)}</p></div></div></section>`;
+      <div class="listing-photos">
+        <section class="qc-section" id="qc-photos" aria-labelledby="qc-heading">
+          <h2 id="qc-heading">${escape(locale.qc)}</h2>
+          <div data-qc><p role="status">${escape(locale.loading)}</p></div>
+          ${item.gallery.length ? `<div class="qc-reference" data-qc-reference hidden>
+            <h3>${escape(locale.productPhotos)}</h3>${photoTiles(item.gallery.slice(0, 6), locale.productPhotos)}
+          </div>` : ''}
+        </section>
+      </div>`;
       bindDetail(content,item);
       enhanceOptions(content,item);
       formatPrices();
-      renderQc(content.querySelector('[data-qc]'), item);
+      renderQc(content.querySelector('[data-qc]'), item, content.querySelector('[data-qc-reference]'));
+      if (location.hash === '#qc-photos') content.querySelector('#qc-photos').scrollIntoView();
     } catch { error(content); }
     finally { content.removeAttribute('aria-busy'); }
   }
@@ -656,6 +671,9 @@
       if (picker.open) document.querySelectorAll('.header-picker[open]').forEach(other => { if (other !== picker) other.open = false; });
     }));
     document.addEventListener('click', event => {
+      if (!event.target.closest('.header-picker')) {
+        document.querySelectorAll('.header-picker[open]').forEach(picker => { picker.open = false; });
+      }
       const button = event.target.closest('[data-currency]');
       if (!button) return;
       currency = button.dataset.currency;
@@ -677,7 +695,9 @@
     if (product) renderProduct(product);
     const imageSearch = document.querySelector('[data-image-search]');
     if (imageSearch) renderImageSearch(imageSearch);
-    if (catalog || product || imageSearch) loadRates();
+    const featured = document.querySelector('[data-sheett-featured]');
+    if (featured) featured.innerHTML = cards(window.sheettFeatured);
+    if (catalog || product || imageSearch || featured) loadRates();
   }
 
   window.usfansCatalog = {picker, init};

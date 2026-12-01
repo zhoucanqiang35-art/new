@@ -3,10 +3,12 @@
   const labels={en:['Read guide','Related guides','Browse FindSpreadsheet'],de:['Leitfaden lesen','Weitere Leitfäden','FindSpreadsheet durchsuchen'],fr:['Lire le guide','Guides associés','Explorer FindSpreadsheet'],es:['Leer la guía','Guías relacionadas','Explorar FindSpreadsheet'],it:['Leggi la guida','Guide correlate','Esplora FindSpreadsheet'],pt:['Ler o guia','Guias relacionados','Explorar FindSpreadsheet'],nl:['Lees de gids','Verwante gidsen','Bekijk FindSpreadsheet'],pl:['Przeczytaj poradnik','Powiązane poradniki','Przeglądaj FindSpreadsheet'],sv:['Läs guiden','Relaterade guider','Utforska FindSpreadsheet']};
   const pageLabels={en:['Independent research guide · November 2026','QC and shipping','Product categories'],de:['Unabhängiger Rechercheleitfaden · November 2026','QC und Versand','Produktkategorien'],fr:['Guide de recherche indépendant · novembre 2026','QC et expédition','Catégories de produits'],es:['Guía de investigación independiente · noviembre de 2026','QC y envío','Categorías de productos'],it:['Guida indipendente · novembre 2026','QC e spedizione','Categorie di prodotti'],pt:['Guia de pesquisa independente · novembro de 2026','QC e envio','Categorias de produtos'],nl:['Onafhankelijke onderzoeksgids · november 2026','QC en verzending','Productcategorieën'],pl:['Niezależny poradnik · listopad 2026','QC i wysyłka','Kategorie produktów'],sv:['Oberoende guide · november 2026','QC och frakt','Produktkategorier']};
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const selected=()=>{let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('usfans-guide-language')||'en';return window.usfansGuides[lang]?lang:'en'};
+  const selected=()=>{let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('usfans-guide-language')||'en';return window.usfansGuides[lang]?lang:null};
   function link(i,lang){return paths[i]+(lang==='en'?'':'?lang='+encodeURIComponent(lang))}
   function run(){
-    const lang=selected(),data=window.usfansGuides[lang],copy=labels[lang];
+    const lang=selected();
+    if (!lang) return;
+    const data=window.usfansGuides[lang],copy=labels[lang];
     const current=paths.indexOf(location.pathname);
     if(current!==-1){
       const body=document.getElementById('guide-body');

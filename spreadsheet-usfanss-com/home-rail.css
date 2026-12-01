@@ -1,0 +1,12 @@
+.home-product-rail .rail-head { align-items: flex-end; flex-wrap:wrap; }
+.home-product-rail .rail-control {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #9e2b00;
+  padding: 7px 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.home-product-rail .rail-control:hover { border-color: var(--gold); }
+.home-product-rail :is(.product-rail, .rail-control):focus-visible { outline: 2px solid #9e2b00; outline-offset: 3px; }

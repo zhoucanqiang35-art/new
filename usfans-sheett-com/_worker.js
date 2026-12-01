@@ -55,7 +55,7 @@ function purchaseLink(candidate, itemId) {
   return /^\d{6,16}$/.test(itemId || '') ? ['3', itemId] : [];
 }
 
-const officialFixtures = new Set(['7528003957', '7872202082', '7857789312', '7866912355']);
+const officialFixtures = new Set(['7528003957', '7872202082', '7857789312', '7866912355', '7403416956']);
 
 async function officialProduct(channel, itemId, env, url) {
   if (!itemId) return null;
@@ -137,8 +137,9 @@ async function product(url, env) {
     values: values.map(([name, image], index) => ({id: String(index), name, image: photo(image)})),
   }));
   const prices = skus.map(sku => sku.usd).filter(Boolean);
-  const gallery = photos(data?.images?.length ? data.images : backup?.gallery?.length ? backup.gallery : [...listingPhotos, record?.image]);
   const descriptionPhotos = [...(data?.description || '').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
+  const gallery = [data?.images || [], backup?.gallery || [], [...listingPhotos, record?.image, ...descriptionPhotos]]
+    .map(photos).find(images => images.length) || [];
   const detail = photos(descriptionPhotos.length ? descriptionPhotos : listingPhotos.length ? listingPhotos : gallery).slice(0, 32);
   return json({
     id: record?.id || item, item, channel, source: record?.source, title: record?.title || data.titleEn || data.title,
@@ -163,6 +164,7 @@ async function qc(url, env) {
   const id = url.searchParams.get('item') || '';
   if (!/^\d{6,16}$/.test(id)) return json({error: 'product'}, 404);
   const refresh = url.searchParams.get('refresh') === '1';
+  let status = 'unavailable';
   try {
     const data = await upstream(main + '/qcradar-qc.php?item=' + id, refresh ? 0 : 120, 8000);
     if (String(data.itemId) !== id || data.platform !== 'weidian') throw new Error('QC item mismatch');
@@ -190,10 +192,11 @@ async function qc(url, env) {
       }
       if (entries.length) return json({images: entries.map(entry => entry.image), entries, status: 'ready'}, 200, refresh ? 0 : 120);
     }
-    const status = data.status === 'none' ? 'none'
+    status = data.status === 'none' ? 'none'
       : data.status === 'pending' || data.mirrorPending ? 'pending' : 'unavailable';
-    return json({images: [], entries: [], status});
-  } catch {
+  } catch {}
+
+  if (status !== 'none') {
     const cache = await asset(env, url, 'qc-photo-cache.json').catch(() => ({}));
     const entries = (cache[id] || []).map(([key, group, takenAt]) => {
       const thumbnail = '/qc-thumbnails/' + id + '/' + key + '.webp';
@@ -202,8 +205,8 @@ async function qc(url, env) {
     if (entries.length) {
       return json({images: entries.map(entry => entry.image), entries, status: 'ready', cached: true}, 200, refresh ? 0 : 60);
     }
-    return json({images: [], entries: [], status: 'unavailable'});
   }
+  return json({images: [], entries: [], status});
 }
 
 async function rates(url, env) {

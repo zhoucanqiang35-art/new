@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: "An independent PikoBuy spreadsheet research guide for product links, QC photos, sizing, source checks and shipping planning.",
   robots: { index: true, follow: true },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/pikobuy-icon.png",
+    shortcut: "/pikobuy-icon.png",
   },
 };
 
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

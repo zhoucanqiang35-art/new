@@ -2,7 +2,7 @@
   const references = {
     catalog: ['/product-catalog', 'Browse the catalog', '浏览商品目录'],
     images: ['/image-search', 'Open Image Search', '打开图片搜索'],
-    guide: ['/#buying-guide', 'View the illustrated buying guide', '查看图文购物指南'],
+    guide: ['/buying-guide', 'View the illustrated buying guide', '查看图文购物指南'],
     official: ['https://usfans.com/beginner-guide', 'USFans beginner’s guide', 'USFans 官网新手指南'],
     support: ['https://usfans.com/help/category/all', 'USFans Help Center', 'USFans 官网帮助中心'],
     qc: ['https://www.usfans.com/help/HCON_STATIC_014', 'USFans inspection policy', 'USFans 官网验货说明'],

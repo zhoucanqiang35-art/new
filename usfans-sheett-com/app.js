@@ -17,6 +17,7 @@ const route={
   'seo-articles':'seo-articles.html','seo-articles.html':'seo-articles.html',
   'article-usfans-warehouse-qc':'article-usfans-warehouse-qc.html','article-usfans-warehouse-qc.html':'article-usfans-warehouse-qc.html',
   'image-search':'image-search.html','image-search.html':'image-search.html',
+  'buying-guide':'buying-guide.html','buying-guide.html':'buying-guide.html',
   'faq':'faq.html','faq.html':'faq.html'
 }[rawRoute]||rawRoute;
 /* English is the first-visit default. After a visitor makes a deliberate
@@ -126,8 +127,8 @@ PT:['Quais marketplaces a USFans indica?','Como funciona o pedido básico?','O q
 NL:['Welke marktplaatsen noemt USFans?','Hoe werkt de basisbestelling?','Wat dekt QC in het magazijn?','Garanderen QC-foto’s kwaliteit?','Is er een retourtermijn?','Wat betekent consolidatie?','Waarom tellen gewicht en volume?','Welke artikelen vragen extra zorg?','Kan deze gids prijs of levertijd beloven?'],
 PL:['Jakie marketplace’y wskazuje USFans?','Jak działa podstawowy proces zamówienia?','Co obejmuje QC w magazynie?','Czy zdjęcia QC gwarantują jakość?','Czy jest termin zwrotu?','Co oznacza konsolidacja?','Dlaczego waga i objętość są ważne?','Które przedmioty wymagają ostrożności?','Czy ten przewodnik może obiecać koszt lub czas?']};
 function header() {
-  const nav = [['index.html',L.nav[0]],['categories.html',L.nav[1]],['product-catalog.html',L.nav[2]],['image-search.html',copy.image[0]],['articles.html',L.nav[3]],['faq.html',L.nav[4]]];
-  const activeRoute = {'categories.html':'category.html','product-catalog.html':'product-details.html','articles.html':'seo-articles.html'};
+  const nav = [['index.html',L.nav[0]],['buying-guide.html',window.usfansBuyingGuideTitle(lang)],['product-catalog.html',L.nav[2]],['image-search.html',copy.image[0]],['articles.html',L.nav[3]],['faq.html',L.nav[4]]];
+  const activeRoute = {'product-catalog.html':'product-details.html','articles.html':'seo-articles.html'};
   return `<header class="rail">
     <a class="logo" href="/?lang=${lang}" aria-label="USFans Sheett · ${copy.home}"><img src="/usfans-logo.webp" alt="USFans" width="118"></a>
     <nav>${nav.map(([href,label]) => `<a ${route === (activeRoute[href] || href) ? 'class="active" aria-current="page"' : ''} href="${href}">${label}</a>`).join('')}</nav>
@@ -139,59 +140,125 @@ function header() {
     </div>
   </header>`;
 }
-const footer=()=>`<footer class="footer"><p>${L.page.footer}</p><a href="https://findspreadsheet.com">${L.page.continue}</a></footer>`;
-const categoryIcons = ['sneakers','outerwear','t-shirts','hoodies','pants-shorts',
-  'bags','watches','headwear','accessories','electronics'];
-function homeSearch(placeholder, label) {
-  return `<form class="search home-search-region" id="search" action="/product-catalog" method="get">
-    <input id="q" name="q" type="search" maxlength="140" placeholder="${placeholder}" aria-label="${copy.search}">
-    <input type="hidden" name="lang" value="${lang}"><button>${label}</button>
-  </form>`;
+function homeFooter(t) {
+  return `<footer class="sheett-footer">
+    <div><a href="/"><img src="/usfans-logo.webp" alt="USFans Sheett" width="118" height="39"></a>
+      <p>${t?.foot || guide.independent}</p></div>
+    <div><strong>${t?.explore || L.nav[1]}</strong><a href="/categories">${L.nav[1]}</a><a href="/details">${L.nav[2]}</a><a href="/image-search">${copy.image[0]}</a></div>
+    <div><strong>${t?.research || L.nav[4]}</strong><a href="/faq">${L.nav[4]}</a><a href="https://findspreadsheet.com">FindSpreadsheet</a></div>
+    ${t?.legal ? `<p class="sheett-legal">${t.legal}</p>` : ''}
+  </footer>`;
 }
 
-function homeShortcuts() {
-  const links = [
-    [browseUrl(), L.nav[2]],
-    ['/image-search', copy.image[0]],
-    ['/articles', L.nav[3]],
-    ['/faq', L.nav[4]],
-
-  ];
-  return `<div class="home-shortcuts">${links.map(([href, label]) =>
-    `<a href="${href}">${label}</a>`).join('')}</div>`;
+function homeTools(t) {
+  const [check, ...labels] = window.sheettTools[lang] || [];
+  const checks = t?.checks || labels.slice(0,5);
+  const [reset, weight, actual, dims, estimate, example] = t
+    ? [t.reset,t.weight,t.actual,t.dims,t.estimate,t.example]
+    : labels.slice(5);
+  return `<section class="sheett-toolkit">
+    <div class="sheett-section-title">
+      <div><p class="sheett-kicker">${t?.kit || L.nav[2]}</p><h2>${t?.kith || check}</h2></div>
+      <p>${t?.kitp || copy.priceNote}</p>
+    </div>
+    <div class="sheett-tool-grid">
+      <div class="sheett-checklist">
+        <h3>${t?.check || check}</h3>
+        ${checks.map(label => `<label><input type="checkbox"> ${label}</label>`).join('')}
+        <button type="button" data-reset-checklist>${reset}</button>
+      </div>
+      <form class="sheett-weight">
+        <h3>${weight}</h3>
+        <label for="sheett-actual">${actual}</label>
+        <input id="sheett-actual" name="actual" type="number" min="0" step="any" value="1.2" required>
+        <fieldset><legend>${dims}</legend>
+          <div>${[40,30,20].map((value, index) => `<input name="side${index}" type="number" min="0" step="any" value="${value}" aria-label="${dims} ${index + 1}" required>`).join('')}</div>
+        </fieldset>
+        <button type="submit">${estimate}</button>
+        <p aria-live="polite">${example} <output name="estimate">4 kg</output></p>
+      </form>
+    </div>
+  </section>`;
 }
 
 function home() {
-  if (guide) return translatedHome();
-  const h = L.home;
-  return `<main>
-    <section class="head"><h1>${h[4]}</h1><p>${h[5]}</p></section>
-    <div class="filters">${h.slice(6,12).map(label=>`<button>${label}</button>`).join('')}</div>
-    ${homeSearch(copy.searchHint || h[2],h[3])}
-    ${homeShortcuts()}
-    <section class="section"><div class="rowhead"><h2>${h[34]}</h2><span>${h[35]}</span></div><div class="catalogue">${categoryCards(true)}</div></section>
-    ${window.usfansBuyingGuide(lang,copy)}${reading()}${relatedGuides()}${footer()}
+  const t = window.sheettHomeCopy[lang];
+  const steps = t?.steps || guide.topics;
+  const attributes = t?.attrs || [guide.independent, copy.categories, copy.productPhotos, copy.currency];
+  return `<main class="sheett-home">
+    <section class="sheett-hero">
+      <div class="sheett-hero-copy">
+        <p class="sheett-kicker">${t?.attrs[0] || 'USFans Sheett'}</p>
+        <h1>${t?.hero || copy.hero}</h1><p>${t?.intro || copy.intro}</p>
+        <div class="sheett-hero-links">
+          <a href="/categories">${t?.browse || L.nav[1]}</a><a href="/articles">${t?.read || L.nav[3]}</a>
+        </div>
+      </div>
+    </section>
+    <section class="sheett-search-panel">
+      <div><p class="sheett-kicker">${t?.find || copy.search}</p><h2>${t?.start || copy.browse}</h2></div>
+      <div>
+        <form class="search home-search-region" id="search" action="/product-catalog" method="get">
+          <input id="q" name="q" type="search" maxlength="140" placeholder="${copy.searchHint || copy.placeholder}" aria-label="${copy.search}">
+          <input type="hidden" name="lang" value="${lang}"><button>${copy.search}</button>
+        </form>
+        <a href="/image-search">${copy.image[0]}</a>
+      </div>
+    </section>
+    <ul class="sheett-attributes">${attributes.map(label => `<li>${label}</li>`).join('')}</ul>
+    <section class="sheett-category-section">
+      <div class="sheett-section-title">
+        <div><p class="sheett-kicker">${t?.cat || L.nav[1]}</p><h2>${t?.dir || L.page.all}</h2></div>
+        <a href="${browseUrl()}">${copy.browse}</a>
+      </div>
+      <div class="sheett-category-grid">${categoryCards(t?.categories)}</div>
+    </section>
+    <section class="sheett-steps">
+      <div>
+        <p class="sheett-kicker">${t?.how || L.nav[3]}</p><h2>${t?.howh || guide.guide}</h2>
+        <p>${t?.howp || guide.independent}</p><a href="/usfans-ordering-guide">${t?.read || words.read}</a>
+      </div>
+      <ol>${steps.map(([title,description]) => `<li><strong>${title}</strong><p>${description}</p></li>`).join('')}</ol>
+    </section>
+    ${homeTools(t)}
+    <section class="sheett-featured">
+      <div class="sheett-section-title">
+        <div><p class="sheett-kicker">${t?.latest || copy.product}</p><h2>${t?.price || copy.browseAll}</h2></div>
+        <a href="/details">${t?.all || copy.browse}</a>
+      </div>
+      <div data-sheett-featured></div>
+    </section>
+    <section class="sheett-faq">
+      <div><p class="sheett-kicker">FAQ</p><h2>${t?.faqh || L.nav[4]}</h2>${t?.faqp ? `<p>${t.faqp}</p>` : ''}</div>
+      ${homeFaq()}
+    </section>
+    ${homeFooter(t)}
   </main>`;
 }
 
-function translatedHome() {
-  return `<main>
-    <section class="head"><h1>${copy.hero}</h1><p>${copy.intro}</p></section>
-    <div class="filters">${[copy.browseAll,copy.hoodies,copy.shoes,guide.categories[0],copy.jackets,copy.accessories].map(label=>`<button>${label}</button>`).join('')}</div>
-    ${homeSearch(copy.searchHint || copy.placeholder,copy.search)}
-    ${homeShortcuts()}
-    <section class="section"><div class="rowhead"><h2>${copy.categories}</h2></div><div class="catalogue">${categoryCards(true)}</div></section>
-    ${window.usfansBuyingGuide(lang,copy)}${reading()}${relatedGuides()}${footer()}
-  </main>`;
-}
-function reading(){return `<section class="section home-reading"><div class="rowhead"><h2>${L.nav[3]}</h2><span>${L.page.seo}</span></div><article class="home-article"><span class="tag">${L.page.seo}</span><h3>${articleMeta.title||L.page.read}</h3><p>${(guide ? guide.topics[1][1] : (long[lang]||locales.EN.article.paras)[0])}</p><a class="text-link" href="article-usfans-warehouse-qc.html">${words.read}</a></article></section>${homeFaq()}`}
 function homeFaq() {
   if (window.usfansFaq.supports(lang)) return window.usfansFaq.home(lang);
   return `<section class="section home-faq"><div class="rowhead"><h2>${L.nav[4]}</h2></div><div class="home-faq-list">${L.faq.map(([question,answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}</div><a class="home-faq-link" href="faq.html">${L.nav[4]}</a></section>`;
 }
-const sourceCats=['Sneakers','Outerwear','T-Shirts','Hoodies','Pants + Shorts','Bags','Watches','Headwear','Accessories','Electronics'];
-function categoryCards(onHome=false){return L.cats.map((x,j)=>`<a class="${onHome ? 'tile' : 'category-tile category-tile--reference'}" href="${url(sourceCats[j])}"><span>${words.find}</span><img class="category-icon" src="/category-icons/${categoryIcons[j]}.png?v=color" width="32" height="32" alt=""><b>${x}</b><small>${words.browse}</small></a>`).join('')}
-function category(){return `<main class="page"><span class="eyebrow">${L.page.category}</span><h1>${L.page.all}</h1><div id="category-grid" class="category-grid">${categoryCards()}</div></main>`}
+function categoryCards(labels) {
+  const categories = [
+    ['shoes', 'shoes', L.cats[0]], ['hoodies-sweaters', 'hoodies', L.cats[3]],
+    ['t-shirts', 'tshirts', L.cats[2]], ['jackets', 'jackets', L.cats[1]],
+    ['pants-shorts', 'pants', L.cats[4]], ['headwear', 'headwear', L.cats[7]],
+    ['accessories', 'accessories', L.cats[8]], ['jersey', 'jerseys', copy.jerseys],
+    ['electronics', 'electronics', L.cats[9]], ['other-stuff', 'other', copy.other],
+  ];
+  return categories.map(([category, image, label], index) =>
+    `<a class="sheett-category-card" href="${browseUrl({category})}">
+      <img src="/assets/category-${image}-v9.jpg" width="1000" height="750" alt="" loading="lazy">
+      <span>${labels?.[index] || label}</span>
+    </a>`).join('');
+}
+
+function category() {
+  return `<main class="page sheett-directory"><h1>${L.page.all}</h1><div id="category-grid" class="category-grid sheett-category-grid">${categoryCards()}</div></main>`;
+}
+
 function products() {
   return `<main class="page catalog-page"><h1>${copy.browse.replace(/\s*[→↗]$/,'')}</h1><div data-live-catalog></div></main>`;
 }
@@ -249,9 +316,9 @@ function completeFaq(){if(L.faq)return; const prefix={DE:['Ist USFans Sheett ein
 completeFaq();
 document.documentElement.lang = copy.code;
 document.documentElement.dir = copy.dir;
-const seoTitle = route==='image-search.html' ? copy.image[0] : route==='article-usfans-warehouse-qc.html' ? articleMeta.title.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim() : route==='index.html' ? 'USFans Spreadsheet | '+L.nav[1]+' & '+L.nav[3] : route==='faq.html' ? L.nav[4]+' — USFans QC & Shipping' : route==='seo-articles.html' ? L.nav[3]+' — USFans QC & Shipping' : route==='category.html' ? L.nav[1]+' — USFans Spreadsheet' : route==='product-details.html'||route==='product.html' ? L.nav[2]+' — USFans Spreadsheet' : L.nav[0];
+const seoTitle = route==='buying-guide.html' ? window.usfansBuyingGuideTitle(lang) : route==='image-search.html' ? copy.image[0] : route==='article-usfans-warehouse-qc.html' ? articleMeta.title.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim() : route==='index.html' ? 'USFans Spreadsheet | '+L.nav[1]+' & '+L.nav[3] : route==='faq.html' ? L.nav[4]+' — USFans QC & Shipping' : route==='seo-articles.html' ? L.nav[3]+' — USFans QC & Shipping' : route==='category.html' ? L.nav[1]+' — USFans Spreadsheet' : route==='product-details.html'||route==='product.html' ? L.nav[2]+' — USFans Spreadsheet' : L.nav[0];
 document.title=seoTitle+' | USFans Sheett';
-const canonicalPath={'index.html':'/','category.html':'/categories','product-details.html':rawRoute.replace(/\.html$/, '') === 'product-catalog' ? '/product-catalog' : '/details','image-search.html':'/image-search','seo-articles.html':'/articles','article-usfans-warehouse-qc.html':'/article-usfans-warehouse-qc','faq.html':'/faq'}[route] || (activeGuide >= 0 ? '/' + guideSlugs[activeGuide] : '');
+const canonicalPath={'index.html':'/','category.html':'/categories','product-details.html':rawRoute.replace(/\.html$/, '') === 'product-catalog' ? '/product-catalog' : '/details','image-search.html':'/image-search','buying-guide.html':'/buying-guide','seo-articles.html':'/articles','article-usfans-warehouse-qc.html':'/article-usfans-warehouse-qc','faq.html':'/faq'}[route] || (activeGuide >= 0 ? '/' + guideSlugs[activeGuide] : '');
 if(canonicalPath){
   const address=code=>'https://usfans-sheett.com'+canonicalPath+(code==='EN'?'':'?lang='+code);
   const canonical=document.querySelector('link[rel=canonical]') || document.createElement('link');
@@ -270,14 +337,23 @@ function renderLocalizedPage(){
   const initialSearch = route==='index.html' ? main?.querySelector('#q') : null;
   const draftQuery = initialSearch?.value || '';
   const searchFocused = initialSearch && document.activeElement === initialSearch;
-  if(main)main.outerHTML=activeGuide >= 0 ? practicalGuide() : route==='index.html'?home():route==='category.html'?category():route==='product-details.html'?products():route==='product.html'?product():route==='image-search.html'?'<main class="page catalog-page" data-image-search></main>':route==='seo-articles.html'?seo().replace('</main>', relatedGuides() + '</main>'):route==='article-usfans-warehouse-qc.html'?article():route==='faq.html'?faq():main.outerHTML;
+  if(main)main.outerHTML=activeGuide >= 0 ? practicalGuide() : route==='index.html'?home():route==='category.html'?category():route==='product-details.html'?products():route==='product.html'?product():route==='buying-guide.html'?`<main class="page guide-page">${window.usfansBuyingGuide(lang,copy)}</main>`:route==='image-search.html'?'<main class="page catalog-page" data-image-search></main>':route==='seo-articles.html'?seo().replace('</main>', relatedGuides() + '</main>'):route==='article-usfans-warehouse-qc.html'?article():route==='faq.html'?faq():main.outerHTML;
   if(route==='index.html'){
     const search = document.querySelector('#q');
     if (draftQuery) search.value = draftQuery;
     if (searchFocused) search.focus({preventScroll:true});
-    const edits = [{},{category:'hoodies-sweaters'},{category:'shoes'},{q:'Bags'},{category:'jackets'},{category:'accessories'}];
-    document.querySelectorAll('.filters button').forEach((button,index) => {
-      button.onclick = () => location.assign(browseUrl(edits[index]));
+    const checklist = document.querySelector('.sheett-checklist');
+    checklist.querySelector('[data-reset-checklist]').addEventListener('click', () => {
+      checklist.querySelectorAll('input[type=checkbox]').forEach(input => { input.checked = false; });
+    });
+    const weight = document.querySelector('.sheett-weight');
+    weight.addEventListener('submit', event => {
+      event.preventDefault();
+      const {actual, side0, side1, side2, estimate} = weight.elements;
+      const volumetric = side0.valueAsNumber * side1.valueAsNumber * side2.valueAsNumber / 6000;
+      const result = Math.max(actual.valueAsNumber, volumetric);
+      const formatted = new Intl.NumberFormat(copy.code, {maximumFractionDigits:2}).format(result);
+      estimate.value = formatted + ' kg';
     });
   }
 }
@@ -286,7 +362,7 @@ function renderLocalizedPage(){
 renderLocalizedPage();
 window.usfansCatalog.init(lang, {bags:L.cats[5], watches:L.cats[6]});
 /* Cloudflare serves extensionless pages; link to those directly to avoid a redirect. */
-const aliases = {'/articles.html':'/articles','/details.html':'/details','/index.html':'/','/category.html':'/categories','/categories.html':'/categories',
+const aliases = {'/buying-guide.html':'/buying-guide','/articles.html':'/articles','/details.html':'/details','/index.html':'/','/category.html':'/categories','/categories.html':'/categories',
   '/product-details.html':'/product-catalog','/product-catalog.html':'/product-catalog','/product.html':'/product','/image-search.html':'/image-search',
   '/seo-articles.html':'/articles','/article-usfans-warehouse-qc.html':'/article-usfans-warehouse-qc','/faq.html':'/faq'};
 document.querySelectorAll('a[href]').forEach(link => {

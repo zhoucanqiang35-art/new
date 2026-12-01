@@ -24,6 +24,6 @@ export default function ProductDetailCards({items,lang="en"}:{items:readonly Pro
       <div><Camera/><p><b>{t.qc}</b>{t.qcText}</p></div>
       <div><Ruler/><p><b>{t.parcel}</b>{t.parcelText}</p></div>
     </div>
-    <div className="detail-card-foot"><span><PackageCheck size={15}/>{t.live}</span><a href={`https://findspreadsheet.com/${route}/`} target="_blank" rel="noopener noreferrer">{t.view}<ArrowRight size={15}/></a></div>
+    <div className="detail-card-foot"><span><PackageCheck size={15}/>{t.live}</span><a href={`${lang === "en" ? "" : `/${lang}`}/search?category=${encodeURIComponent(route)}`}>{t.view}<ArrowRight size={15}/></a></div>
   </article>)}</div>;
 }

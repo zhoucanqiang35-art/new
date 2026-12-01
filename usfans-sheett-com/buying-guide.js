@@ -26,30 +26,33 @@
 
   const officialGuide = 'https://usfans.com/beginner-guide';
   const shots = [
-    ['search.jpg', 96, 67, -18],
-    ['image-search.jpg', 50, 43, 18],
-    ['detail.jpg', 75, 44, -28],
-    ['order.jpg', 25, 84, 30],
-    ['payment.jpg', 52, 50, -20],
-    ['qc.jpg', 19, 77, 22],
-    ['shipping.webp', 50, 66, 28],
+    ['search.jpg', 89, 47, -22, false],
+    ['image-search.jpg', 49, 46, 19, false],
+    ['detail.jpg', 77, 67, 20, false],
+    ['order.jpg', 29, 80, 25, true],
+    ['payment.jpg', 53, 68, -20, true],
+    ['qc.jpg', 17, 60, 20, false],
+    ['shipping.webp', 86, 44, -24, true],
   ];
   const esc = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 
   window.usfansBuyingGuide = (lang,copy) => {
     const [title,source,pay,ship,...body] = labels[lang];
     const names = [copy.search,copy.image[0],copy.product,copy.buy.replace(/\s*[→↗]$/,''),pay,copy.qc,ship];
-    const urls = ['#search','/image-search','/product?id=8648','https://www.usfans.com/product/3/7872202082',officialGuide,officialGuide,'https://usfans.com/estimation'];
+    const urls = ['/#search','/image-search','/product?id=7866912355',
+      'https://www.usfans.com/product/3/7866912355',officialGuide,
+      '/product?id=7403416956#qc-photos',officialGuide];
     return `<section class="section buying-guide" id="buying-guide">
-      <div class="rowhead"><h2>${esc(title)}</h2><a class="text-link" href="${officialGuide}" target="_blank" rel="noopener">${esc(source)}</a></div>
-      <ol class="buying-guide-grid">${shots.map(([file,x,y,angle],index) => {
-        const shot = '/buying-guide/' + file;
+      <div class="rowhead"><h1>${esc(title)}</h1><a class="text-link" href="${officialGuide}" target="_blank" rel="noopener">${esc(source)}</a></div>
+      <ol class="buying-guide-grid">${shots.map(([file,x,y,angle,official],index) => {
+        const shot = '/guide-screens/' + file;
         const target = urls[index];
         return `<li class="buying-step">
           <a class="buying-shot" href="${shot}" target="_blank" rel="noopener"><span class="buying-frame"><img src="${shot}" alt="${esc(names[index])}" loading="lazy" decoding="async"><span aria-hidden="true" class="guide-arrow" style="--x:${x}%;--y:${y}%;--angle:${angle}deg"></span></span></a>
-          <div class="buying-step-body"><h3><a href="${esc(target)}"${target.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(names[index])}</a></h3><p>${esc(body[index])}</p></div>
+          <div class="buying-step-body"><h2><a href="${esc(target)}"${target.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(names[index])}</a></h2><p>${esc(body[index])}</p>${official ? `<a class="guide-source" href="${officialGuide}" target="_blank" rel="noopener">${esc(source)}</a>` : ''}</div>
         </li>`;
       }).join('')}</ol>
     </section>`;
   };
+  window.usfansBuyingGuideTitle = lang => labels[lang][0];
 })();
