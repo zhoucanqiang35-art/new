@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Site, { type Section } from "../site";
 import { isLanguage, labels, localeList, prefix } from "../catalog-language";
 import { researchArticles } from "../articles";
@@ -81,15 +81,6 @@ export default async function Page({ params, searchParams }: Props) {
   const props = parse(path);
   const query = await searchParams;
   const get = (key: string) => typeof query[key] === "string" ? query[key] : "";
-  if (path?.includes("search") || path?.[0] === "en") {
-    const suffix = props.section === "home" ? "" : "/" + props.section + (props.id || props.articleSlug ? "/" + (props.id || props.articleSlug) : "");
-    const params = new URLSearchParams();
-    for (const key of Object.keys(query)) {
-      const value = get(key);
-      if (value) params.set(key, value);
-    }
-    permanentRedirect(((prefix(props.lang) + suffix) || "/") + (params.size ? "?" + params : ""));
-  }
   return <Site {...props}
     query={(get("q") || get("keywords")).trim().slice(0, 180)}
     category={get("category").slice(0, 40)}
