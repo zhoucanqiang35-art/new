@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./catalog.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pikobuyspreadsheet.us"),
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   other: { "codex-preview": "development" },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/pikobuy-icon.png",
+    shortcut: "/pikobuy-icon.png",
   },
 };
 
