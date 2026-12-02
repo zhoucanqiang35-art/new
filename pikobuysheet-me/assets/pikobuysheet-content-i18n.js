@@ -5,7 +5,7 @@
   const selector = 'h1,h2,h3,p,summary,strong,span,button,label,small,a';
   const originals = new WeakMap();
   const path = () => location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
-  function nodes() { return [...document.querySelectorAll(selector)].filter(node => node.textContent.trim() && !node.closest('option,script,style,.brand') && !node.querySelector(selector)); }
+  function nodes() { return [...document.querySelectorAll(selector)].filter(node => node.textContent.trim() && !node.closest('option,script,style,.brand,[data-sheet-new-nav]') && !node.querySelector(selector)); }
   function restore(items) { items.forEach(node => { if (originals.has(node)) node.textContent = originals.get(node); }); }
   function apply(language) { const items = nodes(); items.forEach(node => { if (!originals.has(node)) originals.set(node, node.textContent); }); if (language === 'en') { restore(items); return; } const copy = CONTENT[language]?.[path()]; if (!copy || copy.length !== items.length) { restore(items); return; } items.forEach((node, index) => { node.textContent = copy[index]; }); }
   window.addEventListener('pikobuysheet-language-change', event => apply(event.detail.language));

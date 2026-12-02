@@ -11,13 +11,6 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
-  const button = document.querySelector('.nav-toggle');
-  const nav = document.querySelector('#site-nav');
-  if (button && nav) button.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    button.setAttribute('aria-expanded', String(open));
-  });
-
   const languages = [
     ['en', 'English'],
     ['sv', 'Svenska'],
@@ -89,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!document.querySelector('script[data-pikobuysheet-i18n]')) {
     const localisation = document.createElement('script');
-    localisation.src = '/assets/pikobuysheet-content-i18n.js?v=20261024';
+    localisation.src = '/assets/pikobuysheet-content-i18n.js?v=20261202';
     localisation.defer = true;
     localisation.dataset.pikobuysheetI18n = 'true';
     document.head.appendChild(localisation);

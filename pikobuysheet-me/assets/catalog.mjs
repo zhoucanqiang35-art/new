@@ -23,6 +23,38 @@ const requestedLanguage = url.searchParams.get('lang') || saved(languageKey) || 
 const language = Object.hasOwn(languages, requestedLanguage) ? requestedLanguage : 'en';
 let currency = currencies.includes(saved(currencyKey)) ? saved(currencyKey) : 'USD';
 const t = labels(language);
+const navRoutes = {
+  '/': t.home,
+  '/categories/': t.categories,
+  '/product-details/': t.details,
+  '/image-search/': t.image,
+  '/seo-articles/': t.articles,
+  '/faq/': t.faq,
+};
+const navLabels = {
+  en: ['Brands', 'Styles', 'Guides', 'Menu'],
+  de: ['Marken', 'Stile', 'Anleitungen', 'Menü'],
+  fr: ['Marques', 'Styles', 'Guides', 'Menu'],
+  es: ['Marcas', 'Estilos', 'Guías', 'Menú'],
+  it: ['Marchi', 'Stili', 'Guide', 'Menù'],
+  pt: ['Marcas', 'Estilos', 'Guias', 'Menu'],
+  nl: ['Merken', 'Stijlen', 'Gidsen', 'Menu'],
+  pl: ['Marki', 'Style', 'Poradniki', 'Menu'],
+  zh: ['品牌', '风格', '购买指南', '菜单'],
+  ja: ['ブランド', 'スタイル', 'ガイド', 'メニュー'],
+  ko: ['브랜드', '스타일', '안내', '메뉴'],
+  ar: ['العلامات التجارية', 'الأنماط', 'الأدلة', 'القائمة'],
+  ru: ['Бренды', 'Стили', 'Руководства', 'Меню'],
+  tr: ['Markalar', 'Stiller', 'Rehberler', 'Menü'],
+  sv: ['Varumärken', 'Stilar', 'Guider', 'Meny'],
+  da: ['Mærker', 'Stilarter', 'Guider', 'Menu'],
+  no: ['Merker', 'Stiler', 'Guider', 'Meny'],
+  fi: ['Merkit', 'Tyylit', 'Oppaat', 'Valikko'],
+  cs: ['Značky', 'Styly', 'Průvodci', 'Nabídka'],
+  ro: ['Mărci', 'Stiluri', 'Ghiduri', 'Meniu'],
+  hu: ['Márkák', 'Stílusok', 'Útmutatók', 'Menü'],
+  el: ['Μάρκες', 'Στυλ', 'Οδηγοί', 'Μενού'],
+};
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -136,23 +168,23 @@ function initHeader() {
   }
   const nav = header.querySelector('nav');
   if (nav) {
-    const destinations = {
-      '/': 'home', '/#categories': 'categories', '/categories/': 'categories',
-      '/product-details/': 'details', '/seo-articles/': 'articles', '/#faq': 'faq',
-      '/faq/': 'faq', '/guides/': 'works', '/image-search/': 'image',
-    };
+    const [brands, styles, guides, menu] = navLabels[language];
+    const destinations = { ...navRoutes, '/brands/': brands, '/styles/': styles, '/guides/': guides };
     for (const anchor of nav.querySelectorAll('a[href]')) {
       const target = new URL(anchor.href);
-      const key = destinations[target.pathname + target.hash];
-      if (key) anchor.textContent = t[key];
+      anchor.textContent = destinations[target.pathname] || anchor.textContent;
+      const current = target.pathname === url.pathname || Boolean(productRoute && target.pathname === '/product-details/');
+      anchor.classList.toggle('active', current);
+      if (current) anchor.setAttribute('aria-current', 'page');
+      else anchor.removeAttribute('aria-current');
     }
-    const imageLink = [...nav.querySelectorAll('a[href]')].find(anchor => new URL(anchor.href).pathname === '/image-search/');
-    if (!imageLink) nav.append(link(t.image, href('/image-search/')));
-    header.querySelector('.nav-toggle')?.addEventListener('click', event => {
-      if (!isImageSearch) return;
-      const open = nav.classList.toggle('open');
-      event.currentTarget.setAttribute('aria-expanded', String(open));
-    });
+    const toggle = header.querySelector('.nav-toggle');
+    if (toggle) {
+      toggle.textContent = menu;
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+      });
+    }
   }
   const tools = element('div', '', 'sheet-tools');
   const languageLabels = 'Language|Sprache|Langue|Idioma|Lingua|Idioma|Taal|Język|语言|言語|언어|اللغة|Язык|Dil|Språk|Sprog|Språk|Kieli|Jazyk|Limbă|Nyelv|Γλώσσα';
@@ -288,10 +320,14 @@ function categoryLinks() {
   const category = url.pathname.match(/^\/categories\/([a-z-]+)\/?$/)?.[1];
   if (category) {
     const panel = document.querySelector('.action-panel') || document.querySelector('.cta') || document.querySelector('main');
-    panel?.append(link(t.catalog, href('/search/', {category}), 'button sheet-catalog-link'));
-  }
-  if (url.pathname === '/product-details/' || url.pathname === '/product-details') {
-    document.querySelector('.action-panel')?.prepend(searchForm());
+    const browse = panel?.querySelector('a.button[href^="https://findspreadsheet.com"]');
+    const destination = href('/search/', {category});
+    if (browse) {
+      browse.href = destination;
+      browse.textContent = t.catalog;
+    } else {
+      panel?.append(link(t.catalog, destination, 'button sheet-catalog-link'));
+    }
   }
 }
 
@@ -325,13 +361,20 @@ async function renderSearch(page, status) {
   page.append(catalogGrid(rows.slice((current - 1) * size, current * size)));
   if (pages > 1) {
     const pager = element('nav', '', 'sheet-pager');
-    const pageLink = (text, next) => link(text, href('/search/', {q:query, category, page:next}), 'button');
+    const pageLink = (text, next) => link(text, href(url.pathname, {q:query, category, page:next}), 'button');
     if (current > 1) pager.append(pageLink(t.previous, current - 1));
     pager.append(element('span', current + ' / ' + pages));
     if (current < pages) pager.append(pageLink(t.next, current + 1));
     page.append(pager);
   }
   refreshPrices();
+}
+
+function initProductIndex(page) {
+  const status = element('p', t.loading, 'sheet-status');
+  status.setAttribute('role', 'status');
+  page.replaceChildren(element('h1', t.details), status);
+  renderSearch(page, status).catch(() => { status.textContent = t.error; });
 }
 
 function renderImageSearch(page, status) {
@@ -505,7 +548,7 @@ async function localizeContent() {
   try {
     const copy = await json('/assets/locales/' + language + '.json');
     if (Object.hasOwn(copy, document.title)) document.title = copy[document.title];
-    for (const root of document.querySelectorAll('main, footer, header nav, header .nav-toggle')) {
+    for (const root of document.querySelectorAll('main, footer')) {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode;
@@ -523,6 +566,8 @@ function start() {
   else {
     for (const form of document.querySelectorAll('form.search, form[data-main-search]')) configureSearch(form);
     categoryLinks();
+    const productIndex = document.querySelector('[data-sheet-products]');
+    if (productIndex) initProductIndex(productIndex);
     localizeContent();
   }
 }

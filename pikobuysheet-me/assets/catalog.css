@@ -10,7 +10,8 @@
 .sheet-join { background:#12655e; border-color:#12655e; color:white; }
 .sheet-join:hover { background:#0d514b; color:white; }
 .top .brand img, .site-header .brand img { display:block; width:116px; height:35px; object-fit:contain; }
-.sheet-finder { max-width:600px; margin-block:18px 25px; }
+.sheet-finder { display:flex; flex-wrap:wrap; gap:8px; max-width:600px; margin-block:18px 25px; }
+.sheet-finder input { flex:1 1 200px; min-width:0; padding:10px 12px; border:1px solid #b9c9d9; border-radius:8px; font:inherit; }
 .sheet-page { padding-block:30px 55px; min-height:50vh; }
 .sheet-page h1 { margin-block:0 14px; font-size:clamp(1.7rem,4.5vw,2.8rem); line-height:1.13; overflow-wrap:anywhere; }
 .sheet-status { color:#53617a; }
@@ -49,3 +50,15 @@
   .site-header nav { order:3; flex-basis:100%; overflow-x:auto; }
 }
 .sheet-catalog-link { margin-block-start:12px; }
+.sheet-article-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.sheet-article-grid h2 { font-size:1.25rem; }
+.top .nav, .site-header nav { flex-wrap:wrap; column-gap:14px; row-gap:3px; }
+.site-header nav [aria-current="page"] { color:#12655e; text-decoration:underline; text-underline-offset:4px; }
+.top .nav-toggle { display:none; }
+@media (max-width:700px) {
+  .top .topin { gap:6px; }
+  .top .nav-toggle { display:block; order:2; padding:6px; background:white; border:1px solid #d9e2ec; border-radius:7px; font:inherit; font-size:13px; }
+  .top .nav:not(.open) { display:none; }
+  .top .nav.open { overflow:visible; }
+  .site-header + main :is(h1, h2, h3) { overflow-wrap:anywhere; }
+}
