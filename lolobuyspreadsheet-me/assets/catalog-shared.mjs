@@ -6,7 +6,12 @@ export const localePath = (path, lang) => `${path}?lang=${lang}`;
 export const productPath = (id, lang) => localePath(`/product/${id}`, lang);
 export const listingUrl = id => `https://weidian.com/item.html?itemID=${id}`;
 export const purchaseUrl = id => `https://www.lolobuy.com/productDetail/1783404849631986?url=${encodeURIComponent(listingUrl(id))}`;
-export const categoryOf = row => row[3].split('/')[1];
+const underwear = /\b(?:under[-\s]?(?:wear|pants|garments?)|boxers?|briefs|panties|bralettes?)\b/i;
+export const categoryOf = row => {
+  const [category, slug] = row[3].split('/').slice(1);
+  const sourceName = row[2] + ' ' + (slug ?? '').replace(/-/g, ' ');
+  return underwear.test(sourceName) ? 'underwear' : category;
+};
 export function imageUrl(path) {
   return typeof path === 'string' && path.startsWith('/uploads/') ? source + path : '';
 }

@@ -1,3 +1,5 @@
+import { faqMarkup, faqMeta } from './faq.mjs';
+import { catalogCategories } from './assets/catalog-categories.mjs';
 import { shoppingGuide, translate } from './guide.mjs';
 import { languages as locales, currencies, labels } from './assets/catalog-language.mjs';
 import { localePath, registerUrl } from './assets/catalog-shared.mjs';
@@ -12,16 +14,8 @@ const routeList = [
   ["/seo-articles", "articles"],
 ];
 const categories = [
-  ["Shoes", "◌", "/shoes/"],
-  ["Hoodies / Sweaters", "⌂", "/hoodies-sweaters/"],
-  ["T-Shirts", "▣", "/t-shirts/"],
-  ["Jackets", "♧", "/jackets/"],
-  ["Pants / Shorts", "◢", "/pants-shorts/"],
-  ["Headwear", "♙", "/headwear/"],
-  ["Sets", "▱", "/ShortSets/"],
-  ["Underwear", "⌄", "/other-stuff/"],
-  ["Jersey", "◉", "/jersey/"],
-  ["Accessories", "▰", "/accessories/"],
+  ["shoes", "◌"], ["hoodies-sweaters", "⌂"], ["t-shirts", "▣"], ["jackets", "♧"], ["pants-shorts", "◢"],
+  ["headwear", "♙"], ["ShortSets", "▱"], ["underwear", "⌄"], ["jersey", "◉"], ["accessories", "▰"],
 ];
 const action = `<ul class="actions"><li>Match the current source and selected option</li><li>Use visible photos, measurements or parcel data</li><li>Record what is still unknown or may change</li><li>Make an accept, question or stop decision</li></ul>`;
 const esc = (s) =>
@@ -147,8 +141,12 @@ function database(lang) {
   return `<a class="button" href="${localePath('/search', lang)}">Browse the complete product database</a>`;
 }
 function categoryGrid(lang) {
-  const localSlugs = { Shoes: "shoes", "Hoodies / Sweaters": "hoodies", "T-Shirts": "t-shirts", Jackets: "jackets", "Pants / Shorts": "pants-shorts", Headwear: "headwear", Sets: "sets", Underwear: "underwear", Jersey: "jersey", Accessories: "accessories" };
-  return `<div class="category-grid" style="grid-template-columns:repeat(5,1fr);gap:16px">${categories.map(([name, icon]) => `<a href="/category/${localSlugs[name]}?lang=${lang}" style="min-height:122px;align-items:center;justify-content:center;text-align:center;padding:16px"><span style="display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#2a3458;color:#47f9df;font-size:23px;line-height:1;margin-bottom:11px">${icon}</span><b style="font-size:15px">${name}</b><em>Research checklist →</em></a>`).join("")}</div>`;
+  const names = Object.fromEntries(catalogCategories(lang));
+  const buttonLabel = escape(labels(lang).catalog);
+  return `<div class="category-grid home-category-grid">${categories.map(([key, icon]) => {
+    const target = new URLSearchParams({category: key, lang});
+    return `<a href="${escape('/search?' + target)}"><span aria-hidden="true">${icon}</span><strong>${escape(names[key])}</strong><em>${buttonLabel} →</em></a>`;
+  }).join("")}</div>`;
 }
 
 const seoCatalog = {
@@ -274,7 +272,7 @@ function structuredData(path, lang) {
 function originUrl(path) { return "https://lolobuyspreadsheet.me" + path; }
 
 function home(lang) {
-  return `<main class="wrap"><section class="hero"><p class="eyebrow">Independent LoloBuy research desk · 2026</p><h1>A clearer way to use a <i>LoloBuy spreadsheet.</i></h1><p class="lead">Search product ideas, compare source links, review QC evidence, check sizing and think through shipping weight before you save a find.</p>${searchForm(lang)}${database(lang)}<div class="promises"><span>Official-process facts checked</span><span>No “verified seller” claims</span><span>Built for US, UK, Canada & Europe</span></div></section><section class="workflow"><p class="eyebrow">What LoloBuy publicly describes</p><div><span>Product search</span><span>Buy-for-me order</span><span>China warehouse</span><span>Quality inspection</span><span>International shipping</span></div></section><section id="categories"><p class="eyebrow">Category-first research</p><h2>Compare like with like.</h2><p class="intro">Every category needs different evidence. Use the right checks before opening a product result.</p>${categoryGrid(lang)}</section><section><p class="eyebrow">The research library</p><h2>Answers before checkout.</h2><p class="intro">Each guide has one job, with clear boundaries between independent research and official account support.</p><div class="guide-grid"><a href="/how-lolobuy-works?lang=${lang}"><h3>How LoloBuy works</h3><p>A practical route from product discovery and purchasing request to warehouse handling.</p><b>Read guide →</b></a><a href="/qc-guide?lang=${lang}"><h3>QC photo guide</h3><p>Category-specific photo checks that help you spot missing evidence before a parcel is approved.</p><b>Read guide →</b></a><a href="/shipping-guide?lang=${lang}"><h3>Shipping planner</h3><p>Plan around weight, packaging, destination and route—not an invented delivery promise.</p><b>Read guide →</b></a><a href="/buyer-checklist?lang=${lang}"><h3>Buyer checklist</h3><p>A seven-point filter for source links, photos, sizing, price context and parcel risk.</p><b>Read guide →</b></a></div></section><section class="save"><div><p class="eyebrow">The 60-second save test</p><h2>Make every row earn its place.</h2><p>A low price is not enough. Keep a product only when its evidence survives a quick structured review.</p><a class="button light" href="/buyer-checklist?lang=${lang}">Open the full checklist</a></div><ol><li><b>Useful photos</b><span>Do they show the details that matter for this category?</span></li><li><b>Measurements, not guesses</b><span>Can you compare the listing to an item that fits?</span></li><li><b>Matching source</b><span>Does the external listing still match the saved row?</span></li><li><b>Weight-aware value</b><span>Does the find still make sense after packaging?</span></li></ol></section><section class="scope"><p class="eyebrow">Fact-checked scope</p><h2>What we can—and cannot—confirm.</h2><p>LoloBuy publicly describes product discovery, purchasing support, warehouse handling, quality inspection and international delivery. Exact availability, pricing, route eligibility and final shipping costs depend on the live item, parcel, destination and account. This independent guide never turns those variables into made-up guarantees.</p></section></main>`;
+  return `<main class="wrap"><section class="hero"><p class="eyebrow">Independent LoloBuy research desk · 2026</p><h1>A clearer way to use a <i>LoloBuy spreadsheet.</i></h1><p class="lead">Search product ideas, compare source links, review QC evidence, check sizing and think through shipping weight before you save a find.</p>${searchForm(lang)}${database(lang)}<div class="promises"><span>Official-process facts checked</span><span>No “verified seller” claims</span><span>Built for US, UK, Canada & Europe</span></div></section><section class="workflow"><p class="eyebrow">What LoloBuy publicly describes</p><div><span>Product search</span><span>Buy-for-me order</span><span>China warehouse</span><span>Quality inspection</span><span>International shipping</span></div></section><section id="categories"><h2>${escape(labels(lang).categories)}</h2>${categoryGrid(lang)}</section><section><p class="eyebrow">The research library</p><h2>Answers before checkout.</h2><p class="intro">Each guide has one job, with clear boundaries between independent research and official account support.</p><div class="guide-grid"><a href="/how-lolobuy-works?lang=${lang}"><h3>How LoloBuy works</h3><p>A practical route from product discovery and purchasing request to warehouse handling.</p><b>Read guide →</b></a><a href="/qc-guide?lang=${lang}"><h3>QC photo guide</h3><p>Category-specific photo checks that help you spot missing evidence before a parcel is approved.</p><b>Read guide →</b></a><a href="/shipping-guide?lang=${lang}"><h3>Shipping planner</h3><p>Plan around weight, packaging, destination and route—not an invented delivery promise.</p><b>Read guide →</b></a><a href="/buyer-checklist?lang=${lang}"><h3>Buyer checklist</h3><p>A seven-point filter for source links, photos, sizing, price context and parcel risk.</p><b>Read guide →</b></a></div></section><!-- homepage-faq --></main>`;
 }
 function productDetails(lang) {
   const notes = {
@@ -334,57 +332,6 @@ function checklist(lang) {
     "The seven-point LoloBuy spreadsheet buyer checklist",
     "A useful spreadsheet is a shortlist, not a promise. Give a row one point for each check with visible evidence before you place an order.",
     `<section class="checklist">${items.map((x, i) => `<article><b>${i + 1}</b><div><h2>${x}</h2><p>Record the information you can see now, identify what is missing and do not replace live evidence with an old spreadsheet claim.</p></div></article>`).join("")}</section><section class="scope"><h2>Use the score as a question list.</h2><p>A low score is a reason to gather more evidence or skip the item. It is not a prediction of product quality, delivery time or seller reliability.</p></section>`,
-  );
-}
-function faq(lang) {
-  const qs = [
-    [
-      "Can I start an order with a product link?",
-      "LoloBuy’s public homepage says users can paste a product link to create an order and that it provides purchasing support for China-based online and offline channels. That does not make a spreadsheet row a live order record: recheck the exact option, price and availability in the account before payment.",
-    ],
-    [
-      "What does LoloBuy say happens when goods reach its warehouse?",
-      "Its homepage says the warehouse checks items for defects and verifies details such as size and colour, then sends inspection feedback. Treat those photos and feedback as evidence for the visible item at that moment, not as proof of authenticity, durability or future availability.",
-    ],
-    [
-      "Does the platform state a free storage period?",
-      "Yes. The public homepage currently states 180 days of free storage. Policies can change, so confirm the live account terms before relying on a storage deadline or planning a delayed parcel.",
-    ],
-    [
-      "Can several orders be combined into one parcel?",
-      "LoloBuy describes selecting warehouse-stored goods and submitting them as a single parcel. Whether a specific set of goods can ship together depends on the live parcel, destination, route rules and any restrictions; do not assume that every item combination is eligible.",
-    ],
-    [
-      "What should I check in QC photos?",
-      "First match the item to the selected colour, size, quantity and source. Then check category-specific details: measurements and seams for clothing, profile and outsole for shoes, or hardware and interior for bags. Request a focused missing view when the supplied evidence cannot answer one concrete question.",
-    ],
-    [
-      "Can this guide promise a shipping price or delivery date?",
-      "No. LoloBuy’s homepage advertises a range of logistics routes, but the usable route, price, timing, limits and tracking depend on the live parcel and destination. Use the account’s current quote for a decision, not a number copied into an old spreadsheet.",
-    ],
-    [
-      "What is ShipCare?",
-      "LoloBuy’s 21 August 2026 ShipCare notice describes it as an optional paid protection service for parcel shipping. The notice lists loss, damage or partial loss, customs seizure and delivery delay coverages, subject to the chosen shipping line’s terms. It is not a blanket guarantee for every parcel or outcome.",
-    ],
-    [
-      "How is ShipCare priced?",
-      "The August 2026 notice says its fee rate ranges from 5% to 6% and is calculated from merchandise value plus international shipping fee. It also says compensation can vary by shipping line. Read the exact line-specific promise before purchase rather than inferring a single level of cover from the percentage.",
-    ],
-    [
-      "What evidence matters if a parcel is damaged or partly missing?",
-      "The ShipCare notice says a damage or partial-loss claim requires a complete, unedited, continuous unboxing video beginning before the parcel is opened, along with supporting parcel and value information. It says the claim must be filed within three days of receipt. Keep the outer packaging, tracking details and item list until the case is resolved.",
-    ],
-    [
-      "When can protection be cancelled?",
-      "According to the ShipCare notice, coverage can be cancelled and refunded if the parcel is cancelled before warehouse dispatch. Once dispatched, it becomes effective and cannot normally be cancelled separately. For a live claim, refund or account question, use LoloBuy’s official support because this independent guide cannot access an order.",
-    ],
-  ];
-  return page(
-    lang,
-    "Frequently asked questions",
-    "Clear answers before you submit a request.",
-    "These answers explain the limits of independent product research and the checks worth making before an order or parcel decision.",
-    `<section class="faq">${qs.map(([q, a], i) => `<article><b>${String(i + 1).padStart(2, "0")}</b><div><h2>${q}</h2><p>${a}</p></div></article>`).join("")}</section>`,
   );
 }
 const seoArticles = {
@@ -545,6 +492,9 @@ export default {
       path = url.pathname.replace(/\/+$/, "") || "/";
     const shopRoute = path === '/search' || path === '/image-search' || path.startsWith('/product/');
     const translations = lang === 'en' ? {} : await jsonAsset(env, url, `/data/locales/${lang}.json.gz`).catch(() => ({}));
+    const faqCopy = lang !== 'en' && (path === '/' || path === '/faq')
+      ? await jsonAsset(env, url, `/data/faq/${lang}.json.gz`).catch(() => ({}))
+      : {};
     let storefront;
     let body;
     if (shopRoute) {
@@ -597,7 +547,7 @@ export default {
         ],
       );
     else if (path === "/buyer-checklist") body = checklist(lang);
-    else if (path === "/faq") body = faq(lang);
+    else if (path === "/faq") body = faqMarkup(lang, faqCopy);
     else if (path.startsWith("/seo-articles/"))
       body = articleDetail(lang, path.split("/").pop());
     else if (path === "/seo-articles") body = articles(lang);
@@ -635,12 +585,12 @@ export default {
         ],
       );
     else body = home(lang);
-    const meta = documentMeta(path, lang);
+    const meta = path === "/faq" ? faqMeta(faqCopy) : documentMeta(path, lang);
     const defaultTitle = lang === "en" && path === "/" ? "LoloBuy Spreadsheet: QC Photos, Product Links & Buyer Guides" : meta.title;
     const localized = text => translations[escape(text)] ?? translations[text] ?? text;
     const title = storefront ? `${storefront.title} | LoloBuy Spreadsheet` : path === '/how-lolobuy-works' ? `${translate(lang, 'Shopping Guide')} | LoloBuy Spreadsheet` : localized(defaultTitle);
     const footerMarkup = localizeHtml(footer(lang), lang, translations);
-    const localizedPage = (shopRoute || path === '/how-lolobuy-works' ? body : localizeHtml(body, lang, translations)) + footerMarkup;
+    const localizedPage = (shopRoute || path === '/how-lolobuy-works' || path === '/faq' ? body : localizeHtml(body, lang, translations)).replace('<!-- homepage-faq -->', () => faqMarkup(lang, faqCopy, true)) + footerMarkup;
     const noindex = storefront?.status || (path === '/search' && ['q', 'category', 'page'].some(key => url.searchParams.has(key)));
     return new Response(
       `<!doctype html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(localized(meta.description))}">${noindex ? '<meta name="robots" content="noindex,follow">' : alternateLinks(path, lang)}<link rel="icon" type="image/png" sizes="200x200" href="/favicon.png"><link rel="stylesheet" href="/assets/storefront.css"><script type="module" src="/assets/storefront.mjs"></script>${structuredData(path, lang)}<style>:root{--ink:#123b34;--muted:#587069;--paper:#faf7f0;--line:#ddd3c4;--orange:#ef6332;--gold:#e4b140;--dark:#173e36}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}.wrap{width:min(1060px,calc(100% - 44px));margin:auto}header{background:#fffdf9;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top{height:73px;display:flex;align-items:center;gap:25px}.brand{font-size:28px;font-weight:900;text-decoration:none;letter-spacing:-1.7px;color:var(--orange);white-space:nowrap}.brand span{color:#f4a617}nav{display:flex;gap:17px;overflow:auto;flex:1}nav a{padding:25px 0;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}nav a:hover,nav a.active{border-color:var(--orange)}.language{font-size:12px;white-space:nowrap;color:var(--muted)}select{padding:7px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink)}.hero{padding:80px 0 64px}.eyebrow{margin:0 0 13px;color:#a46218;text-transform:uppercase;font-size:12px;letter-spacing:.1em;font-weight:bold}h1{font-size:clamp(39px,5vw,63px);letter-spacing:-.055em;line-height:1.06;margin:0;max-width:790px}h1 i{font-style:normal;color:var(--orange)}h2{font-size:32px;line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px;margin:0 0 8px}.lead{color:var(--muted);font-size:18px;max-width:745px;margin:21px 0}.intro{color:var(--muted);max-width:700px;margin:0 0 24px}.search{display:flex;width:min(590px,100%);margin:26px 0 10px}.search input{min-width:0;flex:1;padding:15px;border:1px solid #bdc8bf;border-radius:8px 0 0 8px;font-size:15px}.search button,.button{border:0;background:var(--gold);color:#17332d;font-weight:bold;font-size:14px;padding:14px 18px;border-radius:7px;text-decoration:none}.search button{border-radius:0 8px 8px 0}.button{display:inline-block}.promises{display:flex;gap:19px;flex-wrap:wrap;margin-top:28px;font-size:12px;color:var(--muted)}.promises span:before{content:'✓';color:var(--orange);font-weight:bold;margin-right:6px}.workflow{padding:27px 29px;border:1px solid var(--line);background:#f1eadf;border-radius:13px}.workflow>p{margin-bottom:12px}.workflow div{display:flex;flex-wrap:wrap}.workflow span{font-size:14px;padding:5px 18px;border-right:1px solid #ccbfab}.workflow span:first-child{padding-left:0}section{margin-top:78px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category-grid a,.guide-grid a,.detail-grid article,.article-list a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--ink);text-decoration:none}.category-grid a{min-height:108px;display:flex;flex-direction:column}.category-grid b{font-size:17px}.category-grid small{font-size:12px;color:var(--muted);margin-top:5px}.category-grid em{font-style:normal;font-size:12px;font-weight:bold;color:#a46218;margin-top:auto}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.guide-grid a{min-height:196px;display:flex;flex-direction:column}.guide-grid p{font-size:14px;color:var(--muted);margin:0 0 auto}.guide-grid b{font-size:14px;margin-top:18px}.category-grid a:hover,.guide-grid a:hover,.article-list a:hover{border-color:#dd8743;transform:translateY(-2px)}.save{border-radius:17px;background:var(--dark);color:#fff;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:45px}.save .eyebrow{color:#f5c65b}.save h2{font-size:38px}.save p:not(.eyebrow){color:#d2ded7}.light{background:#f4c34d}.save ol{list-style:none;margin:0;padding:0}.save li{border-bottom:1px solid #ffffff2b;padding:10px 0;display:grid;gap:3px}.scope{border-bottom:1px solid var(--line);padding-bottom:46px}.scope>p:last-child{max-width:900px;color:var(--muted)}.pagehead{padding:57px 0 12px}.back{font-size:14px;color:var(--ink);text-decoration:none;display:inline-block;margin-bottom:34px}.meta{font-size:12px;color:var(--muted);margin-top:20px}.four-checks{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:34px 0}.four-checks div{border-top:2px solid var(--gold);padding:15px 0}.four-checks p{font-size:14px;color:var(--muted);margin:0}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.detail-grid article{padding:25px}.detail-grid small{font-size:30px;color:#d8aa49;font-weight:bold}.detail-grid article>.eyebrow{margin-top:16px;font-size:10px}.detail-grid article p{font-size:14px;color:var(--muted);margin:4px 0 13px}.detail-grid article>a{font-size:14px;font-weight:bold;color:#a46218;text-decoration:none}.article{max-width:840px;margin-top:48px}.article p{color:var(--muted)}.actions{padding:0;list-style:none;display:grid;gap:7px;margin:20px 0}.actions li{font-size:14px;padding-left:21px;position:relative}.actions li:before{content:'✓';position:absolute;left:0;color:var(--orange);font-weight:bold}.next{background:#f1eadf;padding:30px;border-radius:12px}.checklist,.faq{display:grid;gap:14px}.checklist article,.faq article{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:23px 0;border-bottom:1px solid var(--line)}.checklist article>b,.faq article>b{font-size:25px;color:#d7a63f}.checklist p,.faq p{color:var(--muted);margin:0}.article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.article-list a{min-height:210px;display:flex;flex-direction:column}.article-list p:not(.eyebrow){color:var(--muted);margin:0 0 auto}.article-list b{margin-top:17px;font-size:14px}footer{margin-top:80px;padding:42px 0 52px;background:#fffdf9;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.small{font-size:23px}.footlinks{margin-top:16px}.footlinks span{display:inline-block;color:var(--ink);font-weight:bold;width:85px}.footlinks a{margin-right:15px;color:var(--ink);text-decoration:none}.notice{margin-top:27px;max-width:650px;font-size:12px}@media(max-width:850px){.top{gap:15px}.category-grid,.guide-grid{grid-template-columns:repeat(2,1fr)}.save{grid-template-columns:1fr}.four-checks{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.wrap{width:min(100% - 28px,1060px)}.top{height:60px}.brand{font-size:23px}nav{gap:13px}.language{font-size:0}.language select{font-size:12px}.hero{padding:52px 0}.category-grid,.guide-grid,.detail-grid,.article-list{grid-template-columns:1fr}.workflow span{width:50%;padding:5px 0;border:0}.save{padding:28px}.save h2{font-size:32px}.four-checks{grid-template-columns:1fr}.footlinks span{display:block;margin-bottom:6px}}</style><body>${header(lang, url, path)}${localizedPage}</body></html>`,

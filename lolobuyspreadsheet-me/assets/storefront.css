@@ -193,3 +193,29 @@ header .shop-nav a { padding: 8px 0; }
   .guide-step { gap: 9px; padding: 12px; }
   .shop-detail-photos > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.category-grid.home-category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.home-category-grid a { min-height: 122px; align-items: center; justify-content: center; text-align: center; }
+.home-category-grid a > span { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; margin-bottom: 8px; border-radius: 12px; color: #47f9df; background: #2a3458; font-size: 22px; }
+.home-category-grid a > em { font-style: normal; }
+
+.home-faq { border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 4vw, 34px); background: linear-gradient(130deg, #192747, #281744); }
+.home-faq > header { position: static; margin: 0 0 14px; background: none; border: 0; max-width: 750px; }
+.home-faq h2 { margin: 0 0 7px; }
+.home-faq > header p, .faq-question p { color: var(--muted); margin: 0; }
+.home-faq-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; align-items: start; gap: 8px; margin-bottom: 14px; }
+.faq-topics { display: flex; flex-wrap: wrap; gap: 7px; margin: 22px 0 18px; }
+.faq-topics a { color: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.faq-topics a:hover, .faq-question summary:hover { color: #47f9df; }
+.faq-topic { margin: 25px 0 0; scroll-margin-top: 115px; }
+.faq-topic h2 { font-size: clamp(22px, 4vw, 30px); margin: 0 0 8px; }
+.faq-topic .faq-question { margin-bottom: 8px; }
+.faq-question { border-radius: 8px; border: 1px solid var(--line); background: #202a49; }
+.faq-question summary { font-weight: 700; cursor: pointer; padding: 10px 12px; line-height: 1.4; }
+.faq-question[open] summary { color: #47f9df; }
+.faq-question > div { padding: 0 12px 12px; }
+.faq-question a { display: inline-block; color: #47f9df; margin-top: 6px; }
+@media (max-width: 600px) {
+  .home-faq-questions { grid-template-columns: minmax(0, 1fr); }
+  .home-category-grid a { padding: 8px; }
+}

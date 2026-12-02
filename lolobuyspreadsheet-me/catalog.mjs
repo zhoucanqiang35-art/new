@@ -25,10 +25,11 @@ export function jsonAsset(env, url, path) {
   return assetCache.get(path);
 }
 
-export function searchForm(lang, query = '') {
+export function searchForm(lang, query = '', category = '') {
   const t = labels(lang);
   return `<form class="search" method="get" action="/search">
     <input type="hidden" name="lang" value="${lang}">
+    ${category ? `<input type="hidden" name="category" value="${escape(category)}">` : ''}
     <input type="search" name="q" maxlength="300" value="${escape(query)}" aria-label="${escape(t.search)}" placeholder="${escape(t.hint)}">
     <button type="submit">${escape(t.search)}</button>
   </form>`;
@@ -51,13 +52,13 @@ const pageSize = 28;
 function searchPage(rows, url, lang, rates) {
   const t = labels(lang);
   const query = (url.searchParams.get('q') ?? '').trim().slice(0, 300);
-  const category = url.searchParams.get('category') ?? '';
   const categoryOptions = catalogCategories(lang);
-  const categoryName = categoryOptions.find(([key]) => key === category)?.[1];
+  const selectedCategory = categoryOptions.find(([key]) => key && key === url.searchParams.get('category'));
+  const [category, categoryName] = selectedCategory ?? ['', null];
   const id = query.match(/^(\d{6,16})$/)?.[1] ?? query.match(/[?&]itemID=(\d{6,16})(?=&|#|$)/i)?.[1];
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const found = rows.filter(row => {
-    if (category && categoryName && categoryOf(row) !== category) return false;
+    if (category && categoryOf(row) !== category) return false;
     if (id) return row[1] === id;
     const haystack = (row[2] + ' ' + row[3].replace(/[-/]/g, ' ')).toLowerCase();
     return words.every(word => haystack.includes(word));
@@ -75,7 +76,7 @@ function searchPage(rows, url, lang, rates) {
   };
   const tabs = categoryOptions.map(([key, name]) =>
     `<a href="${link(1, key)}"${key === category ? ' aria-current="page"' : ''}>${escape(name)}</a>`).join('');
-  const body = `<main class="wrap shop"><h1>${escape(title)}</h1>${searchForm(lang, query)}
+  const body = `<main class="wrap shop"><h1>${escape(title)}</h1>${searchForm(lang, query, category)}
     <div class="shop-filters">${tabs}</div>
     ${found.length ? `<p class="shop-count">${number.format(found.length)}</p><div class="shop-grid">${found.slice((page - 1) * pageSize, page * pageSize).map(row => card(row, lang, rates)).join('')}</div>` : `<p role="status">${escape(t.empty)}</p>`}
     ${lastPage > 1 ? `<div class="shop-pages">${page > 1 ? `<a href="${link(page - 1)}">${escape(t.previous)}</a>` : ''}<span>${number.format(page)} / ${number.format(lastPage)}</span>${page < lastPage ? `<a href="${link(page + 1)}">${escape(t.next)}</a>` : ''}</div>` : ''}
