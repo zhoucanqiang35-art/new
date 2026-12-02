@@ -54,7 +54,8 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === "/sitemap.xml") return new Response(sitemap(), { headers: { "content-type": "application/xml; charset=UTF-8", "cache-control": "public, max-age=300" } });
     if (pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n", { headers: { "content-type": "text/plain; charset=UTF-8" } });
-    if (pathname.startsWith('/assets/') || pathname.startsWith('/data/')) return env.ASSETS.fetch(request);
+    if (pathname === '/favicon.ico') return Response.redirect(new URL('/favicon.png', request.url), 301);
+    if (pathname === '/favicon.png' || pathname.startsWith('/assets/') || pathname.startsWith('/data/')) return env.ASSETS.fetch(request);
     return siteWorker.fetch(request, env, ctx);
   },
 };

@@ -16,3 +16,5 @@ export function formatPrice(price, currency, lang, rates) {
   return new Intl.NumberFormat(lang, { style: 'currency', currency, currencyDisplay: 'code' })
     .format(price * rate / rates.CNY);
 }
+
+export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

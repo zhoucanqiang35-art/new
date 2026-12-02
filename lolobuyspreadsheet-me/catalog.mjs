@@ -1,8 +1,9 @@
 import { labels } from './assets/catalog-language.mjs';
+import { translations } from './guide-translations.mjs';
 import { catalogCategories } from './assets/catalog-categories.mjs';
-import { productIdPattern, productPath, listingUrl, purchaseUrl, imageUrl, categoryOf, formatPrice } from './assets/catalog-shared.mjs';
+import { productIdPattern, productPath, listingUrl, purchaseUrl, imageUrl, categoryOf, formatPrice, escape } from './assets/catalog-shared.mjs';
 
-export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export { escape } from './assets/catalog-shared.mjs';
 
 const assetCache = new Map();
 export function jsonAsset(env, url, path) {
@@ -82,27 +83,53 @@ function searchPage(rows, url, lang, rates) {
   return { title, body };
 }
 
-function detailPage(row, images, lang, rates) {
+function agentLinks(agents, id) {
+  const source = encodeURIComponent(listingUrl(id));
+  return agents.map(agent => {
+    const target = agent.template.replaceAll('{id}', id).replaceAll('{url}', source);
+    return `<a href="${escape(target)}" target="_blank" rel="noopener"><img src="/assets/agents/${escape(agent.id)}.webp" width="22" height="22" alt=""><span>${escape(agent.name)}</span></a>`;
+  }).join('');
+}
+
+function optionGroup(choices, type, title) {
+  if (!choices?.length) return '';
+  return `<fieldset class="shop-variant-group"><legend>${escape(title)}</legend>
+    <div class="shop-variant-grid shop-variant-${type}" data-variant-group>${choices.map(([name, photo, unavailable]) => `<button type="button" aria-pressed="false"${unavailable ? ' disabled' : ''}${photo ? ` data-variant-photo="${escape(photo)}"` : ''}>
+      ${photo ? `<img src="${escape(photo)}?w=100&amp;h=100" width="52" height="52" alt="">` : ''}<span>${escape(name)}</span></button>`).join('')}</div>
+  </fieldset>`;
+}
+
+function detailPage(row, images, lang, rates, agents, variants) {
   const t = labels(lang);
+  const copy = text => escape(translations[lang]?.[text] ?? text);
   const photos = [...new Set([row[4], ...images].map(imageUrl).filter(Boolean))];
   const title = row[2];
   const browse = '/search?lang=' + lang;
   const source = escape(listingUrl(row[1]));
   const shopping = escape(purchaseUrl(row[1]));
   const thumb = (photo, index) => `<a class="shop-thumb" href="${escape(photo)}" data-gallery="${index}" aria-label="${escape(t.photos)} ${index + 1}"${index === 0 ? ' aria-current="true"' : ''}><img src="${escape(photo)}" alt="" width="64" height="64"></a>`;
-  const body = `<main class="wrap shop">
+  const pictures = photos.length > 1 ? photos.slice(1) : photos;
+  const body = `<main class="wrap shop product-page">
     <a class="shop-back" href="${browse}">← ${escape(t.catalog)}</a>
     <div class="shop-product">
       <div class="shop-gallery" aria-label="${escape(t.photos)}" data-shop-gallery>
         ${photos.length ? `<a class="shop-photo" href="${escape(photos[0])}" target="_blank" rel="noopener"><img src="${escape(photos[0])}" alt="${escape(title)}" width="600" height="600" fetchpriority="high"></a>
         ${photos.length > 1 ? `<div class="shop-gallery-nav"><button type="button" data-step="-1" aria-label="${escape(t.previous)}">‹</button><div class="shop-thumbs">${photos.map(thumb).join('')}</div><button type="button" data-step="1" aria-label="${escape(t.next)}">›</button></div>` : ''}` : `<p>${escape(t.empty)}</p>`}
       </div>
-      <div class="shop-info"><h1>${escape(title)}</h1>${priceMarkup(row, lang, rates)}
-        <p><b>${escape(t.id)}</b> · <bdi>${row[1]}</bdi></p>
-        <div class="shop-actions"><a class="button" href="${shopping}" target="_blank" rel="sponsored noopener">${escape(t.buy)}</a>
-        <a href="${source}" target="_blank" rel="noopener">Weidian ↗</a></div>
+      <div class="shop-info"><h1>${escape(title)}</h1>
+        <p class="shop-product-id">${escape(t.id)} <bdi>${row[1]}</bdi></p>${priceMarkup(row, lang, rates)}
+        <a class="button shop-primary-buy" href="${shopping}" target="_blank" rel="sponsored noopener">${escape(t.buy)}</a>
+        <div class="shop-detail-actions">
+          <details class="shop-agents"><summary>${escape(t.other)}</summary><div class="shop-agent-links">${agentLinks(agents, row[1])}</div></details>
+          <button type="button" class="shop-copy" data-copy-link="${source}">${escape(t.copy)}</button>
+        </div>
+        <p role="status" class="shop-copy-status" data-copy-status></p>
+        ${optionGroup(variants?.style, 'style', t.style)}
+        ${optionGroup(variants?.size, 'size', t.size)}
+        <div class="shop-source-row"><a href="${shopping}" target="_blank" rel="noopener">${copy('Choose style and size on LoloBuy')} ↗</a><a href="${source}" target="_blank" rel="noopener">${escape(t.source)} · Weidian ↗</a></div>
       </div>
     </div>
+    ${pictures.length ? `<section class="shop-detail-photos"><h2>${copy('Detail photos')}</h2><div>${pictures.map(photo => `<a href="${escape(photo)}" target="_blank" rel="noopener"><img src="${escape(photo)}" alt="${copy('Detail photos')}" width="220" height="220"></a>`).join('')}</div></section>` : ''}
   </main>`;
   return { title, body, image: photos[0] };
 }
@@ -125,6 +152,10 @@ export async function catalogPage(url, path, lang, env) {
   const id = path.slice('/product/'.length);
   const row = productIdPattern.test(id) && index.find(entry => entry[1] === id);
   if (!row) return { status: 404, title: t.empty, body: `<main class="wrap shop"><h1>${escape(t.empty)}</h1>${searchForm(lang)}</main>` };
-  const shard = await jsonAsset(env, url, `/data/details-${Number(row[0]) % 16}.json`).catch(() => ({}));
-  return detailPage(row, shard[row[0]]?.[1] ?? [], lang, rateSnapshot.rates);
+  const [shard, agents, variantRecords] = await Promise.all([
+    jsonAsset(env, url, `/data/details-${Number(row[0]) % 16}.json`).catch(() => ({})),
+    jsonAsset(env, url, '/data/purchase-agents.json'),
+    jsonAsset(env, url, '/data/variants.json').catch(() => ({})),
+  ]);
+  return detailPage(row, shard[row[0]]?.[1] ?? [], lang, rateSnapshot.rates, agents, variantRecords[id]);
 }

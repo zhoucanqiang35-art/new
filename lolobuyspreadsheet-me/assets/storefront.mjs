@@ -75,15 +75,30 @@ if (gallery) {
   const main = gallery.querySelector('.shop-photo');
   const thumbnails = [...gallery.querySelectorAll('[data-gallery]')];
   let active = 0;
+  function display(photo) {
+    if (!main || !photo) return;
+    main.href = photo;
+    main.querySelector('img').src = main.href;
+  }
   function show(position) {
     active = (position + thumbnails.length) % thumbnails.length;
-    main.href = thumbnails[active].href;
-    main.querySelector('img').src = main.href;
+    display(thumbnails[active].href);
     thumbnails.forEach((thumb, index) => {
       if (index === active) thumb.setAttribute('aria-current', 'true');
       else thumb.removeAttribute('aria-current');
     });
     thumbnails[active].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  for (const group of document.querySelectorAll('[data-variant-group]')) {
+    group.addEventListener('click', event => {
+      const choice = event.target.closest('button');
+      if (!choice) return;
+      for (const option of group.querySelectorAll('button')) option.setAttribute('aria-pressed', String(option === choice));
+      if (choice.dataset.variantPhoto) {
+        display(choice.dataset.variantPhoto);
+        for (const thumb of thumbnails) thumb.removeAttribute('aria-current');
+      }
+    });
   }
   gallery.addEventListener('click', event => {
     const thumb = event.target.closest('[data-gallery]');
@@ -96,6 +111,18 @@ if (gallery) {
     }
   });
 }
+
+const copyLink = document.querySelector('[data-copy-link]');
+copyLink?.addEventListener('click', async () => {
+  const value = copyLink.dataset.copyLink;
+  const status = document.querySelector('[data-copy-status]');
+  try {
+    await navigator.clipboard.writeText(value);
+    status.textContent = t.copied;
+  } catch {
+    status.textContent = value;
+  }
+});
 
 function imageCard(row) {
   const card = document.createElement('a');
