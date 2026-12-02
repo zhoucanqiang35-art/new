@@ -2,6 +2,7 @@ import { labels } from './assets/catalog-language.mjs';
 import { translations } from './guide-translations.mjs';
 import { catalogCategories } from './assets/catalog-categories.mjs';
 import { productIdPattern, productPath, listingUrl, purchaseUrl, imageUrl, categoryOf, formatPrice, escape } from './assets/catalog-shared.mjs';
+import { officialOptions } from './official-options.mjs';
 
 export { escape } from './assets/catalog-shared.mjs';
 
@@ -48,6 +49,28 @@ function card(row, lang, rates) {
   </a>`;
 }
 
+const featuredIds = [
+  '7857232134', '7869299648', '7866512819', '7858682502', '7872138518',
+  '7873411908', '7868783973', '7855359154', '7873372386', '7872489376',
+  '7857247780', '7871719558', '7871337398', '7858641088', '7872745692',
+];
+
+export async function featuredProducts(url, lang, env) {
+  const [index, snapshot] = await Promise.all([
+    jsonAsset(env, url, '/data/index.json'),
+    jsonAsset(env, url, '/data/usd-rates.json'),
+  ]);
+  const products = new Map(index
+    .filter(row => productIdPattern.test(row[1]) && imageUrl(row[4]) && Number(row[5]) > 0)
+    .map(row => [row[1], row]));
+  const ids = [...new Set([...featuredIds.filter(id => products.has(id)), ...products.keys()])].slice(0, 15);
+  if (!ids.length) return '';
+  return `<section id="featured-products" aria-labelledby="featured-products-title">
+    <h2 id="featured-products-title">${escape(labels(lang).catalog)}</h2>
+    <div class="shop-grid home-product-grid">${ids.map(id => card(products.get(id), lang, snapshot.rates)).join('')}</div>
+  </section>`;
+}
+
 const pageSize = 28;
 function searchPage(rows, url, lang, rates) {
   const t = labels(lang);
@@ -92,12 +115,29 @@ function agentLinks(agents, id) {
   }).join('');
 }
 
-function optionGroup(choices, type, title) {
+function optionGroup(choices, type, title, swatches = false) {
   if (!choices?.length) return '';
+  const renderChoice = ([name, photo, unavailable], index) => {
+    const label = escape(name || `${title} ${index + 1}`);
+    const thumbnailSize = swatches ? '40' : '100';
+    const thumbnail = photo ? new URL(photo) : null;
+    thumbnail?.searchParams.set('w', thumbnailSize);
+    thumbnail?.searchParams.set('h', thumbnailSize);
+    return `<button type="button" aria-pressed="false"${unavailable ? ' disabled' : ''}${photo ? ` data-variant-photo="${escape(photo)}"` : ''}${swatches ? ` aria-label="${label}" title="${label}"` : ''}>
+      ${thumbnail ? `<img src="${escape(thumbnail.href)}" width="${thumbnailSize}" height="${thumbnailSize}" alt="">` : ''}${!swatches || !photo ? `<span>${label}</span>` : ''}</button>`;
+  };
   return `<fieldset class="shop-variant-group"><legend>${escape(title)}</legend>
-    <div class="shop-variant-grid shop-variant-${type}" data-variant-group>${choices.map(([name, photo, unavailable]) => `<button type="button" aria-pressed="false"${unavailable ? ' disabled' : ''}${photo ? ` data-variant-photo="${escape(photo)}"` : ''}>
-      ${photo ? `<img src="${escape(photo)}?w=100&amp;h=100" width="52" height="52" alt="">` : ''}<span>${escape(name)}</span></button>`).join('')}</div>
+    <div class="shop-variant-grid shop-variant-${type}${swatches ? ' shop-variant-swatches' : ''}" data-variant-group>${choices.map(renderChoice).join('')}</div>
   </fieldset>`;
+}
+
+function optionGroups(groups, t) {
+  return (groups ?? []).map(({ name, choices }) => {
+    const swatches = choices.some(([, photo]) => photo);
+    const title = /^(?:(?:shoe|clothing)\s*)?size$|^(?:尺码|尺寸)$/i.test(name) ? t.size
+      : /^(?:style(?:[- /]+color|\s+\d+)?|colou?r)$|^(?:款式|颜色|款式颜色)$/i.test(name) ? t.style : name;
+    return optionGroup(choices, swatches ? 'style' : 'size', title, swatches);
+  }).join('');
 }
 
 function detailPage(row, images, lang, rates, agents, variants) {
@@ -110,6 +150,10 @@ function detailPage(row, images, lang, rates, agents, variants) {
   const shopping = escape(purchaseUrl(row[1]));
   const thumb = (photo, index) => `<a class="shop-thumb" href="${escape(photo)}" data-gallery="${index}" aria-label="${escape(t.photos)} ${index + 1}"${index === 0 ? ' aria-current="true"' : ''}><img src="${escape(photo)}" alt="" width="64" height="64"></a>`;
   const pictures = photos.length > 1 ? photos.slice(1) : photos;
+  const savedOptions = optionGroups(variants, t);
+  const fallbackPhotos = pictures.map((photo, index) => `<button type="button" aria-pressed="false"
+    aria-label="${escape(t.photos)} ${index + 1}" data-variant-photo="${escape(photo)}">
+    <img src="${escape(photo)}" alt="" width="100" height="100"></button>`).join('');
   const body = `<main class="wrap shop product-page">
     <a class="shop-back" href="${browse}">← ${escape(t.catalog)}</a>
     <div class="shop-product">
@@ -120,22 +164,53 @@ function detailPage(row, images, lang, rates, agents, variants) {
         ${photos.length > 1 ? `<div class="shop-gallery-nav"><button type="button" data-step="-1" aria-label="${escape(t.previous)}">‹</button><div class="shop-thumbs">${photos.map(thumb).join('')}</div><button type="button" data-step="1" aria-label="${escape(t.next)}">›</button></div>` : ''}` : `<p>${escape(t.empty)}</p>`}
         </div>
       </div>
-      <div class="shop-info">
-        <p class="shop-product-id">${escape(t.id)} <bdi>${row[1]}</bdi></p>${priceMarkup(row, lang, rates)}
-        <a class="button shop-primary-buy" href="${shopping}" target="_blank" rel="sponsored noopener">${escape(t.buy)}</a>
-        <div class="shop-detail-actions">
-          <details class="shop-agents"><summary>${escape(t.other)}</summary><div class="shop-agent-links">${agentLinks(agents, row[1])}</div></details>
-          <button type="button" class="shop-copy" data-copy-link="${source}">${escape(t.copy)}</button>
+      <div class="shop-product-sidebar">
+        <div class="shop-info">
+          <p class="shop-product-id">${escape(t.id)} <bdi>${row[1]}</bdi></p>${priceMarkup(row, lang, rates)}
+          <a class="button shop-primary-buy" href="${shopping}" target="_blank" rel="sponsored noopener">${escape(t.buy)}</a>
+          <div class="shop-detail-actions">
+            <details class="shop-agents"><summary>${escape(t.other)}</summary><div class="shop-agent-links">${agentLinks(agents, row[1])}</div></details>
+            <button type="button" class="shop-copy" data-copy-link="${source}">${escape(t.copy)}</button>
+          </div>
+          <p role="status" class="shop-copy-status" data-copy-status></p>
+          <div class="shop-source-row"><a href="${shopping}" target="_blank" rel="noopener">${copy('Choose style and size on LoloBuy')} ↗</a><a href="${source}" target="_blank" rel="noopener">${escape(t.source)} · Weidian ↗</a></div>
         </div>
-        <p role="status" class="shop-copy-status" data-copy-status></p>
-        ${optionGroup(variants?.style, 'style', t.style)}
-        ${optionGroup(variants?.size, 'size', t.size)}
-        <div class="shop-source-row"><a href="${shopping}" target="_blank" rel="noopener">${copy('Choose style and size on LoloBuy')} ↗</a><a href="${source}" target="_blank" rel="noopener">${escape(t.source)} · Weidian ↗</a></div>
+        <div class="shop-info shop-product-options" data-product-options="${row[1]}">
+          <div data-official-options>${savedOptions}</div>
+          ${fallbackPhotos ? `<fieldset class="shop-variant-group" data-product-photo-fallback>
+            <legend>${copy('Detail photos')}</legend>
+            <div class="shop-variant-grid shop-variant-style shop-product-photo-grid" data-variant-group>${fallbackPhotos}</div>
+          </fieldset>` : ''}
+        </div>
       </div>
     </div>
     ${pictures.length ? `<section class="shop-detail-photos"><h2>${copy('Detail photos')}</h2><div>${pictures.map(photo => `<a href="${escape(photo)}" target="_blank" rel="noopener"><img src="${escape(photo)}" alt="${copy('Detail photos')}" width="220" height="220"></a>`).join('')}</div></section>` : ''}
   </main>`;
   return { title, body, image: photos[0] };
+}
+
+export async function productOptionsResponse(url, id, lang, env) {
+  const plain = { 'cache-control': 'no-store' };
+  if (!productIdPattern.test(id)) return new Response(null, { status: 404, headers: plain });
+  try {
+    const index = await jsonAsset(env, url, '/data/index.json');
+    if (!index.some(row => row[1] === id)) return new Response(null, { status: 404, headers: plain });
+    const t = labels(lang);
+    const groups = await officialOptions(id);
+    if (groups === null) return new Response(null, { status: 202, headers: { ...plain, 'retry-after': '2' } });
+    const html = optionGroups(groups, t);
+    const headers = {
+      'cache-control': `private, max-age=${html ? 300 : 60}`,
+      'content-type': 'text/html; charset=utf-8',
+      'x-content-type-options': 'nosniff',
+      'x-robots-tag': 'noindex',
+    };
+    return html ? new Response(html, { headers }) : new Response(null, { status: 204, headers });
+  } catch (error) {
+    console.warn('Could not load official product options', error.message);
+    const detail = /^(LoloBuy (?:itemGet|detailQuery) returned (?:HTTP|code) \d+)$/.exec(error.message)?.[0];
+    return Response.json({ error: detail || 'Official options unavailable' }, { status: 503, headers: plain });
+  }
 }
 
 export async function catalogPage(url, path, lang, env) {

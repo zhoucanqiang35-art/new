@@ -13,7 +13,9 @@ export const categoryOf = row => {
   return underwear.test(sourceName) ? 'underwear' : category;
 };
 export function imageUrl(path) {
-  return typeof path === 'string' && path.startsWith('/uploads/') ? source + path : '';
+  if (typeof path !== 'string') return '';
+  if (path.startsWith('/uploads/')) return source + path;
+  return path.startsWith('https://si.geilicdn.com/') ? path : '';
 }
 export function formatPrice(price, currency, lang, rates) {
   const rate = currency === 'USD' ? 1 : rates[currency];

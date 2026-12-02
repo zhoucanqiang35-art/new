@@ -71,6 +71,34 @@ document.addEventListener('click', event => {
 });
 
 const gallery = document.querySelector('[data-shop-gallery]');
+const productOptions = document.querySelector('[data-product-options]');
+if (productOptions) {
+  const officialOptions = productOptions.querySelector('[data-official-options]');
+  const photoFallback = productOptions.querySelector('[data-product-photo-fallback]');
+  function showFallbackUntilPhotosLoad() {
+    if (!photoFallback) return;
+    const officialPhotos = [...officialOptions.querySelectorAll('.shop-variant-swatches img')];
+    photoFallback.hidden = officialPhotos.some(photo => photo.complete && photo.naturalWidth > 0);
+  }
+  officialOptions.addEventListener('load', showFallbackUntilPhotosLoad, true);
+  officialOptions.addEventListener('error', showFallbackUntilPhotosLoad, true);
+  showFallbackUntilPhotosLoad();
+  const url = `/api/product-options/${productOptions.dataset.productOptions}?lang=${lang}`;
+  async function refreshOptions() {
+    const request = () => fetch(url, { signal: AbortSignal.timeout(16_000) });
+    let response = await request();
+    for (let retry = 0; response.status === 202 && retry < 2; retry += 1) {
+      await new Promise(resolve => setTimeout(resolve, 2_000));
+      response = await request();
+    }
+    if (!response.ok || response.status === 202) return;
+    const options = await response.text();
+    if (!options || officialOptions.querySelector('[aria-pressed="true"]')) return;
+    officialOptions.innerHTML = options;
+    showFallbackUntilPhotosLoad();
+  }
+  refreshOptions().catch(() => {});
+}
 if (gallery) {
   const main = gallery.querySelector('.shop-photo');
   const thumbnails = [...gallery.querySelectorAll('[data-gallery]')];
@@ -89,17 +117,16 @@ if (gallery) {
     });
     thumbnails[active].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-  for (const group of document.querySelectorAll('[data-variant-group]')) {
-    group.addEventListener('click', event => {
-      const choice = event.target.closest('button');
-      if (!choice) return;
-      for (const option of group.querySelectorAll('button')) option.setAttribute('aria-pressed', String(option === choice));
-      if (choice.dataset.variantPhoto) {
-        display(choice.dataset.variantPhoto);
-        for (const thumb of thumbnails) thumb.removeAttribute('aria-current');
-      }
-    });
-  }
+  productOptions?.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    const group = choice?.closest('[data-variant-group]');
+    if (!group) return;
+    for (const option of group.querySelectorAll('button')) option.setAttribute('aria-pressed', String(option === choice));
+    if (choice.dataset.variantPhoto) {
+      display(choice.dataset.variantPhoto);
+      for (const thumb of thumbnails) thumb.removeAttribute('aria-current');
+    }
+  });
   gallery.addEventListener('click', event => {
     const thumb = event.target.closest('[data-gallery]');
     const step = event.target.closest('[data-step]');
