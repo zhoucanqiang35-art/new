@@ -1,4 +1,4 @@
-import { localeText, localizedPath, sectionKeys, type Locale } from "./locales";
+import { localeText, localizedPath, type Locale } from "./locales";
 import { labels, languages, currencies } from "../../public/storefront/catalog-language.mjs";
 import { registerUrl } from "../../public/storefront/catalog-shared.mjs";
 
@@ -32,12 +32,8 @@ export function headerLinks(locale: Locale) {
   return [
     { href: localizedPath(locale), title: copy.home, key: "home" },
     { href: catalogPath(locale, "/image-search"), title: copy.image, key: "image-search" },
-    { href: localizedPath(locale, "categories"), title: localeText[locale].nav[0], key: "categories" },
     { href: catalogPath(locale), title: copy.catalog, key: "search" },
-    ...sectionKeys.slice(1).map((section, index) => ({
-      href: localizedPath(locale, section),
-      title: localeText[locale].nav[index + 1],
-      key: section,
-    })),
+    { href: localizedPath(locale, "guides"), title: localeText[locale].nav[2], key: "guides" },
+    { href: localizedPath(locale, "faq"), title: localeText[locale].nav[4], key: "faq" },
   ];
 }

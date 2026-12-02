@@ -130,7 +130,7 @@ function detailPage(row, images, lang, rates, agents, variants) {
         <div class="shop-source-row"><a href="${source}" target="_blank" rel="noopener">${escape(t.source)} · Weidian ↗</a></div>
       </div>
     </div>
-    ${pictures.length ? `<section class="shop-detail-photos"><h2>${escape(t.photos)}</h2><div>${pictures.map(photo => `<a href="${escape(photo)}" target="_blank" rel="noopener"><img src="${escape(photo)}" alt="${escape(t.photos)}" width="220" height="220"></a>`).join('')}</div></section>` : ''}
+    ${pictures.length ? `<section class="shop-detail-photos"><div class="shop-detail-heading"><h2>${escape(t.photos)}</h2><span>${new Intl.NumberFormat(lang).format(pictures.length)}</span></div><div class="shop-detail-grid">${pictures.map(photo => `<a href="${escape(photo)}" target="_blank" rel="noopener"><img src="${escape(photo)}" alt="${escape(t.photos)}" width="220" height="220"></a>`).join('')}</div></section>` : ''}
   </main>`;
   return { title, body, image: photos[0] };
 }
