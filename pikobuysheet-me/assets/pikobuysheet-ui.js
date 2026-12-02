@@ -1,15 +1,3 @@
-(() => {
-  const measurementId = 'G-QTYL7GTVKD';
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag(){ window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', measurementId, { anonymize_ip: true });
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-  document.head.appendChild(tag);
-})();
-
 document.addEventListener('DOMContentLoaded', () => {
   const languages = [
     ['en', 'English'],
@@ -82,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!document.querySelector('script[data-pikobuysheet-i18n]')) {
     const localisation = document.createElement('script');
-    localisation.src = '/assets/pikobuysheet-content-i18n.js?v=20261202';
+    localisation.src = '/assets/pikobuysheet-content-i18n.js?v=20261202b';
     localisation.defer = true;
     localisation.dataset.pikobuysheetI18n = 'true';
     document.head.appendChild(localisation);
