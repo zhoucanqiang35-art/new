@@ -1,5 +1,8 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
+
+const storefrontVersion = createHash('sha256').update(await readFile('assets/storefront.css')).digest('hex').slice(0, 12);
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist');
@@ -11,5 +14,6 @@ await Promise.all([
   writeFile('dist/_routes.json', JSON.stringify({
     version: 1, include: ['/*'], exclude: ['/assets/*', '/data/*', '/favicon.png'],
   })),
-  build({ entryPoints: ['worker.js'], bundle: true, platform: 'browser', format: 'esm', outfile: 'dist/_worker.js' }),
+  build({ entryPoints: ['worker.js'], bundle: true, platform: 'browser', format: 'esm', outfile: 'dist/_worker.js',
+    define: { __STOREFRONT_CSS_VERSION__: JSON.stringify(storefrontVersion) }, }),
 ]);
