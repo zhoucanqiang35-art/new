@@ -17,6 +17,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en"><body>{children}</body></html>
+    <html lang="en"><head><link rel="stylesheet" href="/storefront/storefront-theme.css" /><script type="module" src="/storefront/storefront.mjs" /></head><body>{children}</body></html>
   );
 }

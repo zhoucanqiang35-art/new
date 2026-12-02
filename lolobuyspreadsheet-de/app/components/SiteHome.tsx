@@ -1,3 +1,4 @@
+import { catalogPath, categoryPath, storefrontLabels, storefrontLanguage } from "../data/storefront";
 import Link from "next/link";
 import { localeText, localizedPath, type Locale } from "../data/locales";
 import SiteHeader from "./SiteHeader";
@@ -7,16 +8,16 @@ import { faqs } from "../data/faq";
 import { guideData, guideOrder } from "../data/guides";
 
 const categories = [
-  ["Shoes", "Sneakers & footwear", "https://findspreadsheet.com/shoes/", "01"],
-  ["Hoodies", "Sweaters & layers", "https://findspreadsheet.com/hoodies-sweaters/", "02"],
-  ["T-Shirts", "Tees & basics", "https://findspreadsheet.com/t-shirts/", "03"],
-  ["Jackets", "Outerwear", "https://findspreadsheet.com/jackets/", "04"],
-  ["Pants", "Shorts & trousers", "https://findspreadsheet.com/pants-shorts/", "05"],
-  ["Headwear", "Caps & hats", "https://findspreadsheet.com/headwear/", "06"],
-  ["Accessories", "Bags & small goods", "https://findspreadsheet.com/accessories/", "07"],
-  ["Jerseys", "Football & sport", "https://findspreadsheet.com/jersey/", "08"],
-  ["Electronics", "Devices & extras", "https://findspreadsheet.com/electronics/", "09"],
-  ["All finds", "Browse the full index", "https://findspreadsheet.com/AllProducts/", "10"],
+  ["Shoes", "Sneakers & footwear", "shoes", "01"],
+  ["Hoodies", "Sweaters & layers", "hoodies-sweaters", "02"],
+  ["T-Shirts", "Tees & basics", "t-shirts", "03"],
+  ["Jackets", "Outerwear", "jackets", "04"],
+  ["Pants", "Shorts & trousers", "pants-shorts", "05"],
+  ["Headwear", "Caps & hats", "headwear", "06"],
+  ["Accessories", "Bags & small goods", "accessories", "07"],
+  ["Jerseys", "Football & sport", "jersey", "08"],
+  ["Electronics", "Devices & extras", "electronics", "09"],
+  ["All finds", "Browse the full index", "", "10"],
 ];
 
 const englishSteps = [
@@ -37,6 +38,7 @@ const markets = [
 export default function SiteHome({ locale }: { locale: Locale }) {
   const t = localeText[locale];
   const ui = uiCopy(locale);
+  const shop = storefrontLabels(locale);
   const guideBase = localizedPath(locale, "guide");
   const steps = englishSteps;
   const faq = faqs.slice(0, 8);
@@ -45,13 +47,20 @@ export default function SiteHome({ locale }: { locale: Locale }) {
 
     <section className="hero section-shell">
       <div className="hero-copy"><p className="eyebrow">{tr(locale, "Independent page")} · 2026</p><h1>{t.title1}<br/><em>{t.title2}</em></h1><p className="hero-intro">{t.intro}</p>
-        <form className="search-box" action="https://findspreadsheet.com/search.html" method="get" target="_blank"><label htmlFor="product-search">{t.search}</label><div><input id="product-search" name="keywords" placeholder={ui.searchPlaceholder}/><input type="hidden" name="channelid" value="2"/><button type="submit">{ui.searchButton} ↗</button></div></form>
-        <a className="primary-cta" href="https://findspreadsheet.com/AllProducts/" target="_blank" rel="noreferrer">{t.browse} <span>↗</span></a>
+        <form className="search-box" action="/search" method="get">
+          <label htmlFor="product-search">{shop.catalog}</label>
+          <div><input id="product-search" name="q" type="search" maxLength={300} placeholder={shop.hint} /><button type="submit">{shop.search}</button></div>
+          <input type="hidden" name="lang" value={storefrontLanguage(locale)} />
+        </form>
+        <div className="hero-shop-actions">
+          <a className="primary-cta" href={catalogPath(locale)}>{shop.catalog}</a>
+          <a className="primary-cta image-cta" href={catalogPath(locale, "/image-search")}>{shop.image}</a>
+        </div>
       </div>
       <aside className="evidence-card"><div className="card-topline"><span>{tr(locale, "Evidence rule")}</span><strong>{tr(locale, "Reviewed 18 Aug 2026")}</strong></div><h2>{tr(locale, "What public records confirm")}</h2><p>{tr(locale, "Public platform materials were reviewed for editorial accuracy. External source pages are intentionally not linked; routes, charges and delivery estimates must still be checked live before every parcel.")}</p><div className="source-records"><Link href={localizedPath(locale, "sources/platform-materials")}>{tr(locale, "Platform materials")} →</Link><Link href={localizedPath(locale, "sources/app-listing")}>{tr(locale, "App listing record")} →</Link></div><div className="evidence-stamp"><span>{tr(locale, "Outbound source link")}</span><strong>{tr(locale, "Not provided")}</strong></div></aside>
     </section>
 
-    <section id="categories" className="section-shell block-section"><div className="section-heading"><div><p className="section-number">01 / {t.nav[0]}</p><h2>{t.nav[0]}</h2></div><p>{ui.leads.categories}</p></div><div className="category-grid">{categories.map(([name, desc, href, n]) => <a className="category-card" href={href} target="_blank" rel="noreferrer" key={name}><span>{n}</span><div><h3>{tr(locale, name)}</h3><p>{tr(locale, desc)}</p></div><b>↗</b></a>)}</div></section>
+    <section id="categories" className="section-shell block-section"><div className="section-heading"><div><p className="section-number">01 / {t.nav[0]}</p><h2>{t.nav[0]}</h2></div><p>{ui.leads.categories}</p></div><div className="category-grid">{categories.map(([name, desc, href, n]) => <a className="category-card" href={categoryPath(locale, href)} key={name}><span>{n}</span><div><h3>{tr(locale, name)}</h3><p>{tr(locale, desc)}</p></div><b>↗</b></a>)}</div></section>
 
     <section id="workflow" className="workflow-wrap"><div className="section-shell block-section"><div className="section-heading light"><div><p className="section-number">02 / {t.nav[1]}</p><h2>{t.nav[1]}</h2></div><p>{ui.leads.workflow}</p></div><div className="steps">{steps.map(([n, title, text]) => <article key={n}><span>{n}</span><h3>{tr(locale, title)}</h3><p>{tr(locale, text)}</p></article>)}</div></div></section>
 

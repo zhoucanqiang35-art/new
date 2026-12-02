@@ -1,3 +1,4 @@
+import { catalogPath, storefrontLocales } from "./data/storefront";
 import type { MetadataRoute } from "next";
 import { guideData, guideOrder } from "./data/guides";
 import { localeCodes, localizedPath, sectionKeys } from "./data/locales";
@@ -45,5 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...homes, ...sections, ...guides, ...sources];
+  const storefront: MetadataRoute.Sitemap = storefrontLocales.flatMap(locale =>
+    ["/search", "/image-search"].map(path => ({
+      url: absolute(catalogPath(locale, path)),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+  );
+
+  return [...homes, ...sections, ...guides, ...sources, ...storefront];
 }

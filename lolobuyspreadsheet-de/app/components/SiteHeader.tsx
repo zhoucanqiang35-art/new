@@ -1,13 +1,30 @@
-import Link from "next/link";
-import { localeCodes, localeText, localizedPath, sectionKeys, sectionPath, type Locale, type SectionKey } from "../data/locales";
-import { uiCopy } from "../data/ui-copy";
+import { localeText, localizedPath, type Locale, type SectionKey } from "../data/locales";
+import { currencies, headerLinks, registerUrl, storefrontLabels, storefrontLocales } from "../data/storefront";
 
-export default function SiteHeader({ locale, active, suffix = "" }: { locale: Locale; active?: SectionKey; suffix?: string }) {
-  const t = localeText[locale];
-  const ui = uiCopy(locale);
+export default function SiteHeader({ locale, active = "home", suffix = "" }: { locale: Locale; active?: SectionKey | "home"; suffix?: string }) {
+  const labels = storefrontLabels(locale);
+
   return <header className="site-header">
-    <Link className="brand" href={localizedPath(locale)} aria-label={`LoloBuy · ${ui.home}`}><img className="brand-logo" src="/LolobuyLogo.svg" alt="LoloBuy" /></Link>
-    <nav aria-label={ui.independent}><Link className={!active ? "nav-active" : ""} href={localizedPath(locale)}>{ui.home}</Link>{sectionKeys.map((section, i) => <Link className={active === section ? "nav-active" : ""} key={section} href={sectionPath(locale, section)}>{t.nav[i]}</Link>)}</nav>
-    <details className="language-menu"><summary>{locale.toUpperCase()} · {t.name}</summary><div>{localeCodes.map(code => <Link className={code === locale ? "active" : ""} href={localizedPath(code, suffix)} key={code}><span>{code.toUpperCase()}</span>{localeText[code].name}</Link>)}</div></details>
+    <a className="brand" href={localizedPath(locale)} aria-label={`LoloBuy · ${labels.home}`}>
+      <img className="brand-logo" src="/LolobuyLogo.svg" alt="LoloBuy" width="128" height="30" />
+    </a>
+    <nav aria-label="LoloBuy">
+      {headerLinks(locale).map(link => <a aria-current={active === link.key ? "page" : undefined} key={link.key} href={link.href}>{link.title}</a>)}
+    </nav>
+    <div className="shop-settings">
+      <details className="shop-setting">
+        <summary aria-label={localeText[locale].name}>{locale.toUpperCase()}</summary>
+        <div className="shop-options">{storefrontLocales.map(code =>
+          <a aria-current={code === locale ? "page" : undefined} href={localizedPath(code, suffix)} key={code} lang={code} hrefLang={code}>
+            <strong>{code.toUpperCase()}</strong><span>{localeText[code].name}</span>
+          </a>)}</div>
+      </details>
+      <details className="shop-setting">
+        <summary aria-label={labels.currency} data-currency-label suppressHydrationWarning>USD</summary>
+        <div className="shop-options">{currencies.map(code =>
+          <button type="button" key={code} data-currency={code} suppressHydrationWarning aria-pressed={code === "USD"}>{code}</button>)}</div>
+      </details>
+      <a className="shop-join" href={registerUrl} target="_blank" rel="sponsored noopener">{labels.join}</a>
+    </div>
   </header>;
 }

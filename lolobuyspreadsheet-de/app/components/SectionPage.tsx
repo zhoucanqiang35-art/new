@@ -1,3 +1,4 @@
+import { categoryPath } from "../data/storefront";
 import Link from "next/link";
 import SiteHeader from "./SiteHeader";
 import { localeText, localizedPath, type Locale, type SectionKey } from "../data/locales";
@@ -7,16 +8,16 @@ import { tr } from "../data/translate";
 import { faqs } from "../data/faq";
 
 const categories = [
-  ["Shoes", "Sneakers, boots and everyday footwear", "https://findspreadsheet.com/shoes/"],
-  ["Hoodies & sweaters", "Layers, sweatshirts and knitwear", "https://findspreadsheet.com/hoodies-sweaters/"],
-  ["T-shirts", "Tees, tops and everyday basics", "https://findspreadsheet.com/t-shirts/"],
-  ["Jackets", "Outerwear and seasonal layers", "https://findspreadsheet.com/jackets/"],
-  ["Pants & shorts", "Trousers, joggers and shorts", "https://findspreadsheet.com/pants-shorts/"],
-  ["Headwear", "Caps, hats and beanies", "https://findspreadsheet.com/headwear/"],
-  ["Accessories", "Bags and small goods", "https://findspreadsheet.com/accessories/"],
-  ["Jerseys", "Football and sports jerseys", "https://findspreadsheet.com/jersey/"],
-  ["Electronics", "Devices and accessories", "https://findspreadsheet.com/electronics/"],
-  ["All products", "Browse the complete index", "https://findspreadsheet.com/AllProducts/"],
+  ["Shoes", "Sneakers, boots and everyday footwear", "shoes"],
+  ["Hoodies & sweaters", "Layers, sweatshirts and knitwear", "hoodies-sweaters"],
+  ["T-shirts", "Tees, tops and everyday basics", "t-shirts"],
+  ["Jackets", "Outerwear and seasonal layers", "jackets"],
+  ["Pants & shorts", "Trousers, joggers and shorts", "pants-shorts"],
+  ["Headwear", "Caps, hats and beanies", "headwear"],
+  ["Accessories", "Bags and small goods", "accessories"],
+  ["Jerseys", "Football and sports jerseys", "jersey"],
+  ["Electronics", "Devices and accessories", "electronics"],
+  ["All products", "Browse the complete index", ""],
 ];
 
 const workflow = [
@@ -70,7 +71,7 @@ export default function SectionPage({ locale, section }: { locale: Locale; secti
     <SiteHeader locale={locale} active={section} suffix={section} />
     <section className="inner-hero section-shell"><p className="eyebrow">{String(index + 1).padStart(2, "0")} / {ui.independent.toUpperCase()}</p><h1>{title}</h1><p>{decks[section]}</p></section>
 
-    {section === "categories" && <section className="section-shell inner-content"><div className="category-grid">{categories.map(([name, text, href], i) => <a className="category-card" href={href} target="_blank" rel="noreferrer" key={name}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{tr(locale, name)}</h3><p>{tr(locale, text)}</p></div><b>↗</b></a>)}</div><div className="content-note"><strong>{t.nav[0]}</strong><p>{ui.leads.categories}</p></div></section>}
+    {section === "categories" && <section className="section-shell inner-content"><div className="category-grid">{categories.map(([name, text, href], i) => <a className="category-card" href={categoryPath(locale, href)} key={name}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{tr(locale, name)}</h3><p>{tr(locale, text)}</p></div><b>↗</b></a>)}</div><div className="content-note"><strong>{t.nav[0]}</strong><p>{ui.leads.categories}</p></div></section>}
 
     {section === "workflow" && <section className="section-shell inner-content"><div className="process-list">{workflow.map(([n, heading, text]) => <article key={n}><span>{n}</span><div><h2>{tr(locale, heading)}</h2><p>{tr(locale, text)}</p></div></article>)}</div><div className="content-note"><strong>{t.nav[1]}</strong><p>{ui.leads.workflow}</p></div></section>}
 
