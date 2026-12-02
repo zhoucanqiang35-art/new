@@ -113,11 +113,14 @@ function detailPage(row, images, lang, rates, agents, variants) {
   const body = `<main class="wrap shop product-page">
     <a class="shop-back" href="${browse}">← ${escape(t.catalog)}</a>
     <div class="shop-product">
-      <div class="shop-gallery" aria-label="${escape(t.photos)}" data-shop-gallery>
+      <div class="shop-visual">
+        <h1 class="shop-product-name">${escape(title)}</h1>
+        <div class="shop-gallery" aria-label="${escape(t.photos)}" data-shop-gallery>
         ${photos.length ? `<a class="shop-photo" href="${escape(photos[0])}" target="_blank" rel="noopener"><img src="${escape(photos[0])}" alt="${escape(title)}" width="600" height="600" fetchpriority="high"></a>
         ${photos.length > 1 ? `<div class="shop-gallery-nav"><button type="button" data-step="-1" aria-label="${escape(t.previous)}">‹</button><div class="shop-thumbs">${photos.map(thumb).join('')}</div><button type="button" data-step="1" aria-label="${escape(t.next)}">›</button></div>` : ''}` : `<p>${escape(t.empty)}</p>`}
+        </div>
       </div>
-      <div class="shop-info"><h1>${escape(title)}</h1>
+      <div class="shop-info">
         <p class="shop-product-id">${escape(t.id)} <bdi>${row[1]}</bdi></p>${priceMarkup(row, lang, rates)}
         <a class="button shop-primary-buy" href="${shopping}" target="_blank" rel="sponsored noopener">${escape(t.buy)}</a>
         <div class="shop-detail-actions">
