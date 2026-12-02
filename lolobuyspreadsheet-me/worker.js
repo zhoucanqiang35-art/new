@@ -1,8 +1,11 @@
-import siteWorker from "./site.js";
+import siteWorker from "./server.js";
+import { languages } from "./assets/catalog-language.mjs";
 
 const origin = "https://lolobuyspreadsheet.me";
 const routes = [
   "/",
+  "/search",
+  "/image-search",
   "/category",
   "/category/shoes",
   "/category/hoodies",
@@ -34,10 +37,10 @@ const routes = [
   "/seo-articles/is-lolobuy-safe-what-to-check",
   "/seo-articles/lolobuy-shipping-guide"
 ];
-const languages = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "sv"];
+const localeCodes = Object.keys(languages);
 
 function sitemap() {
-  const body = routes.flatMap((path) => languages.map((lang) => {
+  const body = routes.flatMap((path) => localeCodes.map((lang) => {
     const priority = path === "/" ? "1.0" : path.startsWith("/category/") || path.startsWith("/brand/") || path.startsWith("/batch/") ? "0.8" : "0.7";
     const frequency = path.startsWith("/seo-articles/") ? "monthly" : "weekly";
     const loc = origin + path + (lang === "en" ? "" : "?lang=" + lang);
@@ -51,6 +54,7 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === "/sitemap.xml") return new Response(sitemap(), { headers: { "content-type": "application/xml; charset=UTF-8", "cache-control": "public, max-age=300" } });
     if (pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n", { headers: { "content-type": "text/plain; charset=UTF-8" } });
+    if (pathname.startsWith('/assets/') || pathname.startsWith('/data/')) return env.ASSETS.fetch(request);
     return siteWorker.fetch(request, env, ctx);
   },
 };

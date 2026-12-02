@@ -1,0 +1,130 @@
+import { labels } from './assets/catalog-language.mjs';
+import { catalogCategories } from './assets/catalog-categories.mjs';
+import { productIdPattern, productPath, listingUrl, purchaseUrl, imageUrl, categoryOf, formatPrice } from './assets/catalog-shared.mjs';
+
+export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const assetCache = new Map();
+export function jsonAsset(env, url, path) {
+  if (!env?.ASSETS) return Promise.reject(new Error('Asset binding unavailable'));
+  if (!assetCache.has(path)) {
+    const pending = env.ASSETS.fetch(new Request(new URL(path, url))).then(response => {
+      if (!response.ok) throw new Error(`Could not load ${path}`);
+      if (path.endsWith('.gz')) {
+        const data = response.body.pipeThrough(new DecompressionStream('gzip'));
+        return new Response(data).json();
+      }
+      return response.json();
+    }).catch(error => {
+      assetCache.delete(path);
+      throw error;
+    });
+    assetCache.set(path, pending);
+  }
+  return assetCache.get(path);
+}
+
+export function searchForm(lang, query = '') {
+  const t = labels(lang);
+  return `<form class="search" method="get" action="/search">
+    <input type="hidden" name="lang" value="${lang}">
+    <input type="search" name="q" maxlength="300" value="${escape(query)}" aria-label="${escape(t.search)}" placeholder="${escape(t.hint)}">
+    <button type="submit">${escape(t.search)}</button>
+  </form>`;
+}
+
+function priceMarkup(row, lang, rates) {
+  const t = labels(lang);
+  return `<span class="shop-price" data-cny="${Number(row[5])}">${escape(formatPrice(Number(row[5]), 'USD', lang, rates) || t.priceUnavailable)}</span>`;
+}
+
+function card(row, lang, rates) {
+  const photo = imageUrl(row[4]);
+  return `<a class="shop-card" href="${productPath(row[1], lang)}">
+    ${photo ? `<img src="${escape(photo)}" alt="" loading="lazy" width="240" height="240">` : '<span class="shop-card-placeholder"></span>'}
+    <span class="shop-card-title">${escape(row[2])}</span>${priceMarkup(row, lang, rates)}
+  </a>`;
+}
+
+const pageSize = 28;
+function searchPage(rows, url, lang, rates) {
+  const t = labels(lang);
+  const query = (url.searchParams.get('q') ?? '').trim().slice(0, 300);
+  const category = url.searchParams.get('category') ?? '';
+  const categoryOptions = catalogCategories(lang);
+  const categoryName = categoryOptions.find(([key]) => key === category)?.[1];
+  const id = query.match(/^(\d{6,16})$/)?.[1] ?? query.match(/[?&]itemID=(\d{6,16})(?=&|#|$)/i)?.[1];
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = rows.filter(row => {
+    if (category && categoryName && categoryOf(row) !== category) return false;
+    if (id) return row[1] === id;
+    const haystack = (row[2] + ' ' + row[3].replace(/[-/]/g, ' ')).toLowerCase();
+    return words.every(word => haystack.includes(word));
+  });
+  const title = query ? t.results : categoryName || t.catalog;
+  const lastPage = Math.max(1, Math.ceil(found.length / pageSize));
+  const page = Math.max(1, Math.min(lastPage, Number.parseInt(url.searchParams.get('page'), 10) || 1));
+  const number = new Intl.NumberFormat(lang);
+  const link = (newPage, newCategory = category) => {
+    const params = new URLSearchParams({lang});
+    if (query) params.set('q', query);
+    if (newCategory) params.set('category', newCategory);
+    if (newPage > 1) params.set('page', newPage);
+    return escape('/search?' + params);
+  };
+  const tabs = categoryOptions.map(([key, name]) =>
+    `<a href="${link(1, key)}"${key === category ? ' aria-current="page"' : ''}>${escape(name)}</a>`).join('');
+  const body = `<main class="wrap shop"><h1>${escape(title)}</h1>${searchForm(lang, query)}
+    <div class="shop-filters">${tabs}</div>
+    ${found.length ? `<p class="shop-count">${number.format(found.length)}</p><div class="shop-grid">${found.slice((page - 1) * pageSize, page * pageSize).map(row => card(row, lang, rates)).join('')}</div>` : `<p role="status">${escape(t.empty)}</p>`}
+    ${lastPage > 1 ? `<div class="shop-pages">${page > 1 ? `<a href="${link(page - 1)}">${escape(t.previous)}</a>` : ''}<span>${number.format(page)} / ${number.format(lastPage)}</span>${page < lastPage ? `<a href="${link(page + 1)}">${escape(t.next)}</a>` : ''}</div>` : ''}
+    </main>`;
+  return { title, body };
+}
+
+function detailPage(row, images, lang, rates) {
+  const t = labels(lang);
+  const photos = [...new Set([row[4], ...images].map(imageUrl).filter(Boolean))];
+  const title = row[2];
+  const browse = '/search?lang=' + lang;
+  const source = escape(listingUrl(row[1]));
+  const shopping = escape(purchaseUrl(row[1]));
+  const thumb = (photo, index) => `<a class="shop-thumb" href="${escape(photo)}" data-gallery="${index}" aria-label="${escape(t.photos)} ${index + 1}"${index === 0 ? ' aria-current="true"' : ''}><img src="${escape(photo)}" alt="" width="64" height="64"></a>`;
+  const body = `<main class="wrap shop">
+    <a class="shop-back" href="${browse}">← ${escape(t.catalog)}</a>
+    <div class="shop-product">
+      <div class="shop-gallery" aria-label="${escape(t.photos)}" data-shop-gallery>
+        ${photos.length ? `<a class="shop-photo" href="${escape(photos[0])}" target="_blank" rel="noopener"><img src="${escape(photos[0])}" alt="${escape(title)}" width="600" height="600" fetchpriority="high"></a>
+        ${photos.length > 1 ? `<div class="shop-gallery-nav"><button type="button" data-step="-1" aria-label="${escape(t.previous)}">‹</button><div class="shop-thumbs">${photos.map(thumb).join('')}</div><button type="button" data-step="1" aria-label="${escape(t.next)}">›</button></div>` : ''}` : `<p>${escape(t.empty)}</p>`}
+      </div>
+      <div class="shop-info"><h1>${escape(title)}</h1>${priceMarkup(row, lang, rates)}
+        <p><b>${escape(t.id)}</b> · <bdi>${row[1]}</bdi></p>
+        <div class="shop-actions"><a class="button" href="${shopping}" target="_blank" rel="sponsored noopener">${escape(t.buy)}</a>
+        <a href="${source}" target="_blank" rel="noopener">Weidian ↗</a></div>
+      </div>
+    </div>
+  </main>`;
+  return { title, body, image: photos[0] };
+}
+
+export async function catalogPage(url, path, lang, env) {
+  const t = labels(lang);
+  if (path === '/image-search') {
+    return { title: t.image, body: `<main class="wrap shop" data-image-search><h1>${escape(t.image)}</h1>
+      <label class="shop-upload"><span>${escape(t.drop)}</span><input type="file" accept="image/*" aria-label="${escape(t.upload)}"><img hidden alt=""></label>
+      <button type="button" data-clear hidden>${escape(t.clear)}</button><p role="status" aria-live="polite"></p><div class="shop-grid"></div></main>` };
+  }
+  const [index, rateSnapshot] = await Promise.all([
+    jsonAsset(env, url, '/data/index.json'),
+    jsonAsset(env, url, '/data/usd-rates.json'),
+  ]);
+  if (path === '/search') {
+    const unique = new Map(index.filter(row => productIdPattern.test(row[1])).map(row => [row[1], row]));
+    return searchPage([...unique.values()], url, lang, rateSnapshot.rates);
+  }
+  const id = path.slice('/product/'.length);
+  const row = productIdPattern.test(id) && index.find(entry => entry[1] === id);
+  if (!row) return { status: 404, title: t.empty, body: `<main class="wrap shop"><h1>${escape(t.empty)}</h1>${searchForm(lang)}</main>` };
+  const shard = await jsonAsset(env, url, `/data/details-${Number(row[0]) % 16}.json`).catch(() => ({}));
+  return detailPage(row, shard[row[0]]?.[1] ?? [], lang, rateSnapshot.rates);
+}

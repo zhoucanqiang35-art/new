@@ -1,44 +1,19 @@
+import { languages as locales, currencies, labels } from './assets/catalog-language.mjs';
+import { localePath, registerUrl } from './assets/catalog-shared.mjs';
+import { catalogPage, escape, jsonAsset, searchForm } from './catalog.mjs';
+
 const routeList = [
-  ["/", "Home"],
-  ["/#categories", "Categories"],
-  ["/product-details", "Product Details"],
-  ["/how-lolobuy-works", "How It Works"],
-  ["/shipping-guide", "Shipping"],
-  ["/buyer-checklist", "Checklist"],
-  ["/faq", "FAQ"],
-  ["/seo-articles", "SEO Articles"],
+  ["/", "home"],
+  ["/#categories", "categories"],
+  ["/search", "catalog"],
+  ["/image-search", "image"],
+  ["/product-details", "details"],
+  ["/how-lolobuy-works", "works"],
+  ["/shipping-guide", "shipping"],
+  ["/buyer-checklist", "checklist"],
+  ["/faq", "faq"],
+  ["/seo-articles", "articles"],
 ];
-const locales = {
-  en: "EN",
-  de: "DE",
-  fr: "FR",
-  es: "ES",
-  it: "IT",
-  pt: "PT",
-  nl: "NL",
-  pl: "PL",
-  sv: "SV",
-};
-const languageNames = {
-  en: "Choose language", de: "Sprache wählen", fr: "Choisir la langue",
-  es: "Elegir idioma", it: "Scegli lingua", pt: "Escolher idioma",
-  nl: "Taal kiezen", pl: "Wybierz język", sv: "Välj språk",
-};
-const languageLabels = {
-  en: "EN · English", de: "DE · Deutsch", fr: "FR · Français", es: "ES · Español",
-  it: "IT · Italiano", pt: "PT · Português", nl: "NL · Nederlands", pl: "PL · Polski", sv: "SV · Svenska",
-};
-const navLabels = {
-  en: ["Home", "Categories", "Product Details", "How It Works", "Shipping", "Checklist", "FAQ", "SEO Articles"],
-  de: ["Startseite", "Kategorien", "Produktdetails", "So funktioniert es", "Versand", "Checkliste", "FAQ", "SEO-Artikel"],
-  fr: ["Accueil", "Catégories", "Détails produit", "Comment ça marche", "Livraison", "Checklist", "FAQ", "Articles SEO"],
-  es: ["Inicio", "Categorías", "Detalles del producto", "Cómo funciona", "Envío", "Lista de control", "FAQ", "Artículos SEO"],
-  it: ["Home", "Categorie", "Dettagli prodotto", "Come funziona", "Spedizione", "Checklist", "FAQ", "Articoli SEO"],
-  pt: ["Início", "Categorias", "Detalhes do produto", "Como funciona", "Envio", "Checklist", "FAQ", "Artigos SEO"],
-  nl: ["Home", "Categorieën", "Productdetails", "Hoe het werkt", "Verzending", "Checklist", "FAQ", "SEO-artikelen"],
-  pl: ["Strona główna", "Kategorie", "Szczegóły produktu", "Jak to działa", "Wysyłka", "Lista kontrolna", "FAQ", "Artykuły SEO"],
-  sv: ["Hem", "Kategorier", "Produktdetaljer", "Så fungerar det", "Frakt", "Checklista", "FAQ", "SEO-artiklar"],
-};
 const categories = [
   ["Shoes", "◌", "/shoes/"],
   ["Hoodies / Sweaters", "⌂", "/hoodies-sweaters/"],
@@ -98,7 +73,7 @@ const copyPacks = {
       "Independent research for clearer spreadsheet decisions.": "Unabhängige Recherche für klarere Spreadsheet-Entscheidungen.",
       "This guide is not LoloBuy and does not process orders, payments, refunds or shipments.": "Dieser Leitfaden ist nicht LoloBuy und bearbeitet keine Bestellungen, Zahlungen, Erstattungen oder Sendungen.",
     },
-    words: {the:"der",and:"und",or:"oder",for:"für",with:"mit",from:"von",to:"zu",before:"vor",after:"nach",in:"in",on:"auf",of:"von",a:"ein",an:"ein",is:"ist",are:"sind",can:"kann",not:"nicht",no:"keine",use:"nutzen",check:"prüfen",product:"Produkt",products:"Produkte",parcel:"Paket",parcels:"Pakete",shipping:"Versand",warehouse:"Lager",quality:"Qualität",inspection:"Prüfung",evidence:"Nachweise",source:"Quelle",sources:"Quellen",price:"Preis",prices:"Preise",size:"Größe",colour:"Farbe",color:"Farbe",photos:"Fotos",photo:"Foto",item:"Artikel",items:"Artikel",route:"Route",routes:"Routen",account:"Konto",guide:"Leitfaden",research:"Recherche",decision:"Entscheidung",decisions:"Entscheidungen",live:"aktuell",current:"aktuell",details:"Details",weight:"Gewicht",measurements:"Maße",link:"Link",links:"Links",order:"Bestellung",orders:"Bestellungen",buyer:"Käufer",buyers:"Käufer",claim:"Anspruch",claims:"Ansprüche",coverage:"Schutz",support:"Support",information:"Informationen",available:"verfügbar",available:"verfügbar" },
+    words: {the:"der",and:"und",or:"oder",for:"für",with:"mit",from:"von",to:"zu",before:"vor",after:"nach",in:"in",on:"auf",of:"von",a:"ein",an:"ein",is:"ist",are:"sind",can:"kann",not:"nicht",no:"keine",use:"nutzen",check:"prüfen",product:"Produkt",products:"Produkte",parcel:"Paket",parcels:"Pakete",shipping:"Versand",warehouse:"Lager",quality:"Qualität",inspection:"Prüfung",evidence:"Nachweise",source:"Quelle",sources:"Quellen",price:"Preis",prices:"Preise",size:"Größe",colour:"Farbe",color:"Farbe",photos:"Fotos",photo:"Foto",item:"Artikel",items:"Artikel",route:"Route",routes:"Routen",account:"Konto",guide:"Leitfaden",research:"Recherche",decision:"Entscheidung",decisions:"Entscheidungen",live:"aktuell",current:"aktuell",details:"Details",weight:"Gewicht",measurements:"Maße",link:"Link",links:"Links",order:"Bestellung",orders:"Bestellungen",buyer:"Käufer",buyers:"Käufer",claim:"Anspruch",claims:"Ansprüche",coverage:"Schutz",support:"Support",information:"Informationen",available:"verfügbar" },
   },
   fr: {
     phrases: {"Browse the complete product database":"Parcourir la base complète de produits","Search products, brands or styles...":"Rechercher des produits, marques ou styles...",Search:"Rechercher","Read guide →":"Lire le guide →","Read article →":"Lire l’article →","Check current product data →":"Vérifier les données produit actuelles →","Independent notice":"Avis indépendant","Next step":"Étape suivante","Research boundary":"Limite de recherche","SEO article":"Article SEO","SEO articles":"Articles SEO","Research guide":"Guide de recherche",Explore:"Explorer",Guides:"Guides","Product Details":"Détails produit","How It Works":"Comment ça marche",Shipping:"Livraison","Back to research desk":"Retour au bureau de recherche","Buyer checklist":"Checklist acheteur","Frequently asked questions":"Questions fréquentes","QC photo guide":"Guide photos QC","Product detail directory":"Répertoire des détails produit","Shipping guide":"Guide de livraison","Beginner guide":"Guide débutant","Official-process facts checked":"Faits du processus officiel vérifiés","No “verified seller” claims":"Aucune affirmation de « vendeur vérifié »","Built for US, UK, Canada & Europe":"Conçu pour les États-Unis, le Royaume-Uni, le Canada et l’Europe","Independent research for clearer spreadsheet decisions.":"Recherche indépendante pour des décisions de tableur plus claires.","This guide is not LoloBuy and does not process orders, payments, refunds or shipments.":"Ce guide n’est pas LoloBuy et ne traite ni commandes, ni paiements, ni remboursements, ni expéditions."},
@@ -139,32 +114,45 @@ function localizeText(text, lang) {
   // Only reviewed complete phrases are safe to localise in this worker.
   return result;
 }
-function localizeHtml(html, lang) {
+function localizeHtml(html, lang, translations) {
   if (lang === "en") return html;
-  return html.replace(/>([^<>]+)</g, (_, text) => `>${localizeText(text, lang)}<`);
+  return html.replace(/>([^<>]+)</g, (_, text) => {
+    const key = text.trim();
+    const localized = copyPacks[lang]?.phrases[key] ?? translations[key];
+    return localized && key ? `>${text.replace(key, () => escape(localized))}<` : `>${localizeText(text, lang)}<`;
+  });
 }
-function header(lang, path) {
-  const nav = routeList
-    .map(
-      ([url, label], index) =>
-        `<a class="${(url === "/" && path === "/") || url === path ? "active" : ""}" href="${href(url, lang)}">${navLabels[lang][index] || label}</a>`,
-    )
-    .join("");
-  const languageLinks = Object.keys(locales)
-    .map((code) => `<a class="${code === lang ? "selected" : ""}" href="${href(path, code)}" lang="${code}"><span aria-hidden="true">${{en:"🇬🇧",de:"🇩🇪",fr:"🇫🇷",es:"🇪🇸",it:"🇮🇹",pt:"🇵🇹",nl:"🇳🇱",pl:"🇵🇱",sv:"🇸🇪"}[code]}</span>${languageLabels[code]}${code === lang ? " <b aria-label=\"selected\">✓</b>" : ""}</a>`)
-    .join("");
+function header(lang, url, path) {
+  const t = labels(lang);
+  const nav = routeList.map(([destination, key]) =>
+    `<a${destination === path ? ' class="active" aria-current="page"' : ''} href="${href(destination, lang)}">${escape(t[key])}</a>`
+  ).join("");
+  const languageLinks = Object.entries(locales).map(([code, label]) => {
+    const destination = new URL(url);
+    destination.searchParams.set("lang", code);
+    return `<a${code === lang ? ' aria-current="true"' : ''} href="${escape(destination.pathname + destination.search)}" lang="${code}">${escape(label)}</a>`;
+  }).join("");
+  const currencyButtons = currencies.map(code =>
+    `<button type="button" data-currency="${code}" aria-pressed="${code === 'USD'}">${code}</button>`
+  ).join("");
   const darkTheme = `<style>:root{--ink:#f8fbff;--muted:#b8c4df;--paper:#0d1533;--line:#536080;--orange:#ff5266;--gold:#47f9df;--dark:#171e45}body{background:radial-gradient(circle at 78% 8%,#271456 0,transparent 32%),radial-gradient(circle at 10% 42%,#0a2441 0,transparent 36%),#0d1533;color:var(--ink)}header{background:#232d4b;border-color:#536080}.brand{color:#ff6051}.brand span{color:#ff9e20}nav a{color:#f8fbff}nav a:hover,nav a.active{border-color:#47f9df}.language{color:#d5def1}select{background:#1a2442;color:#f8fbff;border-color:#667294}.eyebrow{color:#47f9df}h1 i{color:#ff5266}.search input{background:#2c3657;border-color:#7380a1;color:#fff}.search input::placeholder{color:#b6c1da}.search button,.button{background:#47f9df;color:#101936}.search button:hover,.button:hover{background:#73ffe9}.promises span:before{color:#47f9df}.workflow,.next{background:#222d4e;border-color:#586587}.workflow span{border-color:#596689}.category-grid a,.guide-grid a,.detail-grid article,.article-list a{background:#202a49;border-color:#586587;color:#f8fbff}.category-grid small,.guide-grid p,.detail-grid article p,.article-list p:not(.eyebrow),.scope>p:last-child,.four-checks p,.checklist p,.faq p,.article p{color:#b8c4df}.category-grid em,.detail-grid article>a{color:#47f9df}.category-grid a:hover,.guide-grid a:hover,.article-list a:hover{border-color:#47f9df;box-shadow:0 8px 28px #0004}.save{background:linear-gradient(135deg,#172343,#28124d);border:1px solid #56628b}.save .eyebrow{color:#47f9df}.save p:not(.eyebrow),.save li span{color:#c5d0e7}.light{background:#ff5266;color:#fff}.four-checks div{border-color:#47f9df}.detail-grid small,.checklist article>b,.faq article>b{color:#47f9df}.actions li:before{color:#47f9df}footer{background:#171f3d;border-color:#536080;color:#b8c4df}.footlinks span,.footlinks a,.back{color:#f8fbff}.scope{border-color:#536080}</style>`;
   const mobileTheme = `<style>@media(max-width:600px){body{font-size:15.5px;line-height:1.52}.wrap{width:min(100% - 24px,1060px)}.top{height:58px;gap:10px}.brand{font-size:22px}nav{gap:12px}nav a{padding:18px 0;font-size:13px}.hero{padding:29px 0 22px}section{margin-top:38px}.pagehead{padding-top:30px}.pagehead .back{margin-bottom:19px}h1{font-size:clamp(32px,10vw,43px)}h2{font-size:27px}.lead{font-size:16px;margin:14px 0}.search{margin:17px 0 8px}.search input{padding:12px}.search button,.button{padding:12px 14px}.promises{gap:8px;margin-top:17px}.workflow{padding:17px}.workflow span{font-size:13px}.category-grid{grid-template-columns:repeat(2,1fr)!important;gap:8px!important}.category-grid a{min-height:92px!important;padding:11px!important}.category-grid a span{width:39px!important;height:39px!important;margin-bottom:7px!important}.guide-grid{grid-template-columns:repeat(2,1fr)!important;gap:8px}.guide-grid a{min-height:160px;padding:14px}.save{padding:23px;gap:22px}.save h2{font-size:30px}.scope{padding-bottom:26px}footer{margin-top:45px;padding:29px 0}.article-list{gap:10px}.article-list a{min-height:165px;padding:15px}.article{margin-top:31px}.article p{font-size:15.5px}.faq article,.checklist article{padding:16px 0;gap:12px;grid-template-columns:34px 1fr}.faq article>b,.checklist article>b{font-size:21px}}</style>`;
-  return `${darkTheme}${mobileTheme}<style>html,body{overflow-x:hidden!important}nav{overflow:visible!important;gap:14px!important}nav a{font-size:13px!important}.language{position:relative;flex:none;color:#d5def1}.language summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:132px;padding:7px 10px;border:1px solid #667294;border-radius:7px;background:#1a2442;font-size:12px;color:#f8fbff}.language summary::-webkit-details-marker{display:none}.language summary:after{content:'⌄';font-size:15px;line-height:1}.language[open] summary{border-color:#47f9df}.language-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:20;width:220px;padding:7px;border:1px solid #586587;border-radius:12px;background:#1a2442;box-shadow:0 14px 34px #0008;display:grid;gap:2px}.language-menu a{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:7px;color:#f8fbff;text-decoration:none;font-size:12px}.language-menu a:hover{background:#2c3657}.language-menu a.selected{background:#47f9df;color:#101936;font-weight:bold}.language-menu a b{margin-left:auto}@media(max-width:600px){.language summary{min-width:66px;padding:7px 8px;font-size:0}.language summary:before{content:'🌐';font-size:15px}.language-menu{position:fixed;right:12px;top:64px;width:min(250px,calc(100vw - 24px));max-height:calc(100vh - 78px);overflow:auto}}</style><header><div class="wrap top"><a class="brand" href="/?lang=${lang}" aria-label="LoloBuy guide home">Lolo<span>Buy</span></a><nav aria-label="Primary navigation">${nav}</nav><details class="language"><summary aria-label="${languageNames[lang]}">${locales[lang]}</summary><div class="language-menu" role="menu">${languageLinks}</div></details></div></header>`;
+  return `${darkTheme}${mobileTheme}<header><div class="wrap top">
+    <a class="brand" href="${localePath('/', lang)}"><img src="/assets/lolobuy-official.svg" alt="LoloBuy" width="128" height="30"></a>
+    <nav class="shop-nav" aria-label="Primary navigation">${nav}</nav>
+    <div class="shop-settings">
+      <details class="shop-setting"><summary aria-label="${escape(locales[lang])}"><span aria-hidden="true">🌐</span> ${lang.toUpperCase()} <span aria-hidden="true">⌄</span></summary><div class="shop-options">${languageLinks}</div></details>
+      <details class="shop-setting"><summary aria-label="${escape(t.currency)}"><span data-currency-label>USD</span> <span aria-hidden="true">⌄</span></summary><div class="shop-options">${currencyButtons}</div></details>
+      <a class="shop-join" href="${escape(registerUrl)}" target="_blank" rel="sponsored noopener">${escape(t.join)}</a>
+    </div>
+  </div></header>`;
+
 }
 function footer(lang) {
   return `<footer><div class="wrap"><a class="brand small" href="/?lang=${lang}">Lolo<span>Buy</span></a><p>Independent research for clearer spreadsheet decisions.</p><div class="footlinks"><span>Explore</span><a href="/?lang=${lang}">Home</a><a href="/product-details?lang=${lang}">Product Details</a><a href="/seo-articles?lang=${lang}">SEO Articles</a></div><div class="footlinks"><span>Guides</span><a href="/how-lolobuy-works?lang=${lang}">How It Works</a><a href="/qc-guide?lang=${lang}">QC</a><a href="/shipping-guide?lang=${lang}">Shipping</a><a href="/faq?lang=${lang}">FAQ</a></div><p class="notice"><b>Independent notice</b><br>This guide is not LoloBuy and does not process orders, payments, refunds or shipments.</p></div></footer>`;
 }
-function database() {
-  return `<a class="button" href="https://findspreadsheet.com/AllProducts/">Browse the complete product database</a>`;
-}
-function search() {
-  return `<form class="search" action="https://findspreadsheet.com/search.html" method="get" onsubmit="const query=this.keywords.value.trim();if(!query)return false;this.keywords.value=query;this.channelid.value='0'"><input name="keywords" aria-label="Search products" placeholder="Search products, brands or styles..." required><input type="hidden" name="channelid" value="0"><button type="submit">Search</button></form>`;
+function database(lang) {
+  return `<a class="button" href="${localePath('/search', lang)}">Browse the complete product database</a>`;
 }
 function categoryGrid(lang) {
   const localSlugs = { Shoes: "shoes", "Hoodies / Sweaters": "hoodies", "T-Shirts": "t-shirts", Jackets: "jackets", "Pants / Shorts": "pants-shorts", Headwear: "headwear", Sets: "sets", Underwear: "underwear", Jersey: "jersey", Accessories: "accessories" };
@@ -235,7 +223,7 @@ function catalogDetail(lang, type, slug) {
   const checks = data.checks || ["Open the live source and save the exact option", "Compare category-relevant photos and measurements", "Record what is missing or still uncertain", "Use the current database for availability"];
   const list = '<ul class="actions">' + checks.map(function(check) { return '<li>' + esc(check) + '</li>'; }).join('') + '</ul>';
   const body = breadcrumb(lang, [["Home", "/"], [typeLabel, "/" + type], [data.label, "/" + type + "/" + slug]]) +
-    '<section class="article"><h2>What to check for ' + esc(data.label) + '</h2><p>' + esc(data.summary) + '</p>' + list + detailLink("https://findspreadsheet.com/AllProducts/", lang, "Search the current database →") + '</section>' +
+    '<section class="article"><h2>What to check for ' + esc(data.label) + '</h2><p>' + esc(data.summary) + '</p>' + list + detailLink("/search", lang, "Search the current database →") + '</section>' +
     relatedResearch(lang, type, slug) +
     '<section class="scope"><h2>Research boundary</h2><p>This page is an independent checklist, not a product listing or a claim of seller verification, authenticity, availability, final price or delivery outcome.</p></section>';
   return page(lang, typeLabel + " research", data.label + " LoloBuy spreadsheet research", data.summary, body);
@@ -248,7 +236,7 @@ function itemDetail(lang, slug) {
   const item = items[slug];
   if (!item) return productDetails(lang);
   const body = breadcrumb(lang, [["Home", "/"], ["Category", "/category"], [item.category, "/category/" + item.categorySlug], [item.label, "/item/" + slug]]) +
-    '<section class="article"><h2>Evidence checklist for this research entry</h2><p>This template is designed to turn one saved product reference into a reviewable record. It does not make a statement about brand ownership, authenticity, seller reliability, stock, pricing or delivery.</p><ul class="actions"><li>Match the live product source to the saved title and option.</li><li>Save category-specific photos and measurements.</li><li>Record warehouse weight only when it is available.</li><li>Use the live database before making a purchasing decision.</li></ul>' + detailLink("https://findspreadsheet.com/AllProducts/", lang, "Check current product data →") + '</section>' + relatedResearch(lang, "item", slug);
+    '<section class="article"><h2>Evidence checklist for this research entry</h2><p>This template is designed to turn one saved product reference into a reviewable record. It does not make a statement about brand ownership, authenticity, seller reliability, stock, pricing or delivery.</p><ul class="actions"><li>Match the live product source to the saved title and option.</li><li>Save category-specific photos and measurements.</li><li>Record warehouse weight only when it is available.</li><li>Use the live database before making a purchasing decision.</li></ul>' + detailLink("/search", lang, "Check current product data →") + '</section>' + relatedResearch(lang, "item", slug);
   return page(lang, "Item research entry", item.label + " research checklist", "A structured review page for source matching, visible evidence and shipment planning.", body);
 }
 
@@ -294,7 +282,7 @@ function structuredData(path, lang) {
 function originUrl(path) { return "https://lolobuyspreadsheet.me" + path; }
 
 function home(lang) {
-  return `<main class="wrap"><section class="hero"><p class="eyebrow">Independent LoloBuy research desk · 2026</p><h1>A clearer way to use a <i>LoloBuy spreadsheet.</i></h1><p class="lead">Search product ideas, compare source links, review QC evidence, check sizing and think through shipping weight before you save a find.</p>${search()}${database()}<div class="promises"><span>Official-process facts checked</span><span>No “verified seller” claims</span><span>Built for US, UK, Canada & Europe</span></div></section><section class="workflow"><p class="eyebrow">What LoloBuy publicly describes</p><div><span>Product search</span><span>Buy-for-me order</span><span>China warehouse</span><span>Quality inspection</span><span>International shipping</span></div></section><section id="categories"><p class="eyebrow">Category-first research</p><h2>Compare like with like.</h2><p class="intro">Every category needs different evidence. Use the right checks before opening a product result.</p>${categoryGrid(lang)}</section><section><p class="eyebrow">The research library</p><h2>Answers before checkout.</h2><p class="intro">Each guide has one job, with clear boundaries between independent research and official account support.</p><div class="guide-grid"><a href="/how-lolobuy-works?lang=${lang}"><h3>How LoloBuy works</h3><p>A practical route from product discovery and purchasing request to warehouse handling.</p><b>Read guide →</b></a><a href="/qc-guide?lang=${lang}"><h3>QC photo guide</h3><p>Category-specific photo checks that help you spot missing evidence before a parcel is approved.</p><b>Read guide →</b></a><a href="/shipping-guide?lang=${lang}"><h3>Shipping planner</h3><p>Plan around weight, packaging, destination and route—not an invented delivery promise.</p><b>Read guide →</b></a><a href="/buyer-checklist?lang=${lang}"><h3>Buyer checklist</h3><p>A seven-point filter for source links, photos, sizing, price context and parcel risk.</p><b>Read guide →</b></a></div></section><section class="save"><div><p class="eyebrow">The 60-second save test</p><h2>Make every row earn its place.</h2><p>A low price is not enough. Keep a product only when its evidence survives a quick structured review.</p><a class="button light" href="/buyer-checklist?lang=${lang}">Open the full checklist</a></div><ol><li><b>Useful photos</b><span>Do they show the details that matter for this category?</span></li><li><b>Measurements, not guesses</b><span>Can you compare the listing to an item that fits?</span></li><li><b>Matching source</b><span>Does the external listing still match the saved row?</span></li><li><b>Weight-aware value</b><span>Does the find still make sense after packaging?</span></li></ol></section><section class="scope"><p class="eyebrow">Fact-checked scope</p><h2>What we can—and cannot—confirm.</h2><p>LoloBuy publicly describes product discovery, purchasing support, warehouse handling, quality inspection and international delivery. Exact availability, pricing, route eligibility and final shipping costs depend on the live item, parcel, destination and account. This independent guide never turns those variables into made-up guarantees.</p></section></main>`;
+  return `<main class="wrap"><section class="hero"><p class="eyebrow">Independent LoloBuy research desk · 2026</p><h1>A clearer way to use a <i>LoloBuy spreadsheet.</i></h1><p class="lead">Search product ideas, compare source links, review QC evidence, check sizing and think through shipping weight before you save a find.</p>${searchForm(lang)}${database(lang)}<div class="promises"><span>Official-process facts checked</span><span>No “verified seller” claims</span><span>Built for US, UK, Canada & Europe</span></div></section><section class="workflow"><p class="eyebrow">What LoloBuy publicly describes</p><div><span>Product search</span><span>Buy-for-me order</span><span>China warehouse</span><span>Quality inspection</span><span>International shipping</span></div></section><section id="categories"><p class="eyebrow">Category-first research</p><h2>Compare like with like.</h2><p class="intro">Every category needs different evidence. Use the right checks before opening a product result.</p>${categoryGrid(lang)}</section><section><p class="eyebrow">The research library</p><h2>Answers before checkout.</h2><p class="intro">Each guide has one job, with clear boundaries between independent research and official account support.</p><div class="guide-grid"><a href="/how-lolobuy-works?lang=${lang}"><h3>How LoloBuy works</h3><p>A practical route from product discovery and purchasing request to warehouse handling.</p><b>Read guide →</b></a><a href="/qc-guide?lang=${lang}"><h3>QC photo guide</h3><p>Category-specific photo checks that help you spot missing evidence before a parcel is approved.</p><b>Read guide →</b></a><a href="/shipping-guide?lang=${lang}"><h3>Shipping planner</h3><p>Plan around weight, packaging, destination and route—not an invented delivery promise.</p><b>Read guide →</b></a><a href="/buyer-checklist?lang=${lang}"><h3>Buyer checklist</h3><p>A seven-point filter for source links, photos, sizing, price context and parcel risk.</p><b>Read guide →</b></a></div></section><section class="save"><div><p class="eyebrow">The 60-second save test</p><h2>Make every row earn its place.</h2><p>A low price is not enough. Keep a product only when its evidence survives a quick structured review.</p><a class="button light" href="/buyer-checklist?lang=${lang}">Open the full checklist</a></div><ol><li><b>Useful photos</b><span>Do they show the details that matter for this category?</span></li><li><b>Measurements, not guesses</b><span>Can you compare the listing to an item that fits?</span></li><li><b>Matching source</b><span>Does the external listing still match the saved row?</span></li><li><b>Weight-aware value</b><span>Does the find still make sense after packaging?</span></li></ol></section><section class="scope"><p class="eyebrow">Fact-checked scope</p><h2>What we can—and cannot—confirm.</h2><p>LoloBuy publicly describes product discovery, purchasing support, warehouse handling, quality inspection and international delivery. Exact availability, pricing, route eligibility and final shipping costs depend on the live item, parcel, destination and account. This independent guide never turns those variables into made-up guarantees.</p></section></main>`;
 }
 function productDetails(lang) {
   const notes = {
@@ -317,12 +305,12 @@ function productDetails(lang) {
     "Product detail directory",
     "Read the evidence behind every LoloBuy find.",
     "Product cards are useful only when the source link, current options, QC photos, measurements and likely shipping weight still agree.",
-    `${database()}<div class="four-checks"><div><h3>Source match</h3><p>Confirm the original marketplace listing still shows the same item, options and images.</p></div><div><h3>QC evidence</h3><p>Use category-specific photo angles. One attractive image is not a complete inspection.</p></div><div><h3>Measurements</h3><p>Compare centimetres with an item you already own instead of trusting a size label alone.</p></div><div><h3>Weight context</h3><p>Judge value after likely packaging and parcel weight, especially for shoes, coats and bags.</p></div></div><section><p class="eyebrow">Ten core categories</p><h2>What each detail page should show.</h2><p class="intro">These checks help readers compare similar products before they continue to the main database.</p><div class="detail-grid">${Object.entries(
+    `${database(lang)}<div class="four-checks"><div><h3>Source match</h3><p>Confirm the original marketplace listing still shows the same item, options and images.</p></div><div><h3>QC evidence</h3><p>Use category-specific photo angles. One attractive image is not a complete inspection.</p></div><div><h3>Measurements</h3><p>Compare centimetres with an item you already own instead of trusting a size label alone.</p></div><div><h3>Weight context</h3><p>Judge value after likely packaging and parcel weight, especially for shoes, coats and bags.</p></div></div><section><p class="eyebrow">Ten core categories</p><h2>What each detail page should show.</h2><p class="intro">These checks help readers compare similar products before they continue to the main database.</p><div class="detail-grid">${Object.entries(
       notes,
     )
       .map(
         ([name, n], i) =>
-          `<article><small>${String(i + 1).padStart(2, "0")}</small><p class="eyebrow">Product-specific checks</p><h3>${name}</h3><p>${n}</p><b>Source & option</b><p>Save the source page, selected variant and live price.</p><b>QC decision</b><p>Match the received item to the selected option and request any missing view.</p><b>Parcel record</b><p>Record warehouse weight and packed dimensions before choosing a route.</p><a href="https://findspreadsheet.com/AllProducts/">Check current product data →</a></article>`,
+          `<article><small>${String(i + 1).padStart(2, "0")}</small><p class="eyebrow">Product-specific checks</p><h3>${name}</h3><p>${n}</p><b>Source & option</b><p>Save the source page, selected variant and live price.</p><b>QC decision</b><p>Match the received item to the selected option and request any missing view.</p><b>Parcel record</b><p>Record warehouse weight and packed dimensions before choosing a route.</p><a href="/search">Check current product data →</a></article>`,
       )
       .join(
         "",
@@ -335,7 +323,7 @@ function guide(lang, kicker, title, intro, sections) {
     kicker,
     title,
     intro,
-    `${sections.map(([h, p]) => `<section class="article"><h2>${h}</h2><p>${p}</p>${action}</section>`).join("")}<section class="next"><p class="eyebrow">Next step</p><h2>Browse with a question, not a guess.</h2>${database()}</section>`,
+    `${sections.map(([h, p]) => `<section class="article"><h2>${h}</h2><p>${p}</p>${action}</section>`).join("")}<section class="next"><p class="eyebrow">Next step</p><h2>Browse with a question, not a guess.</h2>${database(lang)}</section>`,
   );
 }
 function checklist(lang) {
@@ -540,7 +528,7 @@ function articleDetail(lang, slug) {
   const article = seoArticles[slug];
   if (!article) return articles(lang);
   const localized = articleForLang(article, slug, lang);
-  const body = `<article class="longform">${article.sections.map(([heading, paragraphs]) => `<section class="article"><h2>${heading}</h2>${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}</section>`).join("")}<section class="next"><p class="eyebrow">Research boundary</p><h2>Use the live account for live decisions.</h2><p>Official LoloBuy pages reviewed for this article: homepage and the ShipCare notice updated 21 August 2026. Policies, route availability and account terms can change. This independent article does not handle orders, claims or payments.</p>${database()}</section></article>`;
+  const body = `<article class="longform">${article.sections.map(([heading, paragraphs]) => `<section class="article"><h2>${heading}</h2>${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}</section>`).join("")}<section class="next"><p class="eyebrow">Research boundary</p><h2>Use the live account for live decisions.</h2><p>Official LoloBuy pages reviewed for this article: homepage and the ShipCare notice updated 21 August 2026. Policies, route availability and account terms can change. This independent article does not handle orders, claims or payments.</p>${database(lang)}</section></article>`;
   return page(lang, "SEO article", localized.title, localized.intro, body);
 }
 function articles(lang) {
@@ -557,15 +545,23 @@ function page(lang, kicker, title, intro, body) {
   return `<main class="wrap"><section class="pagehead"><a class="back" href="/?lang=${lang}">← Back to research desk</a><p class="eyebrow">${kicker}</p><h1>${title}</h1><p class="lead">${intro}</p><p class="meta">Independent guide · Reviewed 1 September 2026 · For US, UK, Canada & Europe</p></section>${body}</main>`;
 }
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const url = new URL(req.url),
-      lang = locales[url.searchParams.get("lang")]
+      lang = Object.hasOwn(locales, url.searchParams.get("lang"))
         ? url.searchParams.get("lang")
         : "en",
-      path = url.pathname;
-    const meta = documentMeta(path, lang);
+      path = url.pathname.replace(/\/+$/, "") || "/";
+    const shopRoute = path === '/search' || path === '/image-search' || path.startsWith('/product/');
+    const translations = lang === 'en' ? {} : await jsonAsset(env, url, `/data/locales/${lang}.json.gz`).catch(() => ({}));
+    let storefront;
     let body;
-    if (path === "/") body = home(lang);
+    if (shopRoute) {
+      storefront = await catalogPage(url, path, lang, env).catch(() => ({
+        status: 503, title: labels(lang).catalog,
+        body: `<main class="wrap shop"><h1>${escape(labels(lang).error)}</h1>${searchForm(lang)}</main>`,
+      }));
+      body = storefront.body;
+    } else if (path === "/") body = home(lang);
     else if (path === "/category") body = categoryIndex(lang);
     else if (path.startsWith("/category/")) body = catalogDetail(lang, "category", path.split("/").pop());
     else if (path === "/brand") body = catalogIndex(lang, "brand");
@@ -679,14 +675,16 @@ export default {
         ],
       );
     else body = home(lang);
-    // Translate every rendered text node locally while preserving the exact same
-    // markup, cards, FAQ entries, article paragraphs, buttons and search form.
-    // This keeps the chosen language on the current route without any external
-    // translation bar or a reduced-content fallback.
-    const localizedPage = localizeHtml(`${body}${footer(lang)}`, lang);
+    const meta = documentMeta(path, lang);
+    const defaultTitle = lang === "en" && path === "/" ? "LoloBuy Spreadsheet: QC Photos, Product Links & Buyer Guides" : meta.title;
+    const localized = text => translations[escape(text)] ?? translations[text] ?? text;
+    const title = storefront ? `${storefront.title} | LoloBuy Spreadsheet` : localized(defaultTitle);
+    const footerMarkup = localizeHtml(footer(lang), lang, translations);
+    const localizedPage = (shopRoute ? body : localizeHtml(body, lang, translations)) + footerMarkup;
+    const noindex = storefront?.status || (path === '/search' && ['q', 'category', 'page'].some(key => url.searchParams.has(key)));
     return new Response(
-      `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(lang === "en" && path === "/" ? "LoloBuy Spreadsheet: QC Photos, Product Links & Buyer Guides" : meta.title)}</title><meta name="description" content="${esc(meta.description)}">${alternateLinks(path, lang)}${structuredData(path, lang)}<style>:root{--ink:#123b34;--muted:#587069;--paper:#faf7f0;--line:#ddd3c4;--orange:#ef6332;--gold:#e4b140;--dark:#173e36}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}.wrap{width:min(1060px,calc(100% - 44px));margin:auto}header{background:#fffdf9;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top{height:73px;display:flex;align-items:center;gap:25px}.brand{font-size:28px;font-weight:900;text-decoration:none;letter-spacing:-1.7px;color:var(--orange);white-space:nowrap}.brand span{color:#f4a617}nav{display:flex;gap:17px;overflow:auto;flex:1}nav a{padding:25px 0;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}nav a:hover,nav a.active{border-color:var(--orange)}.language{font-size:12px;white-space:nowrap;color:var(--muted)}select{padding:7px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink)}.hero{padding:80px 0 64px}.eyebrow{margin:0 0 13px;color:#a46218;text-transform:uppercase;font-size:12px;letter-spacing:.1em;font-weight:bold}h1{font-size:clamp(39px,5vw,63px);letter-spacing:-.055em;line-height:1.06;margin:0;max-width:790px}h1 i{font-style:normal;color:var(--orange)}h2{font-size:32px;line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px;margin:0 0 8px}.lead{color:var(--muted);font-size:18px;max-width:745px;margin:21px 0}.intro{color:var(--muted);max-width:700px;margin:0 0 24px}.search{display:flex;width:min(590px,100%);margin:26px 0 10px}.search input{min-width:0;flex:1;padding:15px;border:1px solid #bdc8bf;border-radius:8px 0 0 8px;font-size:15px}.search button,.button{border:0;background:var(--gold);color:#17332d;font-weight:bold;font-size:14px;padding:14px 18px;border-radius:7px;text-decoration:none}.search button{border-radius:0 8px 8px 0}.button{display:inline-block}.promises{display:flex;gap:19px;flex-wrap:wrap;margin-top:28px;font-size:12px;color:var(--muted)}.promises span:before{content:'✓';color:var(--orange);font-weight:bold;margin-right:6px}.workflow{padding:27px 29px;border:1px solid var(--line);background:#f1eadf;border-radius:13px}.workflow>p{margin-bottom:12px}.workflow div{display:flex;flex-wrap:wrap}.workflow span{font-size:14px;padding:5px 18px;border-right:1px solid #ccbfab}.workflow span:first-child{padding-left:0}section{margin-top:78px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category-grid a,.guide-grid a,.detail-grid article,.article-list a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--ink);text-decoration:none}.category-grid a{min-height:108px;display:flex;flex-direction:column}.category-grid b{font-size:17px}.category-grid small{font-size:12px;color:var(--muted);margin-top:5px}.category-grid em{font-style:normal;font-size:12px;font-weight:bold;color:#a46218;margin-top:auto}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.guide-grid a{min-height:196px;display:flex;flex-direction:column}.guide-grid p{font-size:14px;color:var(--muted);margin:0 0 auto}.guide-grid b{font-size:14px;margin-top:18px}.category-grid a:hover,.guide-grid a:hover,.article-list a:hover{border-color:#dd8743;transform:translateY(-2px)}.save{border-radius:17px;background:var(--dark);color:#fff;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:45px}.save .eyebrow{color:#f5c65b}.save h2{font-size:38px}.save p:not(.eyebrow){color:#d2ded7}.light{background:#f4c34d}.save ol{list-style:none;margin:0;padding:0}.save li{border-bottom:1px solid #ffffff2b;padding:10px 0;display:grid;gap:3px}.scope{border-bottom:1px solid var(--line);padding-bottom:46px}.scope>p:last-child{max-width:900px;color:var(--muted)}.pagehead{padding:57px 0 12px}.back{font-size:14px;color:var(--ink);text-decoration:none;display:inline-block;margin-bottom:34px}.meta{font-size:12px;color:var(--muted);margin-top:20px}.four-checks{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:34px 0}.four-checks div{border-top:2px solid var(--gold);padding:15px 0}.four-checks p{font-size:14px;color:var(--muted);margin:0}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.detail-grid article{padding:25px}.detail-grid small{font-size:30px;color:#d8aa49;font-weight:bold}.detail-grid article>.eyebrow{margin-top:16px;font-size:10px}.detail-grid article p{font-size:14px;color:var(--muted);margin:4px 0 13px}.detail-grid article>a{font-size:14px;font-weight:bold;color:#a46218;text-decoration:none}.article{max-width:840px;margin-top:48px}.article p{color:var(--muted)}.actions{padding:0;list-style:none;display:grid;gap:7px;margin:20px 0}.actions li{font-size:14px;padding-left:21px;position:relative}.actions li:before{content:'✓';position:absolute;left:0;color:var(--orange);font-weight:bold}.next{background:#f1eadf;padding:30px;border-radius:12px}.checklist,.faq{display:grid;gap:14px}.checklist article,.faq article{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:23px 0;border-bottom:1px solid var(--line)}.checklist article>b,.faq article>b{font-size:25px;color:#d7a63f}.checklist p,.faq p{color:var(--muted);margin:0}.article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.article-list a{min-height:210px;display:flex;flex-direction:column}.article-list p:not(.eyebrow){color:var(--muted);margin:0 0 auto}.article-list b{margin-top:17px;font-size:14px}footer{margin-top:80px;padding:42px 0 52px;background:#fffdf9;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.small{font-size:23px}.footlinks{margin-top:16px}.footlinks span{display:inline-block;color:var(--ink);font-weight:bold;width:85px}.footlinks a{margin-right:15px;color:var(--ink);text-decoration:none}.notice{margin-top:27px;max-width:650px;font-size:12px}@media(max-width:850px){.top{gap:15px}.category-grid,.guide-grid{grid-template-columns:repeat(2,1fr)}.save{grid-template-columns:1fr}.four-checks{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.wrap{width:min(100% - 28px,1060px)}.top{height:60px}.brand{font-size:23px}nav{gap:13px}.language{font-size:0}.language select{font-size:12px}.hero{padding:52px 0}.category-grid,.guide-grid,.detail-grid,.article-list{grid-template-columns:1fr}.workflow span{width:50%;padding:5px 0;border:0}.save{padding:28px}.save h2{font-size:32px}.four-checks{grid-template-columns:1fr}.footlinks span{display:block;margin-bottom:6px}}</style><body>${header(lang, path)}${localizedPage}</body></html>`,
-      { headers: { "content-type": "text/html;charset=UTF-8" } },
+      `<!doctype html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(localized(meta.description))}">${noindex ? '<meta name="robots" content="noindex,follow">' : alternateLinks(path, lang)}<link rel="icon" type="image/svg+xml" href="/assets/lolobuy-official.svg"><link rel="stylesheet" href="/assets/storefront.css"><script type="module" src="/assets/storefront.mjs"></script>${structuredData(path, lang)}<style>:root{--ink:#123b34;--muted:#587069;--paper:#faf7f0;--line:#ddd3c4;--orange:#ef6332;--gold:#e4b140;--dark:#173e36}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}.wrap{width:min(1060px,calc(100% - 44px));margin:auto}header{background:#fffdf9;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top{height:73px;display:flex;align-items:center;gap:25px}.brand{font-size:28px;font-weight:900;text-decoration:none;letter-spacing:-1.7px;color:var(--orange);white-space:nowrap}.brand span{color:#f4a617}nav{display:flex;gap:17px;overflow:auto;flex:1}nav a{padding:25px 0;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}nav a:hover,nav a.active{border-color:var(--orange)}.language{font-size:12px;white-space:nowrap;color:var(--muted)}select{padding:7px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink)}.hero{padding:80px 0 64px}.eyebrow{margin:0 0 13px;color:#a46218;text-transform:uppercase;font-size:12px;letter-spacing:.1em;font-weight:bold}h1{font-size:clamp(39px,5vw,63px);letter-spacing:-.055em;line-height:1.06;margin:0;max-width:790px}h1 i{font-style:normal;color:var(--orange)}h2{font-size:32px;line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:19px;margin:0 0 8px}.lead{color:var(--muted);font-size:18px;max-width:745px;margin:21px 0}.intro{color:var(--muted);max-width:700px;margin:0 0 24px}.search{display:flex;width:min(590px,100%);margin:26px 0 10px}.search input{min-width:0;flex:1;padding:15px;border:1px solid #bdc8bf;border-radius:8px 0 0 8px;font-size:15px}.search button,.button{border:0;background:var(--gold);color:#17332d;font-weight:bold;font-size:14px;padding:14px 18px;border-radius:7px;text-decoration:none}.search button{border-radius:0 8px 8px 0}.button{display:inline-block}.promises{display:flex;gap:19px;flex-wrap:wrap;margin-top:28px;font-size:12px;color:var(--muted)}.promises span:before{content:'✓';color:var(--orange);font-weight:bold;margin-right:6px}.workflow{padding:27px 29px;border:1px solid var(--line);background:#f1eadf;border-radius:13px}.workflow>p{margin-bottom:12px}.workflow div{display:flex;flex-wrap:wrap}.workflow span{font-size:14px;padding:5px 18px;border-right:1px solid #ccbfab}.workflow span:first-child{padding-left:0}section{margin-top:78px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category-grid a,.guide-grid a,.detail-grid article,.article-list a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--ink);text-decoration:none}.category-grid a{min-height:108px;display:flex;flex-direction:column}.category-grid b{font-size:17px}.category-grid small{font-size:12px;color:var(--muted);margin-top:5px}.category-grid em{font-style:normal;font-size:12px;font-weight:bold;color:#a46218;margin-top:auto}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.guide-grid a{min-height:196px;display:flex;flex-direction:column}.guide-grid p{font-size:14px;color:var(--muted);margin:0 0 auto}.guide-grid b{font-size:14px;margin-top:18px}.category-grid a:hover,.guide-grid a:hover,.article-list a:hover{border-color:#dd8743;transform:translateY(-2px)}.save{border-radius:17px;background:var(--dark);color:#fff;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:45px}.save .eyebrow{color:#f5c65b}.save h2{font-size:38px}.save p:not(.eyebrow){color:#d2ded7}.light{background:#f4c34d}.save ol{list-style:none;margin:0;padding:0}.save li{border-bottom:1px solid #ffffff2b;padding:10px 0;display:grid;gap:3px}.scope{border-bottom:1px solid var(--line);padding-bottom:46px}.scope>p:last-child{max-width:900px;color:var(--muted)}.pagehead{padding:57px 0 12px}.back{font-size:14px;color:var(--ink);text-decoration:none;display:inline-block;margin-bottom:34px}.meta{font-size:12px;color:var(--muted);margin-top:20px}.four-checks{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:34px 0}.four-checks div{border-top:2px solid var(--gold);padding:15px 0}.four-checks p{font-size:14px;color:var(--muted);margin:0}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.detail-grid article{padding:25px}.detail-grid small{font-size:30px;color:#d8aa49;font-weight:bold}.detail-grid article>.eyebrow{margin-top:16px;font-size:10px}.detail-grid article p{font-size:14px;color:var(--muted);margin:4px 0 13px}.detail-grid article>a{font-size:14px;font-weight:bold;color:#a46218;text-decoration:none}.article{max-width:840px;margin-top:48px}.article p{color:var(--muted)}.actions{padding:0;list-style:none;display:grid;gap:7px;margin:20px 0}.actions li{font-size:14px;padding-left:21px;position:relative}.actions li:before{content:'✓';position:absolute;left:0;color:var(--orange);font-weight:bold}.next{background:#f1eadf;padding:30px;border-radius:12px}.checklist,.faq{display:grid;gap:14px}.checklist article,.faq article{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:23px 0;border-bottom:1px solid var(--line)}.checklist article>b,.faq article>b{font-size:25px;color:#d7a63f}.checklist p,.faq p{color:var(--muted);margin:0}.article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.article-list a{min-height:210px;display:flex;flex-direction:column}.article-list p:not(.eyebrow){color:var(--muted);margin:0 0 auto}.article-list b{margin-top:17px;font-size:14px}footer{margin-top:80px;padding:42px 0 52px;background:#fffdf9;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.small{font-size:23px}.footlinks{margin-top:16px}.footlinks span{display:inline-block;color:var(--ink);font-weight:bold;width:85px}.footlinks a{margin-right:15px;color:var(--ink);text-decoration:none}.notice{margin-top:27px;max-width:650px;font-size:12px}@media(max-width:850px){.top{gap:15px}.category-grid,.guide-grid{grid-template-columns:repeat(2,1fr)}.save{grid-template-columns:1fr}.four-checks{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.wrap{width:min(100% - 28px,1060px)}.top{height:60px}.brand{font-size:23px}nav{gap:13px}.language{font-size:0}.language select{font-size:12px}.hero{padding:52px 0}.category-grid,.guide-grid,.detail-grid,.article-list{grid-template-columns:1fr}.workflow span{width:50%;padding:5px 0;border:0}.save{padding:28px}.save h2{font-size:32px}.four-checks{grid-template-columns:1fr}.footlinks span{display:block;margin-bottom:6px}}</style><body>${header(lang, url, path)}${localizedPage}</body></html>`,
+      { status: storefront?.status ?? 200, headers: { "content-type": "text/html;charset=UTF-8" } },
     );
   },
 };

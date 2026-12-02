@@ -1,0 +1,18 @@
+const source = 'https://findspreadsheet.com';
+
+export const productIdPattern = /^\d{6,16}$/;
+export const registerUrl = 'https://www.lolobuy.com/index?inviteCode=199df';
+export const localePath = (path, lang) => `${path}?lang=${lang}`;
+export const productPath = (id, lang) => localePath(`/product/${id}`, lang);
+export const listingUrl = id => `https://weidian.com/item.html?itemID=${id}`;
+export const purchaseUrl = id => `https://www.lolobuy.com/productDetail/1783404849631986?url=${encodeURIComponent(listingUrl(id))}`;
+export const categoryOf = row => row[3].split('/')[1];
+export function imageUrl(path) {
+  return typeof path === 'string' && path.startsWith('/uploads/') ? source + path : '';
+}
+export function formatPrice(price, currency, lang, rates) {
+  const rate = currency === 'USD' ? 1 : rates[currency];
+  if (!Number.isFinite(price) || price <= 0 || !rate || !rates.CNY) return '';
+  return new Intl.NumberFormat(lang, { style: 'currency', currency, currencyDisplay: 'code' })
+    .format(price * rate / rates.CNY);
+}

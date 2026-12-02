@@ -1,0 +1,179 @@
+import { currencies, labels } from './catalog-language.mjs';
+import { productPath, imageUrl, formatPrice } from './catalog-shared.mjs';
+
+const lang = document.documentElement.lang;
+const t = labels(lang);
+const currencyKey = 'lolobuyspreadsheet-currency';
+let stored;
+try { stored = localStorage.getItem(currencyKey); } catch {}
+let activeCurrency = currencies.includes(stored) ? stored : 'USD';
+let ratesPromise;
+
+function rates() {
+  ratesPromise ??= fetch('/data/usd-rates.json').then(response => {
+    if (!response.ok) throw new Error('Exchange rates unavailable');
+    return response.json();
+  }).then(snapshot => snapshot.rates).catch(error => {
+    ratesPromise = undefined;
+    throw error;
+  });
+  return ratesPromise;
+}
+
+const requestedCurrency = document.querySelector('[data-currency-label]');
+async function updatePrices() {
+  const prices = document.querySelectorAll('[data-cny]');
+  if (!prices.length) return;
+  try {
+    const snapshot = await rates();
+    for (const price of prices) {
+      price.textContent = formatPrice(Number(price.dataset.cny), activeCurrency, lang, snapshot) || t.priceUnavailable;
+    }
+  } catch {
+    if (activeCurrency !== 'USD') requestedCurrency.textContent = 'USD';
+  }
+}
+
+function chooseCurrency(code) {
+  activeCurrency = code;
+  requestedCurrency.textContent = code;
+  for (const option of document.querySelectorAll('[data-currency]')) {
+    option.setAttribute('aria-pressed', String(option.dataset.currency === code));
+  }
+  try { localStorage.setItem(currencyKey, code); } catch {}
+  updatePrices();
+}
+
+for (const option of document.querySelectorAll('[data-currency]')) {
+  option.addEventListener('click', () => {
+    chooseCurrency(option.dataset.currency);
+    const menu = option.closest('details');
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+}
+if (activeCurrency !== 'USD') chooseCurrency(activeCurrency);
+
+const menus = [...document.querySelectorAll('.shop-setting')];
+for (const menu of menus) {
+  menu.addEventListener('toggle', () => {
+    if (menu.open) for (const other of menus) if (other !== menu) other.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+}
+document.addEventListener('click', event => {
+  for (const menu of menus) if (!menu.contains(event.target)) menu.open = false;
+});
+
+const gallery = document.querySelector('[data-shop-gallery]');
+if (gallery) {
+  const main = gallery.querySelector('.shop-photo');
+  const thumbnails = [...gallery.querySelectorAll('[data-gallery]')];
+  let active = 0;
+  function show(position) {
+    active = (position + thumbnails.length) % thumbnails.length;
+    main.href = thumbnails[active].href;
+    main.querySelector('img').src = main.href;
+    thumbnails.forEach((thumb, index) => {
+      if (index === active) thumb.setAttribute('aria-current', 'true');
+      else thumb.removeAttribute('aria-current');
+    });
+    thumbnails[active].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  gallery.addEventListener('click', event => {
+    const thumb = event.target.closest('[data-gallery]');
+    const step = event.target.closest('[data-step]');
+    if (thumb && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      show(Number(thumb.dataset.gallery));
+    } else if (step) {
+      show(active + Number(step.dataset.step));
+    }
+  });
+}
+
+function imageCard(row) {
+  const card = document.createElement('a');
+  card.className = 'shop-card';
+  card.href = productPath(row[1], lang);
+  const photoUrl = imageUrl(row[4]);
+  if (photoUrl) {
+    const photo = document.createElement('img');
+    photo.src = photoUrl;
+    photo.alt = '';
+    photo.width = photo.height = 240;
+    photo.loading = 'lazy';
+    card.append(photo);
+  }
+  const title = document.createElement('span');
+  title.className = 'shop-card-title';
+  title.textContent = row[2];
+  const price = document.createElement('span');
+  price.className = 'shop-price';
+  price.dataset.cny = row[5];
+  card.append(title, price);
+  return card;
+}
+
+const imageSearch = document.querySelector('[data-image-search]');
+if (imageSearch) {
+  const drop = imageSearch.querySelector('.shop-upload');
+  const input = drop.querySelector('input');
+  const preview = drop.querySelector('img');
+  const status = imageSearch.querySelector('[role="status"]');
+  const results = imageSearch.querySelector('.shop-grid');
+  const clear = imageSearch.querySelector('[data-clear]');
+  let currentBlob;
+  let generation = 0;
+
+  function reset() {
+    generation++;
+    if (currentBlob) URL.revokeObjectURL(currentBlob);
+    currentBlob = undefined;
+    preview.hidden = true;
+    preview.removeAttribute('src');
+    input.value = '';
+    clear.hidden = true;
+    status.textContent = '';
+    results.replaceChildren();
+  }
+
+  async function match(file) {
+    if (!file) return;
+    reset();
+    if (file.size > 15_000_000 || (file.type && !file.type.startsWith('image/'))) {
+      status.textContent = t.error;
+      return;
+    }
+    const request = generation;
+    currentBlob = URL.createObjectURL(file);
+    preview.src = currentBlob;
+    clear.hidden = false;
+    status.textContent = t.loading;
+    try {
+      await preview.decode();
+      if (request !== generation) return;
+      preview.hidden = false;
+      const { searchImage } = await import('./image-match.v3.mjs');
+      const matches = await searchImage(preview);
+      if (request !== generation) return;
+      status.textContent = matches.length ? '' : t.empty;
+      results.replaceChildren(...matches.map(imageCard));
+      updatePrices();
+    } catch {
+      if (request === generation) status.textContent = t.error;
+    }
+  }
+  clear.addEventListener('click', reset);
+  input.addEventListener('change', () => match(input.files[0]));
+  drop.addEventListener('dragover', event => event.preventDefault());
+  drop.addEventListener('drop', event => {
+    event.preventDefault();
+    match(event.dataTransfer.files[0]);
+  });
+}

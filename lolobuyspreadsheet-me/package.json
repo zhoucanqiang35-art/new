@@ -1,8 +1,12 @@
 {
   "name": "lolobuy-spreadsheet-inspection",
   "private": true,
-  "version": "1.0.1",
+  "type": "module",
+  "version": "1.1.0",
   "scripts": {
-    "build": "mkdir -p dist && cp index.html dist/index.html && cp server.js dist/site.js && cp worker.js dist/_worker.js"
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }
