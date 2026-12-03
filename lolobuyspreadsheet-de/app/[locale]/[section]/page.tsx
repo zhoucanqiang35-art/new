@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { faqCopy, faqIntro, faqTitle } from "../../components/FaqTopics";
 import SectionPage from "../../components/SectionPage";
 import { isLocale, isSection, localeCodes, localeText, localizedPath, sectionKeys } from "../../data/locales";
+import { shoppingCopy, shoppingIntro, shoppingTitle } from "../../data/shopping-guide-copy";
 import { uiCopy } from "../../data/ui-copy";
 
 export function generateStaticParams() {
@@ -12,10 +14,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, section } = await params;
   if (!isLocale(locale) || locale === "en" || !isSection(section)) return {};
   const index = sectionKeys.indexOf(section);
-  const title = section === "faq" ? localeText[locale].faq : localeText[locale].nav[index];
+  const title = section === "faq" ? faqCopy(locale, faqTitle) : section === "guides" ? shoppingCopy(locale, shoppingTitle) : localeText[locale].nav[index];
   return {
     title: `${title} | LoloBuy Spreadsheet`,
-    description: uiCopy(locale).leads[section],
+    description: section === "guides" ? shoppingCopy(locale, shoppingIntro) : section === "faq" ? faqCopy(locale, faqIntro) : uiCopy(locale).leads[section],
     alternates: {
       canonical: localizedPath(locale, section),
       languages: Object.fromEntries(localeCodes.map(code => [code, localizedPath(code, section)])),

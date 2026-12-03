@@ -33,7 +33,21 @@ hu: 'Kezdőlap|Kategóriák|Termékrészletek|Hogyan működik|Szállítás|Elle
 el: 'Αρχική|Κατηγορίες|Λεπτομέρειες προϊόντος|Πώς λειτουργεί|Αποστολή|Λίστα ελέγχου|Συχνές ερωτήσεις|Άρθρα SEO|Αναζήτηση με εικόνα|Νόμισμα|Εγγραφή στο LoloBuy|Αναζήτηση|Δοκιμάστε αθλητικά παπούτσια, φούτερ ή κωδικό Weidian|Αποτελέσματα αναζήτησης|Επιλέξτε εικόνα|Σύρετε εδώ μια φωτογραφία ή κάντε κλικ για επιλογή.|Φόρτωση…|Δεν βρέθηκαν προϊόντα.|Αποτυχία φόρτωσης. Δοκιμάστε ξανά.|Κωδικός προϊόντος|Αγορά στο LoloBuy|Αντιγραφή συνδέσμου προϊόντος|Ο σύνδεσμος αντιγράφηκε|Στυλ|Μέγεθος|Φωτογραφίες ελέγχου αποθήκης|Φωτογραφίες αγγελίας|Άλλες πλατφόρμες αγοράς|Προηγούμενο|Επόμενο|Δείτε τα προϊόντα|Παρόμοια προϊόντα|Δεν υπάρχουν φωτογραφίες ελέγχου αποθήκης.|Κλείσιμο|Μη διαθέσιμη τιμή|Αρχική αγγελία|Εκκαθάριση',
 };
 
+const sampleLabels = {
+  en: 'Try a sample photo', de: 'Beispielfoto ausprobieren',
+  fr: 'Essayer une photo d’exemple', es: 'Probar con una foto de ejemplo',
+  it: 'Prova una foto di esempio', pt: 'Experimentar uma foto de exemplo',
+  nl: 'Probeer een voorbeeldfoto', pl: 'Wypróbuj przykładowe zdjęcie',
+  zh: '用示例图片搜索', ja: 'サンプル画像で検索',
+  ko: '예시 사진으로 검색', ar: 'جرّب صورة نموذجية',
+  ru: 'Попробовать фото-пример', tr: 'Örnek bir fotoğrafı dene',
+  sv: 'Prova ett exempelfoto', da: 'Prøv et eksempelbillede',
+  no: 'Prøv et eksempelbilde', fi: 'Kokeile esimerkkikuvaa',
+  cs: 'Vyzkoušet ukázkovou fotku', ro: 'Încearcă o fotografie exemplu',
+  hu: 'Próbálj ki egy mintaképet', el: 'Δοκιμάστε μια ενδεικτική φωτογραφία',
+};
+
 export function labels(language) {
   const row = strings[language].split('|');
-  return Object.fromEntries(fields.map((key, index) => [key, row[index]]));
+  return { ...Object.fromEntries(fields.map((key, index) => [key, row[index]])), sample: sampleLabels[language] };
 }

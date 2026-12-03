@@ -1,1 +1,97 @@
-[{"id":"usfans","name":"USFans","template":"https://usfans.com/product/3/{id}"},{"id":"superbuy","name":"Superbuy","template":"https://www.superbuy.com/en/page/buy/?url={url}"},{"id":"kakobuy","name":"KakoBuy","template":"https://kakobuy.com/item/details?url={url}"},{"id":"oopbuy","name":"Oopbuy","template":"https://oopbuy.com/product/weidian/{id}"},{"id":"litbuy","name":"Litbuy","template":"https://litbuy.com/product/weidian/{id}"},{"id":"hipobuy","name":"HipoBuy","template":"https://hipobuy.com/product/weidian/{id}"},{"id":"lovegobuy","name":"LoveGoBuy","template":"https://www.lovegobuy.com/product?id={id}&shop_type=weidian"},{"id":"sugargoo","name":"Sugargoo","template":"https://www.sugargoo.com/#/home/productDetail?productLink={url}"},{"id":"joyagoo","name":"Joyagoo","template":"https://joyagoo.com/product?id={id}&platform=WEIDIAN&productUrl=&productPwd="},{"id":"loongbuy","name":"LoongBuy","template":"https://loongbuy.com/product-details?url={url}"},{"id":"ootdbuy","name":"OOTDBuy","template":"https://ootdbuy.com/goods/details?id={id}&channel=weidian"},{"id":"orientdig","name":"OrientDig","template":"https://orientdig.com/product/?shop_type=weidian&id={id}"},{"id":"eastmallbuy","name":"EastMallBuy","template":"https://www.eastmallbuy.com/web/#/item/index?tp=micro&tid={id}&searchlang=en"},{"id":"fansbuy","name":"FansBuy","template":"https://fansbuy.com/item-micro-{id}.html?url={url}"},{"id":"acbuy","name":"ACBuy","template":"https://www.acbuy.com/product?url={url}&id={id}&source=WD"},{"id":"cssbuy","name":"CSSBuy","template":"https://www.cssbuy.com/shop/goodsDetail?type=micro&id={id}"},{"id":"itaobuy","name":"iTaoBuy","template":"https://www.itaobuy.com/product-detail?url={url}"},{"id":"zentbuy","name":"ZentBuy","template":"https://zentbuy.com/product/2/{id}"},{"id":"ninjabuy","name":"NinjaBuy","template":"https://www.ninjabuy.com/search?q={url}"},{"id":"pikobuy","name":"PikoBuy","template":"https://www.pikobuy.com/product/detail?productUrl={url}"}]
+[
+  {
+    "id": "usfans",
+    "name": "USFans",
+    "template": "https://usfans.com/product/3/{id}"
+  },
+  {
+    "id": "ponybuy",
+    "name": "PonyBuy",
+    "template": "https://www.ponybuy.com/en-gb/goods?product_id={id}&platform=weidian"
+  },
+  {
+    "id": "kakobuy",
+    "name": "KakoBuy",
+    "template": "https://kakobuy.com/item/details?url={url}"
+  },
+  {
+    "id": "oopbuy",
+    "name": "Oopbuy",
+    "template": "https://oopbuy.com/product/weidian/{id}"
+  },
+  {
+    "id": "litbuy",
+    "name": "Litbuy",
+    "template": "https://litbuy.com/product/weidian/{id}"
+  },
+  {
+    "id": "hipobuy",
+    "name": "HipoBuy",
+    "template": "https://hipobuy.com/product/weidian/{id}"
+  },
+  {
+    "id": "cnshopper",
+    "name": "CNShopper",
+    "template": "https://www.cnshopper.com/product/weidian/{id}"
+  },
+  {
+    "id": "sugargoo",
+    "name": "Sugargoo",
+    "template": "https://www.sugargoo.com/#/home/productDetail?productLink={url}"
+  },
+  {
+    "id": "gtbuy",
+    "name": "GTBuy",
+    "template": "https://gtbuy.com/goods/details?id={id}&channel=WEIDIAN"
+  },
+  {
+    "id": "buycn",
+    "name": "BUYCN",
+    "template": "https://buycn.com/item?url={url}"
+  },
+  {
+    "id": "ootdbuy",
+    "name": "OOTDBuy",
+    "template": "https://ootdbuy.com/goods/details?id={id}&channel=weidian"
+  },
+  {
+    "id": "orientdig",
+    "name": "OrientDig",
+    "template": "https://orientdig.com/product/?shop_type=weidian&id={id}"
+  },
+  {
+    "id": "eastmallbuy",
+    "name": "EastMallBuy",
+    "template": "https://www.eastmallbuy.com/web/#/item/index?tp=micro&tid={id}&searchlang=en"
+  },
+  {
+    "id": "fansbuy",
+    "name": "FansBuy",
+    "template": "https://fansbuy.com/item-micro-{id}.html?url={url}"
+  },
+  {
+    "id": "fishgoo",
+    "name": "Fishgoo",
+    "template": "https://fishgoo.com/#/product?productLink={url}"
+  },
+  {
+    "id": "itaobuy",
+    "name": "iTaoBuy",
+    "template": "https://www.itaobuy.com/product-detail?url={url}"
+  },
+  {
+    "id": "zentbuy",
+    "name": "ZentBuy",
+    "template": "https://zentbuy.com/product/2/{id}"
+  },
+  {
+    "id": "ninjabuy",
+    "name": "NinjaBuy",
+    "template": "https://www.ninjabuy.com/search?q={url}"
+  },
+  {
+    "id": "wheebuy",
+    "name": "WheeBuy",
+    "template": "https://wheebuy.com/product/weidian/{id}"
+  }
+]

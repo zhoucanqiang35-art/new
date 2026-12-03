@@ -1,52 +1,51 @@
-import { catalogPath, categoryPath, storefrontLabels, storefrontLanguage } from "../data/storefront";
+import homeProducts from "../data/home-products.json";
+import exchangeRates from "../../public/data/usd-rates.json";
+import { formatPrice, homePhoto } from "../../public/storefront/catalog-shared.mjs";
 import Link from "next/link";
 import { localeText, localizedPath, type Locale } from "../data/locales";
-import SiteHeader from "./SiteHeader";
+import { catalogPath, categoryPath, storefrontLabels, storefrontLanguage } from "../data/storefront";
+import { shoppingCopy, shoppingTitle } from "../data/shopping-guide-copy";
+import { shoppingSteps } from "../data/shopping-guide";
 import { uiCopy } from "../data/ui-copy";
 import { tr } from "../data/translate";
-import { faqs } from "../data/faq";
 import { guideData, guideOrder } from "../data/guides";
+import { markets, workflow } from "../data/section-overviews";
+import FaqTopics, { faqCopy, faqTitle } from "./FaqTopics";
+import SiteHeader from "./SiteHeader";
 
 const categories = [
-  ["Shoes", "Sneakers & footwear", "shoes", "01"],
-  ["Hoodies", "Sweaters & layers", "hoodies-sweaters", "02"],
-  ["T-Shirts", "Tees & basics", "t-shirts", "03"],
-  ["Jackets", "Outerwear", "jackets", "04"],
-  ["Pants", "Shorts & trousers", "pants-shorts", "05"],
-  ["Headwear", "Caps & hats", "headwear", "06"],
-  ["Accessories", "Bags & small goods", "accessories", "07"],
-  ["Jerseys", "Football & sport", "jersey", "08"],
-  ["Electronics", "Devices & extras", "electronics", "09"],
-  ["All finds", "Browse the full index", "", "10"],
-];
-
-const englishSteps = [
-  ["01", "Find", "Use FindSpreadsheet to locate a product and keep the original product details visible."],
-  ["02", "Submit", "Review translated options, size, colour and price before payment."],
-  ["03", "Inspect", "Use warehouse QC images to check the item that was actually received."],
-  ["04", "Consolidate", "Confirm weight, packaging choices and the parcel address."],
-  ["05", "Ship", "Compare live routes and track the parcel through final delivery."],
-];
-
-const markets = [
-  ["Tier 1", "United States · United Kingdom · Canada · Australia", "English-first content and the strongest language fit."],
-  ["Tier 1", "Germany · Austria · Switzerland", "Full German entry point and German buyer guidance."],
-  ["Tier 2", "France · Italy · Spain · Portugal", "Dedicated language routes for major Western European audiences."],
-  ["Tier 2", "Nordics · Benelux · Central & Eastern Europe", "Local-language entry routes with shared evidence standards."],
+  ["Shoes", "shoes"],
+  ["Hoodies", "hoodies-sweaters"],
+  ["T-Shirts", "t-shirts"],
+  ["Jackets", "jackets"],
+  ["Pants", "pants-shorts"],
+  ["Headwear", "headwear"],
+  ["Accessories", "accessories"],
+  ["Jerseys", "jersey"],
+  ["Electronics", "electronics"],
+  ["All finds", ""],
 ];
 
 export default function SiteHome({ locale }: { locale: Locale }) {
   const t = localeText[locale];
   const ui = uiCopy(locale);
   const shop = storefrontLabels(locale);
-  const guideBase = localizedPath(locale, "guide");
-  const steps = englishSteps;
-  const faq = faqs.slice(0, 8);
-  return <main lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+  const guide = localizedPath(locale, "guides");
+  const faq = localizedPath(locale, "faq");
+  const guideTitle = shoppingCopy(locale, shoppingTitle);
+  const imageSearch = catalogPath(locale, "/image-search");
+  const { spotlight, products } = homeProducts;
+  const examplePath = catalogPath(locale, `/product/${spotlight.id}`);
+  const exampleTitle = shoppingCopy(locale, "View the example product");
+  const steps = shoppingSteps(locale).filter(step => step.featured);
+
+  return <main className="compact-home" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
     <SiteHeader locale={locale} />
 
     <section className="hero section-shell">
-      <div className="hero-copy"><p className="eyebrow">{tr(locale, "Independent page")} · 2026</p><h1>{t.title1}<br/><em>{t.title2}</em></h1><p className="hero-intro">{t.intro}</p>
+      <div className="hero-copy">
+        <h1>{t.title1}<br/><em>{t.title2}</em></h1>
+        <p className="hero-intro">{t.intro}</p>
         <form className="search-box" action="/search" method="get">
           <label htmlFor="product-search">{shop.catalog}</label>
           <div><input id="product-search" name="q" type="search" maxLength={300} placeholder={shop.hint} /><button type="submit">{shop.search}</button></div>
@@ -54,24 +53,96 @@ export default function SiteHome({ locale }: { locale: Locale }) {
         </form>
         <div className="hero-shop-actions">
           <a className="primary-cta" href={catalogPath(locale)}>{shop.catalog}</a>
-          <a className="primary-cta image-cta" href={catalogPath(locale, "/image-search")}>{shop.image}</a>
         </div>
       </div>
-      <aside className="evidence-card"><div className="card-topline"><span>{tr(locale, "Evidence rule")}</span><strong>{tr(locale, "Reviewed 18 Aug 2026")}</strong></div><h2>{tr(locale, "What public records confirm")}</h2><p>{tr(locale, "Public platform materials were reviewed for editorial accuracy. External source pages are intentionally not linked; routes, charges and delivery estimates must still be checked live before every parcel.")}</p><div className="source-records"><Link href={localizedPath(locale, "sources/platform-materials")}>{tr(locale, "Platform materials")} →</Link><Link href={localizedPath(locale, "sources/app-listing")}>{tr(locale, "App listing record")} →</Link></div><div className="evidence-stamp"><span>{tr(locale, "Outbound source link")}</span><strong>{tr(locale, "Not provided")}</strong></div></aside>
+      <div id="product-preview" className="home-product">
+        <a href={examplePath}>
+          <img src={homePhoto(spotlight.id)} alt="" width="600" height="600" fetchPriority="high" />
+          <div className="home-product-caption">
+            <p>{exampleTitle}</p>
+            <span>{spotlight.title}</span>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <section id="categories" className="section-shell block-section"><div className="section-heading"><div><p className="section-number">01 / {t.nav[0]}</p><h2>{t.nav[0]}</h2></div><p>{ui.leads.categories}</p></div><div className="category-grid">{categories.map(([name, desc, href, n]) => <a className="category-card" href={categoryPath(locale, href)} key={name}><span>{n}</span><div><h3>{tr(locale, name)}</h3><p>{tr(locale, desc)}</p></div><b>↗</b></a>)}</div></section>
+    <div className="section-shell home-library">
+      <section id="categories" className="home-categories home-section">
+        <header><h2><Link href={localizedPath(locale, "categories")}>{t.nav[0]}</Link></h2><a href={catalogPath(locale)}>{shop.catalog}</a></header>
+        <ul>{categories.map(([name, slug]) => <li key={name}><a href={categoryPath(locale, slug)}>{tr(locale, name)}</a></li>)}</ul>
+      </section>
 
-    <section id="workflow" className="workflow-wrap"><div className="section-shell block-section"><div className="section-heading light"><div><p className="section-number">02 / {t.nav[1]}</p><h2>{t.nav[1]}</h2></div><p>{ui.leads.workflow}</p></div><div className="steps">{steps.map(([n, title, text]) => <article key={n}><span>{n}</span><h3>{tr(locale, title)}</h3><p>{tr(locale, text)}</p></article>)}</div></div></section>
+      <section id="featured-products" className="home-section home-featured">
+        <header><h2>{shop.catalog}</h2><a href={catalogPath(locale)}>{tr(locale, "All finds")}</a></header>
+        <div className="home-product-grid">
+          {products.map(product => <a key={product.id} href={catalogPath(locale, `/product/${product.id}`)}>
+            <img src={homePhoto(product.id)} alt="" width="260" height="260" loading="lazy" />
+            <span className="home-product-name">{product.title}</span>
+            <span className="home-product-price" data-cny={product.priceCny} suppressHydrationWarning>{formatPrice(product.priceCny, "USD", storefrontLanguage(locale), exchangeRates.rates)}</span>
+          </a>)}
+        </div>
+      </section>
 
-    <section id="guides" className="section-shell block-section"><div className="section-heading"><div><p className="section-number">03 / {t.nav[2]}</p><h2>{t.nav[2]}</h2></div><p>{ui.leads.guides}</p></div><div className="guide-grid">{guideOrder.map((slug, i) => { const guide = guideData[slug]; return <Link href={`${guideBase}/${slug}`} className="guide-card" key={slug}><span className="guide-index">0{i + 1}</span><p>{tr(locale, guide.label)}</p><h3>{tr(locale, guide.title)}</h3><div>{tr(locale, guide.deck)}</div><b>{ui.readGuide} →</b></Link>; })}</div></section>
+      <section id="image-search" className="home-section home-image-search">
+        <div>
+          <header><h2>{shop.image}</h2></header>
+          <a className="home-image-action" href={imageSearch}>{shop.search}</a>
+        </div>
+        <a className="home-image-frame" href={imageSearch}><img src="/storefront/guide/find-by-image.webp" alt={shop.image} width="1078" height="545" loading="lazy" /></a>
+      </section>
 
-    <section id="markets" className="market-wrap"><div className="section-shell block-section"><div className="section-heading"><div><p className="section-number">04 / {t.nav[3]}</p><h2>{t.nav[3]}</h2></div><p>{ui.leads.markets}</p></div><div className="market-list">{markets.map(([tier, names, reason]) => <article key={names}><span>{tr(locale, tier)}</span><h3>{tr(locale, names)}</h3><p>{tr(locale, reason)}</p></article>)}</div><p className="market-note">{ui.leads.markets}</p></div></section>
+      <section id="guides" className="home-section">
+        <header><h2><Link href={guide}>{guideTitle}</Link></h2></header>
+        <div className="home-guide-preview">
+          {steps.map(step => <Link href={guide} key={step.title}>
+            <img src={`/storefront/guide/${step.screenshot}`} alt="" width={step.width} height={step.height} loading="lazy" />
+            <h3>{shoppingCopy(locale, step.title)}</h3>
+          </Link>)}
+        </div>
+        <details className="home-article-index">
+          <summary>{t.nav[2]} <small>{guideOrder.length}</small></summary>
+          <ul>{guideOrder.map(slug => <li key={slug}><Link href={localizedPath(locale, `guide/${slug}`)}>{tr(locale, guideData[slug].title)}</Link></li>)}</ul>
+        </details>
+      </section>
 
-    <section id="faq" className="section-shell block-section faq-section"><div className="section-heading"><div><p className="section-number">05 / FAQ</p><h2>{t.faq}</h2></div><p>{t.faqLead}</p></div><div className="faq-list">{faq.map(([question, answer], i) => <details key={question} open={i === 0}><summary><span>{String(i + 1).padStart(2, "0")}</span>{tr(locale, question)}<b>+</b></summary><p>{tr(locale, answer)}</p></details>)}</div></section>
+      <section id="workflow" className="home-section">
+        <header><h2><Link href={localizedPath(locale, "workflow")}>{t.nav[1]}</Link></h2></header>
+        <ol className="home-workflow">
+          {workflow.map(([number, heading, text]) => <li key={number}>
+            <span aria-hidden="true">{number}</span><h3>{tr(locale, heading)}</h3><p>{tr(locale, text)}</p>
+          </li>)}
+        </ol>
+      </section>
 
-    <section id="sources" className="section-shell block-section source-section"><div className="section-heading"><div><p className="section-number">06 / {t.nav[5]}</p><h2>{t.nav[5]}</h2></div><p>{ui.leads.sources}</p></div><div className="source-grid"><article><span>01</span><h3>{tr(locale, "Platform materials")}</h3><p>{ui.leads.sources}</p><Link href={localizedPath(locale, "sources/platform-materials")}>{ui.reviewRecord} →</Link></article><article><span>02</span><h3>{tr(locale, "App listing record")}</h3><p>{ui.leads.sources}</p><Link href={localizedPath(locale, "sources/app-listing")}>{ui.reviewRecord} →</Link></article><article><span>03</span><h3>{tr(locale, "FindSpreadsheet index")}</h3><p>{t.intro}</p><a href="https://findspreadsheet.com/" target="_blank" rel="noreferrer">{ui.openDatabase} ↗</a></article></div></section>
+      <section id="faq" className="home-section home-faq">
+        <header><h2><Link href={faq}>{faqCopy(locale, faqTitle)}</Link></h2></header>
+        <FaqTopics locale={locale} home />
+      </section>
 
-    <footer><div className="section-shell footer-inner"><div><img className="footer-logo" src="/LolobuyLogo.svg" alt="LoloBuy" /></div><p>{ui.footer}</p><div><Link href={localizedPath(locale, "faq")}>FAQ</Link><a href="https://findspreadsheet.com/" target="_blank" rel="noreferrer">FindSpreadsheet ↗</a></div></div></footer>
+      <div className="home-reference-grid">
+        <section id="markets" className="home-section">
+          <header><h2><Link href={localizedPath(locale, "markets")}>{t.nav[3]}</Link></h2></header>
+          <ul className="home-resource-list">{markets.map(([, heading]) => <li key={heading}>{tr(locale, heading)}</li>)}</ul>
+        </section>
+        <section id="sources" className="home-section">
+          <header><h2><Link href={localizedPath(locale, "sources")}>{t.nav[5]}</Link></h2></header>
+          <ul className="home-resource-list">
+            <li><Link href={localizedPath(locale, "sources/platform-materials")}>{tr(locale, "Platform materials")}</Link></li>
+            <li><Link href={localizedPath(locale, "sources/app-listing")}>{tr(locale, "App listing record")}</Link></li>
+            <li><a href="https://findspreadsheet.com/" target="_blank" rel="noopener">{tr(locale, "FindSpreadsheet index")}</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <footer><div className="section-shell footer-inner">
+      <div><img className="footer-logo" src="/LolobuyLogo.svg" alt="LoloBuy" /></div>
+      <p>{ui.footer}</p>
+      <div className="home-footer-links">
+        <Link href={localizedPath(locale, "workflow")}>{t.nav[1]}</Link>
+        <Link href={localizedPath(locale, "markets")}>{t.nav[3]}</Link>
+        <Link href={localizedPath(locale, "sources")}>{t.nav[5]}</Link>
+      </div>
+    </div></footer>
   </main>;
 }

@@ -2,6 +2,10 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 import { isStorefrontPath, storefrontResponse } from "./storefront";
+import { productOptionsResponse, productQcResponse } from "./catalog.mjs";
+import { faqLocalization } from "../app/data/faq-localization";
+import { storefrontLanguage, storefrontLocales } from "../app/data/storefront";
+import { isLocale } from "../app/data/locales";
 
 interface Env {
   ASSETS: Fetcher;
@@ -31,6 +35,16 @@ const worker = {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/$/, "") || "/";
 
+    if (request.method === "GET" && path.startsWith("/api/product-options/")) {
+      const requested = url.searchParams.get("lang") ?? "en";
+      const lang = isLocale(requested) ? storefrontLanguage(requested) : "en";
+      return productOptionsResponse(url, path.slice("/api/product-options/".length), lang, env);
+    }
+
+    if (request.method === "GET" && path.startsWith("/api/product-qc/")) {
+      return productQcResponse(url, path.slice("/api/product-qc/".length), env);
+    }
+
     if (isStorefrontPath(path) && (request.method === "GET" || request.method === "HEAD")) {
       if (path !== url.pathname) {
         url.pathname = path;
@@ -52,6 +66,22 @@ const worker = {
       }, allowedWidths);
     }
 
+    const faqPath = path.match(/^\/([a-z]{2}(?:-[a-z]{2})?)(?:\/faq)?$/);
+    const locale = faqPath?.[1] ?? "";
+    if (isLocale(locale)) {
+      const language = storefrontLanguage(locale);
+      if (language !== "en" && storefrontLocales.includes(language)) {
+        try {
+          const response = await env.ASSETS.fetch(new Request(new URL(`/data/faq/${language}.json`, url)));
+          if (response.ok) {
+            const copy = await response.json<Record<string, string>>();
+            return faqLocalization.run(copy, () => handler.fetch(request, env, ctx));
+          }
+        } catch (error) {
+          console.warn("FAQ translations unavailable", language, error);
+        }
+      }
+    }
     return handler.fetch(request, env, ctx);
   },
 };

@@ -1,0 +1,44 @@
+.compact-home footer { padding: 22px 0; }
+.compact-home .home-footer-links { flex-wrap: wrap; gap: 5px 14px; }
+.compact-home .footer-inner p, .compact-home .footer-inner a { font-size: 12px; }
+.shopping-guide-hero { padding-block: clamp(24px, 4vw, 55px) 20px; border-bottom-color: var(--line); }
+.shopping-guide-hero h1 { font-size: clamp(34px, 6vw, 70px); letter-spacing: -.05em; margin: 0 0 10px; }
+.shopping-guide-hero > p:last-child { margin: 0; font: 16px/1.5 Arial, sans-serif; }
+.illustrated-guide { padding-block: 16px 22px; }
+.official-guide-link { display: inline-block; margin-bottom: 15px; }
+.illustrated-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.illustrated-step { display: flex; flex-direction: column; min-width: 0; padding: clamp(13px, 2vw, 22px); background: white; border: 1px solid var(--line); border-radius: 9px; }
+.step-heading { display: flex; align-items: baseline; gap: 9px; }
+.step-heading span { color: var(--accent); background: #fff0de; border-radius: 4px; text-align: center; flex: 0 0 27px; min-height: 27px; line-height: 27px; font-size: 14px; font-weight: 700; }
+.step-heading h2 { font-size: clamp(18px, 2vw, 23px); line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.illustrated-step > p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 8px 0 12px; }
+.illustrated-step figure { margin: auto 0 0; min-width: 0; }
+.illustrated-step figure a { position: relative; display: block; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+.illustrated-step figure img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.illustrated-step figcaption { color: var(--muted); margin-top: 6px; font-size: 12px; line-height: 1.4; }
+.guide-photo-arrow {
+  position: absolute;
+  left: var(--mark-x);
+  top: var(--mark-y);
+  transform: translate(-50%, -95%);
+  display: grid;
+  place-items: center;
+  width: clamp(19px, 3vw, 29px);
+  height: clamp(19px, 3vw, 29px);
+  border-radius: 50%;
+  border: 1px solid #fff;
+  background: var(--accent);
+  color: white;
+  font-size: clamp(13px, 2vw, 20px);
+  line-height: 1;
+  pointer-events: none;
+}
+.step-action { align-self: flex-start; margin-top: 9px; }
+.guide-library { margin-block: 0 26px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; }
+.guide-library > summary { color: var(--accent); font-size: 15px; font-weight: 700; cursor: pointer; }
+.guide-library .guide-grid { margin-block-start: 12px; }
+@media (max-width: 720px) {
+  .compact-home footer { padding-block: 13px; }
+  .illustrated-steps { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .shopping-guide-hero > p:last-child { font-size: 14px; }
+}

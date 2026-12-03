@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./shopping-guide.css";
+import "./home-faq.css";
+import "./home-layout.css";
 import { localeCodes, localePath } from "./data/locales";
 
 export const metadata: Metadata = {

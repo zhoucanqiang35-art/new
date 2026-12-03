@@ -1,58 +1,46 @@
-export const faqs = [
-  [
-    "Is this the official LoloBuy website?",
-    "No. This is an independent buyer-information and product-discovery website. It is not operated by, endorsed by or affiliated with LoloBuy. LoloBuy is discussed only as the subject of the research. Product and category links on this site lead to FindSpreadsheet, while account access, payment and support should always be handled through the official platform environment you independently verify."
-  ],
-  [
-    "What LoloBuy functions are confirmed by public official material?",
-    "The LoloBuy website publicly refers to comprehensive quality inspection, inspection feedback and global shipping. Its official mobile-app listings describe a cross-border shopping platform with shopping guidance, product discovery and purchasing, payment support, multilingual or multi-currency support, and international shipping. These statements confirm broad service categories; they do not guarantee a specific seller, product result, route, price, delivery date or customs outcome."
-  ],
-  [
-    "How should I start a LoloBuy order found through a spreadsheet?",
-    "Treat the spreadsheet as a discovery layer, not proof of stock or quality. Save the original product URL, selected colour, size, quantity, displayed price and seller notes before submitting anything. Review the exact order and payment details inside the verified official platform. Keep the order number and payment record so warehouse inspection feedback can later be compared with the version you actually requested."
-  ],
-  [
-    "What can LoloBuy QC photos and inspection feedback confirm?",
-    "They can help you check visible characteristics such as the received item, selected variation, overall shape, visible size or model label, obvious damage, missing components and clearly photographed measurements. The official website confirms that inspection and feedback are part of the advertised service. The usefulness of the evidence still depends on the available angles, image quality and whether the buyer compares it with the original order."
-  ],
-  [
-    "Do QC photos prove authenticity, materials or long-term quality?",
-    "No. A photograph normally cannot prove authenticity, fibre composition, internal construction, electrical safety, chemical content or long-term durability. Lighting and screen settings can also affect colour. Use QC as a visible exception check, not a universal product guarantee. When a decisive visible detail is missing, ask a focused question through the current platform process; when the risk is hidden, use an appropriate specification, return term or official safety source."
-  ],
-  [
-    "Does the product price equal the delivered cost?",
-    "Usually it should not be treated as the complete delivered cost. A realistic worksheet separates the marketplace item, seller-side domestic delivery, any displayed payment or platform amount, optional warehouse or packaging choices, international freight and possible destination charges. Some figures remain estimates until the item or parcel is measured. Save each live quote with its date and replace estimates with actual amounts after delivery."
-  ],
-  [
-    "Are LoloBuy shipping prices fixed?",
-    "The public official pages reviewed do not publish one universal freight rate for every parcel and destination. A live quote can depend on the completed parcel's destination, contents, actual or dimensional weight, packaging, route eligibility and current carrier conditions. Compare the full amount and service terms shown for the exact parcel. An old per-kilogram screenshot or another buyer's quote is not a reliable price for your shipment."
-  ],
-  [
-    "Are LoloBuy delivery estimates guaranteed?",
-    "No universal guaranteed delivery time is established by the public materials reviewed. Treat a displayed delivery range as planning information for the selected service. Export processing, carrier hand-offs, capacity, weather, holidays, customs review and final-mile delivery can affect the actual date. Save the accepted estimate, parcel reference and carrier number, then use the service-specific support window and official status when an exception needs to be investigated."
-  ],
-  [
-    "Can I combine several warehouse items into one parcel?",
-    "Consolidation may be available in the live workflow, but the public pages reviewed do not provide one permanent rule or storage period that applies to every account and item. Before combining products, complete QC, check whether the contents are compatible, review restrictions and compare the finished parcel's measured weight, dimensions, protection and available routes. A larger parcel may reduce repeated charges but also concentrates value and risk."
-  ],
-  [
-    "What should I do when tracking does not update?",
-    "Keep both the platform parcel number and carrier reference. Read the last event literally and compare it with the accepted service window. Parcels can move between partners without a public scan at every hand-off, and electronic data may appear before physical acceptance. A quiet period is neither proof of loss nor proof that everything is fine. Escalate through official channels with the references, last status, date, destination and a clear question."
-  ],
-  [
-    "Does LoloBuy guarantee customs clearance or no seizure?",
-    "No such universal guarantee is supported by the public official material reviewed. Customs authorities act under destination law, and carrier acceptance is not the same as customs release. Check destination rules before ordering restricted, branded, battery-containing, liquid, cosmetic, food, electrical or other controlled goods. Use accurate product descriptions and values, and reject advice that depends on a false declaration or promises zero customs risk."
-  ],
-  [
-    "Does LoloBuy support multiple languages and currencies?",
-    "The official app-store descriptions state that the platform provides multi-language and multi-currency support. Availability and presentation can still vary by current app version, region or payment method. Multi-currency display also does not guarantee that a bank or payment provider will use the same final exchange rate. Check the currency, conversion and charged amount on the transaction screen and keep the original-currency figure in your records."
-  ],
-  [
-    "Which countries use LoloBuy the most?",
-    "No reliable official country-by-country active-user dataset was found in the public LoloBuy pages or official app listings reviewed. App availability, language support and storefront presence do not prove usage share. This site's language priorities are editorial choices for international accessibility, not claimed market rankings. We do not publish invented percentages or convert store availability into unsupported user numbers."
-  ],
-  [
-    "Where do product and category links on this site go?",
-    "They lead only to FindSpreadsheet, the main product database connected with this independent guide. The site does not add outbound links to unrelated third-party websites. A FindSpreadsheet listing remains a discovery resource rather than a stock, quality, authenticity or import guarantee. Verify the product information and the destination before using any official purchasing platform."
-  ]
+export const faqTitle = 'LoloBuy Shopping FAQ';
+export const faqIntro = 'Find answers about browsing the spreadsheet, placing an order, checking warehouse photos, comparing shipping routes and getting help after delivery.';
+export const faqGroups = [
+  { id: 'find', title: 'Find products on the spreadsheet', entries: [
+    ['site-role', 'What is this LoloBuy spreadsheet?', 'This independent catalog helps you find products and open their original Weidian listings or the corresponding LoloBuy purchase pages. The spreadsheet organizes product photos, prices and category links for comparison. Order submission, payment, storage, shipping and account support take place on LoloBuy.'],
+    ['category', 'How do I browse every product in a category?', 'Click a category on the homepage to open the matching product list on this site. Use the next and previous buttons to browse the full category. Type a search term to narrow the results, or choose another category from the list.'],
+    ['search', 'Can I search by product name, Weidian link or ID?', 'Yes. Search with the listing name, paste the original Weidian item URL or enter its numeric item ID. The ID is often the most precise search if several products share a name. If the catalog has no match, open the original link on LoloBuy and check the seller’s current listing.'],
+    ['image-search', 'How does image search work?', 'Open Image Search and choose a product photo. A clear crop of the item with little background usually gives the most relevant matches. Compare the suggested products and their original listings to confirm the exact model, material and option. Image results show visual similarity and may include different variants.'],
+    ['missing', 'Why has a product moved, disappeared or opened a different item?', 'A seller can remove, replace or reuse a listing. Compare the Weidian ID, title, images and options on the live page before placing an order. If the link fails, try the numeric ID or use image search to locate a comparable listing.'],
+    ['agents', 'What do the other purchasing platforms on a product page do?', 'The menu opens the corresponding source item on another listed purchasing agent where its link format supports it. Each agent shows its own price, fees, availability and checkout terms. Confirm the item ID and selection before using any agent’s checkout.'],
+  ]},
+  { id: 'order', title: 'Order, sizes and payment', entries: [
+    ['first-order', 'How do I order a spreadsheet product through LoloBuy?', 'Open the product detail page and choose Buy on LoloBuy. Match the live listing, choose the size and style, enter the quantity and add any essential notes. Review the actual order summary before paying. The illustrated shopping guide walks through the public screens.'],
+    ['manual-entry', 'What should I do if LoloBuy opens a manual order form?', 'Copy the original product link and verify that the seller page still works. Enter the product name, exact colour or design, size, quantity and any necessary notes. Follow the form’s price and domestic shipping fields. If the seller details remain unclear, ask LoloBuy support to confirm what can be ordered before paying.'],
+    ['sizes', 'What if the spreadsheet has no size or style options?', 'Open the live LoloBuy purchase page to see the seller’s current options. Compare centimetre measurements with an item you already own. For clothing, check the chart’s measurement method and fit. For shoes, compare the listed size conversion and any available insole measurements. Confirm your choice at checkout.'],
+    ['price', 'Why is the price on LoloBuy different from the spreadsheet price?', 'The product price on this site is a catalog reference and may be converted into your selected display currency. The seller’s current price, selected SKU, domestic shipping and the platform’s exchange rate or fees can change the amount. Use the amount shown in your live LoloBuy order summary when deciding whether to pay.'],
+    ['two-payments', 'Which charges are paid when I order and when I ship?', 'The product order typically includes the item and any domestic delivery to the China warehouse. After the goods are stored and a parcel is prepared, international freight is quoted and paid separately. Check the relevant summary for optional services, adjustments, and any destination charges that may apply.'],
+    ['order-change', 'Can I change a size, cancel an order or get a refund?', 'Open the specific order and contact LoloBuy before the seller dispatches the goods when possible. The order stage and seller terms determine what changes or returns are available and whether charges apply. Keep the requested correction and any support reply in the order record.'],
+  ]},
+  { id: 'warehouse', title: 'Warehouse, QC and storage', entries: [
+    ['qc-where', 'Where can I see the warehouse inspection photos?', 'Use the corresponding item in My Warehouse after LoloBuy receives and processes it. Compare the photos against your exact order and save the item reference. The detail photos on this spreadsheet help with product research. Check the source of each image before treating it as evidence for your order.'],
+    ['qc-what', 'What should I check in the QC photos?', 'Start with item identity, style, colour, size and quantity. Check seams, print and measurements for clothing, profiles and soles for shoes, and hardware and lining for accessories or bags. Compare against the listing and your written order notes.'],
+    ['qc-extra', 'What if a QC view or measurement is missing?', 'Ask through the item’s warehouse or support options for the exact image you need. Examples include the size tag, a full outsole view, a hardware close-up or a chest measurement with the item laid flat. Check for any service fee before requesting extra photos.'],
+    ['qc-wrong', 'What if the warehouse item is damaged or different from my order?', 'Save the QC images, order ID and the selected listing details. Contact LoloBuy through the item or order and identify the precise mismatch. Check return or exchange options before adding the item to a parcel, since forwarding it can change the options and costs.'],
+    ["photo-limitations", "Do QC photos prove authenticity, materials or long-term quality?", "No. A photograph normally cannot prove authenticity, fibre composition, internal construction, electrical safety, chemical content or long-term durability. Lighting and screen settings can also affect colour. Use QC as a visible exception check, not a universal product guarantee. When a decisive visible detail is missing, ask a focused question through the current platform process; when the risk is hidden, use an appropriate specification, return term or official safety source."],
+    ['storage', 'How long can I keep my items in the warehouse?', 'Check the current storage deadline next to each item in your LoloBuy account. The countdown for a particular item is the most useful date when planning to consolidate. Review the current policy and any extension charges before leaving an item in storage.'],
+    ['consolidation', 'Can I send several warehouse items together?', 'Select eligible items in My Warehouse and check the package preview. Route limits, parcel dimensions and restricted item types can affect which products can travel together. Compare the combined and separate parcel quotes when the platform offers both.'],
+  ]},
+  { id: 'shipping', title: 'International shipping and customs', entries: [
+    ['estimate', 'How do I estimate international shipping?', 'Open the LoloBuy freight estimator and select the destination. Enter the expected packed weight, dimensions and item category when available. Compare routes with the same inputs. Once the parcel is packed, review the actual weight, dimensions, route and current quote before paying.'],
+    ['weight', 'What is the difference between actual and volumetric weight?', 'Actual weight is the measured weight of the packed parcel. Volumetric weight reflects the space the parcel occupies. A route can bill using either measure or its own billing rule. Check the route’s calculation and packed dimensions before comparing quotes.'],
+    ['route', 'How do I compare two available shipping routes?', 'Use the same destination and parcel details for each route. Compare the total quote, how weight is billed, estimated delivery window, tracking coverage, restrictions and any compensation terms. A lower base rate can have a higher final charge depending on dimensions or additional fees.'],
+    ['restricted', 'What if a route does not accept one of my items?', 'Read the route’s current category restrictions and ask official support if the item type is unclear. Use an eligible route or split the parcel when supported. Describe the shipment accurately and follow the requirements that apply to the goods and destination.'],
+    ['customs', 'Who determines duties, taxes and customs requirements?', 'The destination’s customs rules and the selected route determine what information is required and which fees may apply. Check the carrier or destination authority for current requirements. Enter accurate shipment information and retain the relevant invoices and tracking records.'],
+    ["customs-guarantee", "Does LoloBuy guarantee customs clearance or no seizure?", "No such universal guarantee is supported by the public official material reviewed. Customs authorities act under destination law, and carrier acceptance is not the same as customs release. Check destination rules before ordering restricted, branded, battery-containing, liquid, cosmetic, food, electrical or other controlled goods. Use accurate product descriptions and values, and reject advice that depends on a false declaration or promises zero customs risk."],
+    ['submit-parcel', 'What should I review before submitting an international parcel?', 'Check the recipient and address, selected item quantities, packed dimensions, delivery route, estimate and protection terms if offered. Verify any packaging choices and whether the parcel contents are eligible for that route. Save the parcel ID and the quote displayed at submission.'],
+  ]},
+  { id: 'after-sales', title: 'Tracking, claims and support', entries: [
+    ['tracking', 'Where do I find the parcel tracking number?', 'Open the Parcels area of your LoloBuy account, select the shipment and check its tracking record and carrier. A handoff can produce a second tracking number. If tracking stops updating, compare the last scan, date and route estimate before contacting support with the parcel ID.'],
+    ['delivery-delay', 'What should I do if tracking shows a delay or an exception?', 'Record the last tracking message and date. Check whether the route or destination has a current notice, then contact official support from the parcel record if the estimate has passed or a carrier requests information. Keep the tracking number and any case messages together.'],
+    ['shipcare', 'What should I check before choosing ShipCare or another protection option?', 'Read the terms shown for your selected route and parcel. Compare the covered events, exclusions, evidence requirements, deadlines and compensation limits. Save the protection terms shown at checkout so you can refer to the conditions attached to your parcel.'],
+    ['damage', 'What evidence should I keep if my parcel is damaged or is missing items?', 'Photograph the label, exterior and visible damage before opening the package where possible. A continuous unboxing video can help document the packaging and contents. Keep the carton and packing materials, then contact LoloBuy promptly through the relevant parcel and follow its current claim instructions.'],
+    ['support', 'Where should I report a payment, order or warehouse issue?', 'Use LoloBuy’s official account support for transactions, refunds, warehouse items and parcels. Include the relevant order or parcel ID, the event date, supporting screenshots and the resolution you want. Only share personal and payment details through the official account channel.'],
+    ['received', 'What should I check before confirming receipt?', 'Compare the delivered contents with the parcel list. Check the quantities, model and condition, and record any issue before marking your parcel received. If something is missing or damaged, keep the packaging and open the appropriate support case through your parcel record.'],
+  ]},
 ] as const;
