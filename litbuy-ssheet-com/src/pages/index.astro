@@ -53,7 +53,7 @@ const homeFaqs = [
     <meta name="description" content="Browse LitBuy Spreadsheet product finds by category, source ID, images, USD reference price and available QC photos." />
     <title>LitBuy Spreadsheet: Product Links, Finds &amp; Available QC Photos</title>
     <link rel="canonical" href="https://litbuy-ssheet.com/" />
-    <link rel="icon" href="/assets/logo-Litbuy-2.png" />
+    <link rel="icon" href="/assets/litbuy-favicon.png" />
   </head>
   <body class="finder-body catalog-v12" data-page="home">
     <SiteNav />
@@ -66,13 +66,13 @@ const homeFaqs = [
         </div>
         <form class="catalog-search" action="/search/" method="get">
           <label for="catalog-query">Search the catalogue</label>
-          <div><input id="catalog-query" name="q" placeholder="Product name, source ID or category" /><button>Search</button></div>
+          <div><input id="catalog-query" name="q" placeholder="Try sneakers, hoodie, or 7866623967" /><button>Search</button></div>
         </form>
         <div class="catalog-facts" aria-label="Directory facts">
           <div><b>8,911</b><span>product records</span></div>
           <div><b>USD</b><span>reference prices</span></div>
           <div><b>QC</b><span>only when supplied</span></div>
-          <div><b>9</b><span>language choices</span></div>
+          <div><b>22</b><span>language choices</span></div>
         </div>
       </section>
 
@@ -111,7 +111,7 @@ const homeFaqs = [
               <div class="catalog-product-copy">
                 <p>{item.category} <span>·</span> Source ID {item.id}</p>
                 <h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3>
-                <footer><b>{usd(item.price)}</b><a href={`/product/?id=${item.id}`}>Open record <span>→</span></a></footer>
+                <footer><b><span data-price-cny={item.price}>{usd(item.price)}</span></b><a href={`/product/?id=${item.id}`}>Open record <span>→</span></a></footer>
               </div>
             </article>)}
           </div>
@@ -127,7 +127,7 @@ const homeFaqs = [
         <header><div><p>PRODUCT SHEET EVIDENCE</p><h2 id="all-records-title">All product records, ready to browse.</h2><span>Live catalogue organised by category, USD reference price and available QC-photo evidence.</span></div><a href="/product-finds/">View all 8,911 products →</a></header>
         <div class="catalog-all-grid">{allProductsPreview.map((item) => <article class="catalog-all-card">
           <a class="catalog-all-image" href={`/product/?id=${item.id}`}><img src={item.image} alt={item.name} loading="lazy" /></a>
-          <div><p>{item.category} · ID {item.id}</p><h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3><footer><b>{usd(item.price)}</b><a href={`/product/?id=${item.id}`}>Open record →</a></footer></div>
+          <div><p>{item.category} · ID {item.id}</p><h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3><footer><b><span data-price-cny={item.price}>{usd(item.price)}</span></b><a href={`/product/?id=${item.id}`}>Open record →</a></footer></div>
         </article>)}</div>
         <a class="catalog-all-action" href="/product-finds/">Browse the complete internal product catalogue <span>→</span></a>
       </section>
@@ -167,6 +167,6 @@ const homeFaqs = [
         </section>
       </section>
     </main>
-    <footer class="finder-footer"><a class="finder-brand" href="/"><span class="official-mark"><img src="/assets/logo-Litbuy-2.png" alt="" /></span><strong>LITBUY</strong></a><p>Independent product discovery powered by FindSpreadsheet source records.</p><button class="footer-language" type="button" data-open-language-menu>9 language editions ⌄</button></footer>
+    <footer class="finder-footer"><a class="finder-brand" href="/"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a><p>Independent product discovery powered by FindSpreadsheet source records.</p><button class="footer-language" type="button" data-open-language-menu>9 language editions ⌄</button></footer>
   </body>
 </html>

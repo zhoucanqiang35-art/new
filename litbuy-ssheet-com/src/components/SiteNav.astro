@@ -1,8 +1,10 @@
 ---
 import editorialEditions from '../data/editorial-editions.json';
-const registerUrl = 'https://litbuy.com/register?inviteCode=E32JME4UQ';
-const navItems = [['Home', '/'], ['Product categories', '/categories/'], ['SEO articles', '/seo-articles/'], ['Product finds', '/product-finds/'], ['QC guide', '/qc-guide/'], ['FAQ', '/faq/']];
-const languages = [['EN', 'English', 'en'], ['DE', 'Deutsch', 'de'], ['FR', 'Français', 'fr'], ['ES', 'Español', 'es'], ['IT', 'Italiano', 'it'], ['PT', 'Português', 'pt'], ['NL', 'Nederlands', 'nl'], ['PL', 'Polski', 'pl'], ['RU', 'Русский', 'ru']];
+import { languages, euroRates } from '../lib/preferences';
+import { registrationUrl } from '../lib/product-links';
+import { storefrontCopy } from '../data/storefront-copy';
+const localeCodes = Object.fromEntries(languages.map(([code, , locale]) => [locale, code]));
+const navItems = [['Home', '/'], ['Product categories', '/categories/'], ['SEO articles', '/seo-articles/'], ['Product finds', '/product-finds/'], ['Image Search', '/image-search/'], ['QC guide', '/qc-guide/'], ['FAQ', '/faq/']];
 const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(editorialEditions)};`;
 ---
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-KGCDHGGSWJ"></script>
@@ -13,29 +15,30 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
   gtag('config', 'G-KGCDHGGSWJ');
 </script>
 <header class="finder-nav">
-  <a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><span class="official-mark"><img src="/assets/logo-Litbuy-2.png" alt="" /></span><strong>LITBUY</strong></a>
+  <a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a>
   <nav aria-label="Primary navigation">{navItems.map(([label, href]) => <a href={href} data-l10n={label}>{label}</a>)}</nav>
   <div class="nav-actions">
     <details class="language-menu" data-language-menu>
       <summary class="nav-language"><span data-l10n="Language">Language</span> <b data-current-language>EN</b><i aria-hidden="true">⌄</i></summary>
-      <div class="language-popover" role="menu"><p data-l10n="Choose language">Choose language</p><div>{languages.map(([code, label, locale]) => <a href={`?lang=${locale}`} data-language-option={locale} role="menuitem"><b>{code}</b><span>{label}</span></a>)}</div></div>
+      <div class="language-popover"><p data-l10n="Choose language">Choose language</p><div>{languages.map(([code, label, locale]) => <a href={`?lang=${locale}`} data-language-option={locale}><b>{code}</b><span>{label}</span></a>)}</div></div>
     </details>
-    <a class="nav-register" href={registerUrl} target="_blank" rel="noreferrer"><span data-l10n="Register">Register</span> <b>↗</b></a>
+    <details class="language-menu currency-menu">
+      <summary class="nav-language"><span data-l10n="Currency">Currency</span> <b data-current-currency>USD</b><i aria-hidden="true">⌄</i></summary>
+      <div class="language-popover"><p data-l10n="Currency">Currency</p><div>{Object.keys(euroRates).map((code) => <a href={`?currency=${code}`} data-currency-option={code}>{code}</a>)}</div></div>
+    </details>
+    <a class="nav-register" href={registrationUrl} target="_blank" rel="noreferrer"><span data-l10n="Register">Register</span> <b>↗</b></a>
   </div>
 </header>
 
-<script is:inline>
+<script is:inline define:vars={{ localeCodes, storefrontCopy, euroRates }}>
   (() => {
-    const locales = ['en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru'];
-    // Keep English as the site's initial language while allowing visitors to
-    // use their browser's manual translation controls when they prefer another
-    // language (including Chinese).
+    const locales = Object.keys(localeCodes);
     const requested = new URLSearchParams(location.search).get('lang');
     // The base site always opens in English.  A non-English edition exists only
     // when its explicit `lang` parameter is present; internal links retain it.
     // Stored browser preferences are intentionally never allowed to override
     // the English default or a deliberate `?lang=en` selection.
-    const lang = locales.includes(requested) ? requested : 'en';
+    const lang = locales.includes(requested) ? requested : document.documentElement.lang || 'en';
     const localeIndex = {de: 0, fr: 1, es: 2, it: 3, pt: 4, nl: 5, pl: 6, ru: 7}[lang];
 
     /*
@@ -129,7 +132,7 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
       faq: [['DETAILLIERTE FAQ', 'Antworten vor dem Klick.', 'Praktische Antworten für dieses unabhängige Verzeichnis und überprüfte Grenzen aus den öffentlichen LitBuy-Richtlinien. Prüfe vor Bestellung oder Versand immer die aktuellen offiziellen Bedingungen.'], ['FAQ DÉTAILLÉE', 'Des réponses avant le clic.', 'Réponses pratiques pour cet annuaire indépendant et limites vérifiées à partir des pages publiques de LitBuy. Vérifiez toujours les conditions officielles avant une commande ou un envoi.'], ['PREGUNTAS FRECUENTES DETALLADAS', 'Respuestas antes del clic.', 'Respuestas prácticas para este directorio independiente y límites comprobados en las páginas públicas de LitBuy. Verifica siempre los términos oficiales antes de un pedido o envío.'], ['FAQ DETTAGLIATE', 'Risposte prima del clic.', 'Risposte pratiche per questa directory indipendente e limiti verificati nelle pagine pubbliche di LitBuy. Controlla sempre le condizioni ufficiali prima di un ordine o di una spedizione.'], ['FAQ DETALHADO', 'Respostas antes do clique.', 'Respostas práticas para este diretório independente e limites verificados nas páginas públicas da LitBuy. Confira sempre os termos oficiais antes de um pedido ou envio.'], ['UITGEBREIDE FAQ', 'Antwoorden vóór de klik.', 'Praktische antwoorden voor deze onafhankelijke directory en gecontroleerde grenzen uit openbare LitBuy-beleidspagina’s. Controleer altijd de actuele officiële voorwaarden vóór een bestelling of zending.'], ['SZCZEGÓŁOWE FAQ', 'Odpowiedzi przed kliknięciem.', 'Praktyczne odpowiedzi dla niezależnego katalogu oraz zweryfikowane granice z publicznych stron LitBuy. Zawsze sprawdzaj aktualne oficjalne warunki przed zamówieniem lub wysyłką.'], ['ПОДРОБНЫЕ ВОПРОСЫ И ОТВЕТЫ', 'Ответы до клика.', 'Практические ответы для независимого каталога и проверенные рамки по публичным страницам LitBuy. Перед заказом или отправкой всегда проверяйте актуальные официальные условия.']],
       articles: [['SEO-ARTIKEL AUF RECHERCHEBASIS', 'Nützliche Antworten, keine Werbung.', 'Zehn praktische Leitfäden auf Grundlage von LitBuys veröffentlichten Service-, Versand-, Erstattungs- und Verbotsseiten. Jeder Artikel trennt offizielle Regeln von persönlichen Kaufentscheidungen.'], ['ARTICLES SEO FONDÉS SUR LA RECHERCHE', 'Des réponses utiles, sans battage.', 'Dix guides pratiques fondés sur les pages publiques de LitBuy relatives au service, à la livraison, au remboursement et aux articles interdits. Chaque article sépare la politique officielle des décisions personnelles.'], ['ARTÍCULOS SEO BASADOS EN INVESTIGACIÓN', 'Respuestas útiles, sin exageraciones.', 'Diez guías prácticas basadas en las páginas publicadas por LitBuy sobre servicio, envíos, reembolsos y artículos prohibidos. Cada artículo separa la política oficial de las decisiones personales.'], ['ARTICOLI SEO BASATI SULLA RICERCA', 'Risposte utili, senza clamore.', 'Dieci guide pratiche basate sulle pagine pubblicate da LitBuy su servizio, spedizione, rimborsi e articoli vietati. Ogni articolo separa la policy ufficiale dalle decisioni personali.'], ['ARTIGOS SEO BASEADOS EM PESQUISA', 'Respostas úteis, sem exagero.', 'Dez guias práticos baseados nas páginas públicas da LitBuy sobre serviço, envio, reembolsos e itens proibidos. Cada artigo separa a política oficial das decisões pessoais.'], ['ONDERZOEKSGESTUURDE SEO-ARTIKELEN', 'Nuttige antwoorden, geen reclame.', 'Tien praktische gidsen op basis van LitBuys openbare pagina’s over service, verzending, terugbetaling en verboden items. Elk artikel scheidt officieel beleid van persoonlijke beslissingen.'], ['ARTYKUŁY SEO OPARTE NA BADANIACH', 'Przydatne odpowiedzi bez reklamy.', 'Dziesięć praktycznych przewodników opartych na publicznych stronach LitBuy o usłudze, wysyłce, zwrotach i zakazanych produktach. Każdy artykuł oddziela oficjalne zasady od osobistych decyzji.'], ['SEO-СТАТЬИ НА ОСНОВЕ ИССЛЕДОВАНИЙ', 'Полезные ответы без рекламы.', 'Десять практических руководств по публичным страницам LitBuy о сервисе, доставке, возвратах и запрещённых товарах. Каждая статья отделяет официальные правила от личных решений.']]
     };
-    const words = packs[lang];
+    const words = { ...storefrontCopy[lang], ...packs[lang], code: localeCodes[lang] };
 
     // These are the strings created after the page loads (catalogue, search and
     // product detail).  Keeping them in the same fixed pack as the navigation
@@ -234,10 +237,13 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
       }
     };
 
+    const chosenCurrency = new URLSearchParams(location.search).get('currency');
+    const currency = Object.hasOwn(euroRates, chosenCurrency) ? chosenCurrency : 'USD';
     const setLanguageLinks = root => {
-      root.querySelectorAll?.('a[href^="/"]:not([data-language-option])').forEach(a => {
+      root.querySelectorAll?.('a[href^="/"]:not([data-language-option], [data-currency-option])').forEach(a => {
         const u = new URL(a.href, location.origin);
-        u.searchParams.set('lang', lang);
+        if (lang !== 'en') u.searchParams.set('lang', lang);
+        if (currency !== 'USD') u.searchParams.set('currency', currency);
         a.href = u.pathname + u.search + u.hash;
       });
       root.querySelectorAll?.('form[action^="/"]').forEach(form => {
@@ -249,6 +255,13 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
           form.append(input);
         }
         input.value = lang;
+        if (currency !== 'USD' && !form.querySelector('input[name="currency"]')) {
+          const field = document.createElement('input');
+          field.type = 'hidden';
+          field.name = 'currency';
+          field.value = currency;
+          form.append(field);
+        }
       });
     };
     const replaceExactLabels = root => {
@@ -261,6 +274,11 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
         const key = node.nodeValue.trim().replace(/\s+/g, ' ');
         const value = words[key] || runtimeLabels[lang]?.[key] || fixedContent[lang]?.[key] || sharedPageCopy[key]?.[localeIndex] || homeCopy[key]?.[localeIndex] || categoryNames[key]?.[localeIndex];
         if (value) node.nodeValue = node.nodeValue.replace(key, value);
+      });
+      root.querySelectorAll?.('input[placeholder]').forEach(input => {
+        const text = input.getAttribute('placeholder');
+        const translated = words[text] || sharedPageCopy[text]?.[localeIndex] || words['Try sneakers, hoodie, or 7866623967'];
+        if (translated) input.placeholder = translated;
       });
       root.querySelectorAll?.('[data-l10n]').forEach(node => {
         const value = words[node.dataset.l10n];
@@ -281,14 +299,22 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
     const apply = root => {
       document.documentElement.lang = lang;
       document.body.dataset.locale = lang;
-      localStorage.setItem('litbuy-language', lang);
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       window.litbuyLocale = lang;
       document.querySelectorAll('[data-current-language]').forEach(node => node.textContent = words.code);
       document.querySelectorAll('[data-language-option]').forEach(node => {
         const u = new URL(location.href);
+        if (document.querySelector('.edition-page') && node.dataset.languageOption !== lang) u.pathname = '/';
         u.searchParams.set('lang', node.dataset.languageOption);
-        node.href = u.pathname + u.search;
-        node.onclick = () => localStorage.setItem('litbuy-language', node.dataset.languageOption);
+        node.href = u.pathname + u.search + u.hash;
+        if (node.dataset.languageOption === lang) node.setAttribute('aria-current', 'true');
+      });
+      document.querySelectorAll('[data-current-currency]').forEach(node => node.textContent = currency);
+      document.querySelectorAll('[data-currency-option]').forEach(node => {
+        const u = new URL(location.href);
+        u.searchParams.set('currency', node.dataset.currencyOption);
+        node.href = u.pathname + u.search + u.hash;
+        if (node.dataset.currencyOption === currency) node.setAttribute('aria-current', 'true');
       });
       replaceExactLabels(root);
       setLanguageLinks(root);
@@ -308,7 +334,7 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
       // Propagate the selected locale to those internal routes too.
       new MutationObserver(records => records.forEach(record => {
         record.addedNodes.forEach(node => {
-          if (node.nodeType === Node.ELEMENT_NODE) apply(node);
+          if (node.nodeType === Node.ELEMENT_NODE) window.litbuyTranslateContent(node);
         });
       })).observe(document.body, {childList: true, subtree: true});
     };
@@ -473,4 +499,24 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
     document.addEventListener('litbuy:localechange', schedule);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule, { once: true }); else schedule();
   })();
+</script>
+
+<script>
+  import { formatSelectedPrice } from '../lib/currency';
+  document.querySelectorAll<HTMLElement>('[data-price-cny]').forEach((item) => {
+    item.textContent = formatSelectedPrice(item.dataset.priceCny);
+  });
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('.nav-actions details')];
+  document.addEventListener('click', (event) => {
+    for (const menu of menus) {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of menus.filter((item) => item.open)) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
 </script>

@@ -1,0 +1,35 @@
+const labels = [
+  'Home', 'Product categories', 'SEO articles', 'Product finds', 'QC guide', 'FAQ',
+  'Image Search', 'Language', 'Choose language', 'Currency', 'Register', 'Search',
+  'Try sneakers, hoodie, or 7866623967', 'Buy with LitBuy', 'Other shopping agents',
+  'Product photos', 'QC photos', 'Choose an image', 'Reference price', 'All products',
+  'Product page →', 'View detail →',
+];
+
+const translations = {
+  de: 'Startseite|Produktkategorien|SEO-Artikel|Produktfunde|QC-Leitfaden|FAQ|Bildersuche|Sprache|Sprache wählen|Währung|Registrieren|Suchen|Sneaker, Hoodie oder 7866623967|Bei LitBuy kaufen|Weitere Einkaufsagenten|Produktfotos|QC-Fotos|Bild auswählen|Richtpreis|Alle Produkte|Produktseite →|Details ansehen →',
+  fr: 'Accueil|Catégories de produits|Articles SEO|Découvertes produits|Guide QC|FAQ|Recherche par image|Langue|Choisir la langue|Devise|S’inscrire|Rechercher|Baskets, sweat ou 7866623967|Acheter via LitBuy|Autres agents d’achat|Photos du produit|Photos QC|Choisir une image|Prix indicatif|Tous les produits|Page du produit →|Voir le détail →',
+  es: 'Inicio|Categorías de productos|Artículos SEO|Productos encontrados|Guía QC|Preguntas frecuentes|Búsqueda por imagen|Idioma|Elegir idioma|Moneda|Registrarse|Buscar|Zapatillas, sudadera o 7866623967|Comprar con LitBuy|Otros agentes de compra|Fotos del producto|Fotos QC|Elegir una imagen|Precio de referencia|Todos los productos|Página del producto →|Ver detalles →',
+  it: 'Home|Categorie prodotti|Articoli SEO|Prodotti trovati|Guida QC|FAQ|Ricerca per immagine|Lingua|Scegli la lingua|Valuta|Registrati|Cerca|Sneakers, felpa o 7866623967|Acquista con LitBuy|Altri agenti di acquisto|Foto del prodotto|Foto QC|Scegli un’immagine|Prezzo indicativo|Tutti i prodotti|Pagina prodotto →|Vedi dettagli →',
+  pt: 'Início|Categorias de produtos|Artigos SEO|Produtos encontrados|Guia QC|Perguntas frequentes|Busca por imagem|Idioma|Escolher idioma|Moeda|Cadastrar-se|Pesquisar|Tênis, moletom ou 7866623967|Comprar com LitBuy|Outros agentes de compra|Fotos do produto|Fotos QC|Escolher uma imagem|Preço de referência|Todos os produtos|Página do produto →|Ver detalhes →',
+  nl: 'Home|Productcategorieën|SEO-artikelen|Productvondsten|QC-gids|Veelgestelde vragen|Zoeken op afbeelding|Taal|Kies taal|Valuta|Registreren|Zoeken|Sneakers, hoodie of 7866623967|Kopen via LitBuy|Andere inkoopagenten|Productfoto’s|QC-foto’s|Kies een afbeelding|Richtprijs|Alle producten|Productpagina →|Bekijk details →',
+  pl: 'Strona główna|Kategorie produktów|Artykuły SEO|Znaleziska produktów|Przewodnik QC|FAQ|Wyszukiwanie obrazem|Język|Wybierz język|Waluta|Zarejestruj się|Szukaj|Sneakersy, bluza lub 7866623967|Kup przez LitBuy|Inni pośrednicy zakupowi|Zdjęcia produktu|Zdjęcia QC|Wybierz obraz|Cena orientacyjna|Wszystkie produkty|Strona produktu →|Zobacz szczegóły →',
+  ru: 'Главная|Категории товаров|SEO-статьи|Подборки товаров|Руководство QC|Вопросы и ответы|Поиск по фото|Язык|Выберите язык|Валюта|Регистрация|Поиск|Кроссовки, худи или 7866623967|Купить через LitBuy|Другие посредники|Фото товара|Фото QC|Выберите изображение|Ориентировочная цена|Все товары|Страница товара →|Подробнее →',
+  sv: 'Startsida|Produktkategorier|SEO-artiklar|Produktfynd|QC-guide|Vanliga frågor|Bildsökning|Språk|Välj språk|Valuta|Registrera dig|Sök|Sneakers, huvtröja eller 7866623967|Köp med LitBuy|Andra inköpsombud|Produktbilder|QC-bilder|Välj en bild|Referenspris|Alla produkter|Produktsida →|Visa detaljer →',
+  da: 'Forside|Produktkategorier|SEO-artikler|Produktfund|QC-guide|Ofte stillede spørgsmål|Billedsøgning|Sprog|Vælg sprog|Valuta|Tilmeld dig|Søg|Sneakers, hættetrøje eller 7866623967|Køb med LitBuy|Andre indkøbsagenter|Produktbilleder|QC-billeder|Vælg et billede|Referencepris|Alle produkter|Produktside →|Se detaljer →',
+  nb: 'Hjem|Produktkategorier|SEO-artikler|Produktfunn|QC-veiledning|Vanlige spørsmål|Bildesøk|Språk|Velg språk|Valuta|Registrer deg|Søk|Joggesko, hettegenser eller 7866623967|Kjøp med LitBuy|Andre innkjøpsagenter|Produktbilder|QC-bilder|Velg et bilde|Referansepris|Alle produkter|Produktside →|Se detaljer →',
+  fi: 'Etusivu|Tuoteryhmät|SEO-artikkelit|Tuotelöydöt|QC-opas|Usein kysytyt kysymykset|Kuvahaku|Kieli|Valitse kieli|Valuutta|Rekisteröidy|Hae|Lenkkarit, huppari tai 7866623967|Osta LitBuyn kautta|Muut ostoagentit|Tuotekuvat|QC-kuvat|Valitse kuva|Viitehinta|Kaikki tuotteet|Tuotesivu →|Katso tiedot →',
+  cs: 'Domů|Kategorie produktů|Články SEO|Nalezené produkty|Průvodce QC|Časté dotazy|Vyhledávání obrázkem|Jazyk|Vyberte jazyk|Měna|Registrovat se|Hledat|Tenisky, mikina nebo 7866623967|Koupit přes LitBuy|Další nákupní zprostředkovatelé|Fotky produktu|Fotky QC|Vyberte obrázek|Orientační cena|Všechny produkty|Stránka produktu →|Zobrazit podrobnosti →',
+  ro: 'Acasă|Categorii de produse|Articole SEO|Produse găsite|Ghid QC|Întrebări frecvente|Căutare după imagine|Limbă|Alege limba|Monedă|Înregistrează-te|Caută|Adidași, hanorac sau 7866623967|Cumpără prin LitBuy|Alți agenți de cumpărare|Fotografii de produs|Fotografii QC|Alege o imagine|Preț de referință|Toate produsele|Pagina produsului →|Vezi detalii →',
+  tr: 'Ana sayfa|Ürün kategorileri|SEO yazıları|Bulunan ürünler|QC rehberi|Sık sorulan sorular|Görselle arama|Dil|Dil seçin|Para birimi|Kayıt ol|Ara|Spor ayakkabı, sweatshirt veya 7866623967|LitBuy ile satın al|Diğer alışveriş aracıları|Ürün fotoğrafları|QC fotoğrafları|Görsel seçin|Referans fiyat|Tüm ürünler|Ürün sayfası →|Ayrıntıları gör →',
+  ar: 'الرئيسية|فئات المنتجات|مقالات تحسين البحث|المنتجات المكتشفة|دليل فحص الجودة|الأسئلة الشائعة|البحث بالصورة|اللغة|اختر اللغة|العملة|التسجيل|بحث|حذاء رياضي أو سترة أو 7866623967|اشترِ عبر LitBuy|وكلاء شراء آخرون|صور المنتج|صور فحص الجودة|اختر صورة|السعر المرجعي|كل المنتجات|صفحة المنتج ←|عرض التفاصيل ←',
+  ja: 'ホーム|商品カテゴリ|SEO記事|商品一覧|検品ガイド|よくある質問|画像検索|言語|言語を選択|通貨|登録|検索|スニーカー、パーカー、7866623967|LitBuyで購入|その他の購入代行|商品画像|検品画像|画像を選択|参考価格|すべての商品|商品ページ →|詳細を見る →',
+  ko: '홈|상품 카테고리|SEO 글|상품 목록|검수 안내|자주 묻는 질문|이미지 검색|언어|언어 선택|통화|가입|검색|운동화, 후드티 또는 7866623967|LitBuy로 구매|다른 구매 대행사|상품 사진|검수 사진|이미지 선택|참고 가격|모든 상품|상품 페이지 →|상세 보기 →',
+  id: 'Beranda|Kategori produk|Artikel SEO|Temuan produk|Panduan QC|Pertanyaan umum|Pencarian gambar|Bahasa|Pilih bahasa|Mata uang|Daftar|Cari|Sepatu, hoodie, atau 7866623967|Beli melalui LitBuy|Agen belanja lainnya|Foto produk|Foto QC|Pilih gambar|Harga acuan|Semua produk|Halaman produk →|Lihat detail →',
+  th: 'หน้าแรก|หมวดหมู่สินค้า|บทความ SEO|รายการสินค้า|คู่มือตรวจสอบสินค้า|คำถามที่พบบ่อย|ค้นหาด้วยรูปภาพ|ภาษา|เลือกภาษา|สกุลเงิน|สมัครสมาชิก|ค้นหา|รองเท้า เสื้อฮู้ด หรือ 7866623967|ซื้อผ่าน LitBuy|ตัวแทนซื้อสินค้าอื่น|รูปสินค้า|รูปตรวจสอบสินค้า|เลือกรูปภาพ|ราคาอ้างอิง|สินค้าทั้งหมด|หน้าสินค้า →|ดูรายละเอียด →',
+  'zh-Hans': '首页|商品分类|SEO 文章|商品目录|验货指南|常见问题|图片搜索|语言|选择语言|币种|注册|搜索|试搜运动鞋、连帽衫或 7866623967|通过 LitBuy 购买|其他代购平台|商品图片|验货照片|选择图片|参考价格|全部商品|商品页面 →|查看详情 →',
+};
+
+export const storefrontCopy = Object.fromEntries(Object.entries(translations).map(([locale, row]) =>
+  [locale, Object.fromEntries(row.split('|').map((value, index) => [labels[index], value]))],
+));

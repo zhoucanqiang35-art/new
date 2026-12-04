@@ -1,0 +1,159 @@
+---
+import '../styles/global.css';
+import SiteNav from '../components/SiteNav.astro';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Find LitBuy Spreadsheet products by uploading a photo." />
+    <title>Image Search — LitBuy Spreadsheet</title>
+    <link rel="icon" href="/assets/litbuy-favicon.png" />
+    <link rel="canonical" href="https://litbuy-ssheet.com/image-search/" />
+  </head>
+  <body data-page="image-search">
+    <SiteNav />
+    <main class="inner-page image-search-page">
+      <section class="inner-intro">
+        <h1 data-l10n="Image Search">Image Search</h1>
+        <p>Choose a product photo to find visually similar items. Your photo stays in your browser.</p>
+      </section>
+      <label class="image-upload" for="image-query">
+        <strong data-l10n="Choose an image">Choose an image</strong>
+        <span>JPG, PNG or WebP · up to 15 MB</span>
+        <input type="file" id="image-query" accept="image/jpeg,image/png,image/webp" />
+      </label>
+      <p id="image-status" role="status"></p>
+      <section id="image-results" class="finder-grid standalone-products" aria-label="Visually similar products"></section>
+    </main>
+    <script>
+      import { formatSelectedPrice } from '../lib/currency';
+
+      const input = document.querySelector<HTMLInputElement>('#image-query')!;
+      const status = document.querySelector<HTMLElement>('#image-status')!;
+      const grid = document.querySelector<HTMLElement>('#image-results')!;
+      const upload = document.querySelector<HTMLElement>('.image-upload')!;
+      const indexOrigin = 'https://litbuysheetlab.com';
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+      async function json(url: string) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Image search is temporarily unavailable. Please try again.');
+        return response.json();
+      }
+
+      async function fingerprint(file: File) {
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 64;
+        const context = canvas.getContext('2d')!;
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, 64, 64);
+        const scale = Math.min(64 / bitmap.width, 64 / bitmap.height);
+        const width = bitmap.width * scale;
+        const height = bitmap.height * scale;
+        context.drawImage(bitmap, (64 - width) / 2, (64 - height) / 2, width, height);
+        bitmap.close();
+
+        const sample = document.createElement('canvas');
+        const reader = sample.getContext('2d', { willReadFrequently: true })!;
+        const pixels = (size: number) => {
+          sample.width = sample.height = size;
+          reader.drawImage(canvas, 0, 0, size, size);
+          return reader.getImageData(0, 0, size, size).data;
+        };
+        const gray = pixels(8);
+        const color = pixels(4);
+        return [
+          ...Array.from({ length: 64 }, (_, i) =>
+            Math.round(.299 * gray[i * 4] + .587 * gray[i * 4 + 1] + .114 * gray[i * 4 + 2]) >> 2),
+          ...Array.from({ length: 48 }, (_, i) => color[Math.floor(i / 3) * 4 + i % 3] >> 2),
+        ];
+      }
+
+      async function search(file?: File) {
+        if (!file || input.disabled) return;
+        input.disabled = true;
+        grid.replaceChildren();
+        try {
+          if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 15 * 1024 * 1024) {
+            throw new Error('Choose a JPG, PNG or WebP image up to 15 MB.');
+          }
+          status.textContent = 'Comparing catalogue images…';
+          const [query, manifest, catalogue] = await Promise.all([
+            fingerprint(file),
+            json(`${indexOrigin}/search-index/manifest.json`),
+            json('/data/findspreadsheet-export.json'),
+          ]);
+          if (manifest.format !== 'q6-112' || !Array.isArray(manifest.shards)) throw new Error('Image search is temporarily unavailable.');
+          const products = new Map<string, { id: string; image: string; name: string; price: string }>(
+            catalogue.products.map((product) => [String(product.id), product]),
+          );
+          const best = new Map<string, number>();
+          let next = 0;
+          let completed = 0;
+          let unavailable = 0;
+          async function searchShards() {
+            while (next < manifest.shards.length) {
+              const path = manifest.shards[next++];
+              if (typeof path !== 'string' || !/^\/search-index\/images-[a-f0-9]+\.json$/.test(path)) continue;
+              try {
+                const rows = await json(`${indexOrigin}${path}`);
+                for (const [ids, encoded] of rows) {
+                  if (typeof encoded !== 'string' || encoded.length !== 112 || !Array.isArray(ids)) continue;
+                  let distance = 0;
+                  for (let i = 0; i < query.length; i++) {
+                    const difference = query[i] - alphabet.indexOf(encoded[i]);
+                    distance += difference * difference;
+                  }
+                  for (const value of ids) {
+                    const id = String(value);
+                    if (products.has(id) && distance < (best.get(id) ?? Infinity)) best.set(id, distance);
+                  }
+                }
+              } catch {
+                unavailable++;
+              }
+              status.textContent = `Comparing catalogue images… ${++completed} / ${manifest.shards.length}`;
+            }
+          }
+          await Promise.all(Array.from({ length: 4 }, searchShards));
+          if (!best.size) throw new Error('No visual matches are available. Please try again.');
+          for (const [id] of [...best].sort((a, b) => a[1] - b[1]).slice(0, 30)) {
+            const product = products.get(id)!;
+            const card = document.createElement('article');
+            card.className = 'finder-card';
+            const link = document.createElement('a');
+            link.className = 'finder-card-image';
+            link.href = `/product/?id=${encodeURIComponent(id)}`;
+            const image = document.createElement('img');
+            image.src = product.image;
+            image.alt = product.name;
+            image.loading = 'lazy';
+            const title = document.createElement('h3');
+            title.textContent = product.name;
+            title.dataset.sourceContent = '';
+            const price = document.createElement('b');
+            price.textContent = formatSelectedPrice(product.price);
+            price.dataset.sourceContent = '';
+            link.append(image);
+            card.append(link, title, price);
+            grid.append(card);
+          }
+          window.litbuyTranslateContent?.(grid);
+          status.textContent = `${grid.childElementCount} visually similar products.${unavailable ? ' Some image matches were unavailable.' : ''}`;
+        } catch (error) {
+          status.textContent = error instanceof Error ? error.message : 'Image search could not finish.';
+        } finally {
+          input.disabled = false;
+          input.value = '';
+        }
+      }
+      input.addEventListener('change', () => void search(input.files?.[0]));
+      upload.addEventListener('dragover', (event) => event.preventDefault());
+      upload.addEventListener('drop', (event) => {
+        event.preventDefault();
+        void search(event.dataTransfer?.files[0]);
+      });
+    </script>
+  </body>
+</html>

@@ -14,7 +14,7 @@ const categoryTiles = [
 const categoryOrder = ['shoes', 't-shirts', 'hoodies-sweaters', 'jackets', 'pants-shorts', 'accessories', 'electronics', 'headwear', 'ShortSets', 'jersey', 'other-stuff'];
 const productPreview = categoryOrder.flatMap((category) => imageProducts.filter((product) => product.category === category).slice(0, 3)).slice(0, 24);
 ---
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content="Browse LitBuy Spreadsheet product categories with source images, USD reference prices and internal product records." /><title>Product Categories — LitBuy Spreadsheet</title><link rel="canonical" href="https://litbuy-ssheet.com/categories/" /><link rel="icon" href="/assets/logo-Litbuy-2.png" /></head><body data-page="categories">
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content="Browse LitBuy Spreadsheet product categories with source images, USD reference prices and internal product records." /><title>Product Categories — LitBuy Spreadsheet</title><link rel="canonical" href="https://litbuy-ssheet.com/categories/" /><link rel="icon" href="/assets/litbuy-favicon.png" /></head><body data-page="categories">
   <SiteNav />
   <main class="inner-page category-directory-page">
     <section class="inner-intro"><p class="eyebrow">PRODUCT CATEGORIES</p><h1>Browse by <em>category.</em></h1><p>Open a visual category, then compare internal product records with source images, USD reference prices and available QC evidence.</p></section>
@@ -28,5 +28,5 @@ const productPreview = categoryOrder.flatMap((category) => imageProducts.filter(
       <a class="catalog-all-action" href="/product-finds/">Browse the complete internal product catalogue <span>→</span></a>
     </section>
   </main>
-  <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><span class="official-mark"><img src="/assets/logo-Litbuy-2.png" alt="" /></span><strong>LITBUY</strong></a><p>Internal categories powered by the main-site export.</p><a href="/product-finds/">All products →</a></footer>
+  <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a><p>Internal categories powered by the main-site export.</p><a href="/product-finds/">All products →</a></footer>
 </body></html>

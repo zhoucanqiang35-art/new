@@ -2,15 +2,15 @@
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 ---
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content="Browse LitBuy Spreadsheet products by category." /><title>Category Products — LitBuy Spreadsheet</title><link rel="icon" href="/assets/logo-Litbuy-2.png" /></head><body data-page="category">
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content="Browse LitBuy Spreadsheet products by category." /><title>Category Products — LitBuy Spreadsheet</title><link rel="icon" href="/assets/litbuy-favicon.png" /></head><body data-page="category">
   <SiteNav />
   <main class="inner-page"><section class="inner-intro"><p class="eyebrow">INTERNAL CATEGORY DIRECTORY</p><h1 id="category-title">Loading <em>products.</em></h1><p id="category-copy">This category is served from the exported FindSpreadsheet catalogue and keeps every item inside this LitBuy Spreadsheet subsite.</p></section><section class="catalogue-controls"><a href="/categories/">← All categories</a><span id="catalogue-count">Loading catalogue…</span></section><section class="finder-grid standalone-products" id="catalogue-grid" aria-live="polite"></section><nav class="catalogue-pages" id="catalogue-pages" aria-label="Product pages"></nav></main>
-  <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><span class="official-mark"><img src="/assets/logo-Litbuy-2.png" alt="" /></span><strong>LITBUY</strong></a><p>Internal category pages powered by the main-site export.</p><a href="/product-finds/">All products →</a></footer>
+  <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a><p>Internal category pages powered by the main-site export.</p><a href="/product-finds/">All products →</a></footer>
   <script>
-    import { formatUsd } from '../lib/currency';
+    import { formatSelectedPrice } from '../lib/currency';
     const labels = { shoes: 'Shoes', 't-shirts': 'T-Shirts', 'hoodies-sweaters': 'Hoodies & Sweaters', jackets: 'Jackets', 'pants-shorts': 'Pants & Shorts', accessories: 'Accessories', electronics: 'Electronics', headwear: 'Headwear', jersey: 'Jersey', 'other-stuff': 'Other finds' };
     const esc = (text = '') => String(text).replace(/[&<>'"]/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char]));
-    const asUsd = (price) => formatUsd(price);
+    const asUsd = (price) => formatSelectedPrice(price);
     const params = new URLSearchParams(location.search);
     const category = params.get('category') || 'shoes';
     const page = Math.max(1, Number(params.get('page')) || 1);

@@ -2,14 +2,14 @@
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 ---
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content="Browse the full internal LitBuy Spreadsheet product catalogue." /><title>All Products — LitBuy Spreadsheet</title><link rel="canonical" href="https://litbuy-ssheet.com/product-finds/" /><link rel="icon" href="/assets/logo-Litbuy-2.png" /></head><body data-page="finds">
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content="Browse the full internal LitBuy Spreadsheet product catalogue." /><title>All Products — LitBuy Spreadsheet</title><link rel="canonical" href="https://litbuy-ssheet.com/product-finds/" /><link rel="icon" href="/assets/litbuy-favicon.png" /></head><body data-page="finds">
   <SiteNav />
   <main class="inner-page"><section class="inner-intro"><p class="eyebrow">FULL INTERNAL CATALOGUE</p><h1>All product <em>finds.</em></h1><p id="catalogue-description">Loading the current main-site product export…</p></section><form class="catalogue-search" action="/search/"><input name="q" placeholder="Search all internal products" /><button>Search →</button></form><section class="catalogue-controls"><a href="/categories/">Browse categories →</a><span id="catalogue-count">Loading catalogue…</span></section><section class="finder-grid standalone-products" id="all-products-grid" aria-live="polite"></section><nav class="catalogue-pages" id="all-products-pages" aria-label="Product pages"></nav></main>
-  <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><span class="official-mark"><img src="/assets/logo-Litbuy-2.png" alt="" /></span><strong>LITBUY</strong></a><p>Full internal catalogue powered by the main-site export.</p><a href="/categories/">Categories →</a></footer>
+  <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a><p>Full internal catalogue powered by the main-site export.</p><a href="/categories/">Categories →</a></footer>
   <script>
-    import { formatUsd } from '../lib/currency';
+    import { formatSelectedPrice } from '../lib/currency';
     const esc = (text = '') => String(text).replace(/[&<>'"]/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char]));
-    const asUsd = (price) => formatUsd(price);
+    const asUsd = (price) => formatSelectedPrice(price);
     const activePage = Math.max(1, Number(new URLSearchParams(location.search).get('page')) || 1);
     const perPage = 24;
     fetch('/data/findspreadsheet-export.json').then((response) => response.json()).then((catalogue) => {

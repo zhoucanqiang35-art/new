@@ -19,7 +19,7 @@ const edition = editions[Astro.params.locale as keyof typeof editions];
 if (!edition) return Astro.redirect('/');
 ---
 <html lang={edition.lang}>
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={`LitBuy Spreadsheet ${edition.name} product discovery edition.`} /><title>{edition.name} — LitBuy Spreadsheet</title><link rel="icon" href="/assets/logo-Litbuy-2.png" /></head>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={`LitBuy Spreadsheet ${edition.name} product discovery edition.`} /><title>{edition.name} — LitBuy Spreadsheet</title><link rel="icon" href="/assets/litbuy-favicon.png" /></head>
   <body>
     <SiteNav />
     <main class="edition-page">
@@ -28,6 +28,6 @@ if (!edition) return Astro.redirect('/');
         <aside><span>01</span><b>Source-first</b><p>FindSpreadsheet records remain the only approved data source for the production build.</p><span>02</span><b>Independent guide</b><p>This website does not sell products or replace an agent’s purchasing flow.</p></aside>
       </section>
     </main>
-    <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><span class="official-mark"><img src="/assets/logo-Litbuy-2.png" alt="" /></span><strong>LITBUY</strong></a><p>Independent product-discovery preview.</p><a href="/">Home →</a></footer>
+    <footer class="finder-footer"><a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a><p>Independent product-discovery preview.</p><a href="/">Home →</a></footer>
   </body>
 </html>
