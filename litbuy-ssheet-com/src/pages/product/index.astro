@@ -50,7 +50,7 @@ import SiteNav from '../../components/SiteNav.astro';
               <section class="storefront-purchase">
                 <p class="eyebrow" data-source-content>${escape(product.category)}</p>
                 <h1 data-source-content>${title}</h1>
-                <p class="storefront-price"><span data-l10n="Reference price">Reference price</span><strong data-source-content>${escape(formatSelectedPrice(product.price))}</strong></p>
+                <p class="storefront-price"><span data-l10n="Reference price">Reference price</span><strong data-source-content data-price-cny="${escape(product.price)}" data-main-weidian-id="${escape(product.weidianId || '')}">${escape(formatSelectedPrice(product.price))}</strong></p>
                 ${product.weidianId ? `<p>Weidian ID <b dir="ltr" data-source-content>${escape(product.weidianId)}</b></p>` : ''}
                 ${links ? `<a href="${escape(links.litbuy)}" class="ink-button" target="_blank" rel="noopener noreferrer" data-l10n="Buy with LitBuy">Buy with LitBuy</a>
                   <small>Final price in LitBuy.</small>

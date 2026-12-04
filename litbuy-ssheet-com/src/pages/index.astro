@@ -111,7 +111,7 @@ const homeFaqs = [
               <div class="catalog-product-copy">
                 <p>{item.category} <span>·</span> Source ID {item.id}</p>
                 <h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3>
-                <footer><b><span data-price-cny={item.price}>{usd(item.price)}</span></b><a href={`/product/?id=${item.id}`}>Open record <span>→</span></a></footer>
+                <footer><b><span data-price-cny={item.price} data-main-weidian-id={item.weidianId || undefined}>{usd(item.price)}</span></b><a href={`/product/?id=${item.id}`}>Open record <span>→</span></a></footer>
               </div>
             </article>)}
           </div>
@@ -127,7 +127,7 @@ const homeFaqs = [
         <header><div><p>PRODUCT SHEET EVIDENCE</p><h2 id="all-records-title">All product records, ready to browse.</h2><span>Live catalogue organised by category, USD reference price and available QC-photo evidence.</span></div><a href="/product-finds/">View all 8,911 products →</a></header>
         <div class="catalog-all-grid">{allProductsPreview.map((item) => <article class="catalog-all-card">
           <a class="catalog-all-image" href={`/product/?id=${item.id}`}><img src={item.image} alt={item.name} loading="lazy" /></a>
-          <div><p>{item.category} · ID {item.id}</p><h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3><footer><b><span data-price-cny={item.price}>{usd(item.price)}</span></b><a href={`/product/?id=${item.id}`}>Open record →</a></footer></div>
+          <div><p>{item.category} · ID {item.id}</p><h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3><footer><b><span data-price-cny={item.price} data-main-weidian-id={item.weidianId || undefined}>{usd(item.price)}</span></b><a href={`/product/?id=${item.id}`}>Open record →</a></footer></div>
         </article>)}</div>
         <a class="catalog-all-action" href="/product-finds/">Browse the complete internal product catalogue <span>→</span></a>
       </section>
