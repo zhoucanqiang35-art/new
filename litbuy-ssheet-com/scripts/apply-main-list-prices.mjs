@@ -14,9 +14,16 @@ if (Date.parse(catalogue.exportedAt) < Date.parse(update.exportedAt)) {
     }
     product.price = price;
   }
+  for (const [id, [weidianId, name]] of Object.entries(update.names ?? {})) {
+    const product = products.get(id);
+    if (!product || product.weidianId !== weidianId || !name) {
+      throw new Error(`Main catalogue name could not be matched for product ${id}`);
+    }
+    product.name = name;
+  }
   catalogue.exportedAt = update.exportedAt;
   const temporaryPath = new URL('./findspreadsheet-export.json.next', cataloguePath);
   await writeFile(temporaryPath, `${JSON.stringify(catalogue)}\n`);
   await rename(temporaryPath, cataloguePath);
-  console.log(`Applied ${Object.keys(update.products).length} updated main catalogue prices.`);
+  console.log(`Applied ${Object.keys(update.products).length} updated main catalogue prices and ${Object.keys(update.names ?? {}).length} names.`);
 }
