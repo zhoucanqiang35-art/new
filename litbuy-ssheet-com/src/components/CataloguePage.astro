@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+import SiteNav from './SiteNav.astro';
+import { catalogueCategories } from '../data/catalogue-categories';
+
+interface Props {
+  categoryPage?: boolean;
+}
+const { categoryPage = false } = Astro.props;
+const path = categoryPage ? '/category/' : '/product-finds/';
+const title = categoryPage ? 'Category Products' : 'All Products';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Browse and search the LitBuy Spreadsheet product catalogue." />
+    <title>{title} — LitBuy Spreadsheet</title>
+    {!categoryPage && <link rel="canonical" href="https://litbuy-ssheet.com/product-finds/" />}
+    <link rel="icon" href="/assets/litbuy-favicon.png" />
+  </head>
+  <body data-page={categoryPage ? 'category' : 'finds'}>
+    <SiteNav />
+    <main class="catalogue-page" data-catalogue-path={path}>
+      <h1 id="catalogue-title" data-l10n="All products">All products</h1>
+      <form class="catalogue-search" action={path} method="get" role="search">
+        <input name="q" type="search" aria-label="Search the catalogue" placeholder="Try sneakers, hoodie, or 7866623967" />
+        <button type="submit" data-l10n="Search">Search</button>
+      </form>
+      <nav class="catalogue-category-row" aria-label="Product categories">
+        <a href="/product-finds/" data-category="all" data-l10n="All products">All products</a>
+        {catalogueCategories.map(([key, label]) => <a href={`/category/?category=${encodeURIComponent(key)}`} data-category={key}>{label}</a>)}
+      </nav>
+      <p class="catalogue-page-status" id="catalogue-count" role="status">Loading catalogue…</p>
+      <section class="finder-grid catalogue-product-grid" id="catalogue-grid" aria-labelledby="catalogue-title" aria-busy="true"></section>
+      <nav class="catalogue-pages" id="catalogue-pages" aria-label="Product pages"></nav>
+    </main>
+    <footer class="finder-footer">
+      <a class="finder-brand" href="/" aria-label="LitBuy Spreadsheet home"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a>
+    </footer>
+    <script>
+      import { catalogueCategories } from '../data/catalogue-categories';
+      import { formatSelectedPrice } from '../lib/currency';
+
+      interface Product {
+        id: string;
+        name: string;
+        image: string;
+        price: string;
+        category: string;
+        weidianId?: string;
+      }
+
+      const root = document.querySelector<HTMLElement>('[data-catalogue-path]')!;
+      const path = root.dataset.cataloguePath!;
+      const params = new URLSearchParams(location.search);
+      const category = path === '/category/' ? params.get('category') || 'shoes' : 'all';
+      const query = params.get('q')?.trim() || '';
+      const pageSize = 49;
+      const categoryLabels = new Map<string, string>(catalogueCategories);
+      const title = root.querySelector<HTMLElement>('#catalogue-title')!;
+      const form = root.querySelector<HTMLFormElement>('form')!;
+      const search = form.querySelector<HTMLInputElement>('input[name="q"]')!;
+      const count = root.querySelector<HTMLElement>('#catalogue-count')!;
+      const grid = root.querySelector<HTMLElement>('#catalogue-grid')!;
+      const pagination = root.querySelector<HTMLElement>('#catalogue-pages')!;
+      const esc = (value: unknown) => String(value ?? '').replace(/[&<>'"]/g, (char) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]!));
+
+      search.value = query;
+      if (category !== 'all') {
+        title.removeAttribute('data-l10n');
+        title.textContent = categoryLabels.get(category) || 'Category products';
+        const field = document.createElement('input');
+        field.type = 'hidden';
+        field.name = 'category';
+        field.value = category;
+        form.append(field);
+      }
+      root.querySelectorAll<HTMLElement>('[data-category]').forEach((link) => {
+        if (link.dataset.category === category) link.setAttribute('aria-current', 'page');
+      });
+
+      const pageLink = (page: number) => {
+        const values = new URLSearchParams();
+        if (path === '/category/') values.set('category', category);
+        if (query) values.set('q', query);
+        if (page > 1) values.set('page', String(page));
+        const search = values.toString();
+        return search ? `${path}?${search}` : path;
+      };
+
+      try {
+        const response = await fetch('/data/findspreadsheet-export.json');
+        if (!response.ok) throw new Error('Catalogue unavailable');
+        const { products }: { products: Product[] } = await response.json();
+        const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+        const filtered = products.filter((product) => {
+          if (category !== 'all' && product.category !== category) return false;
+          if (!words.length) return true;
+          const text = [product.id, product.weidianId, product.name, product.category, categoryLabels.get(product.category)].join(' ').toLowerCase();
+          return words.every((word) => text.includes(word));
+        });
+        const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+        const requestedPage = Math.trunc(Number(params.get('page'))) || 1;
+        const page = Math.max(1, Math.min(requestedPage, pageCount));
+        const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
+        count.textContent = filtered.length
+          ? `${filtered.length.toLocaleString(document.documentElement.lang)} products · ${page} / ${pageCount}`
+          : 'No matching products.';
+        grid.innerHTML = visible.map((product) => {
+          const name = esc(product.name);
+          const url = `/product/?id=${encodeURIComponent(product.id)}`;
+          return `<article class="finder-card catalogue-product-card">
+            <a href="${url}" class="finder-card-image">${product.image ? `<img src="${esc(product.image)}" alt="${name}" loading="lazy" decoding="async" width="200" height="200">` : `<span>${name}</span>`}</a>
+            <div class="finder-card-meta"><span>${esc(categoryLabels.get(product.category) || product.category)}</span><span>ID ${esc(product.id)}</span></div>
+            <h3 data-source-content><a href="${url}">${name}</a></h3>
+            <div class="finder-card-bottom"><b>${esc(formatSelectedPrice(product.price))}</b></div>
+          </article>`;
+        }).join('');
+        if (pageCount > 1) {
+          const pages = [page - 1, page, page + 1].filter((value) => value >= 1 && value <= pageCount);
+          pagination.innerHTML = [
+            page > 1 ? `<a href="${esc(pageLink(page - 1))}">← Previous</a>` : '',
+            ...pages.map((value) => `<a href="${esc(pageLink(value))}"${value === page ? ' class="is-current" aria-current="page"' : ''}>${value}</a>`),
+            page < pageCount ? `<a href="${esc(pageLink(page + 1))}">Next →</a>` : '',
+          ].join('');
+        }
+      } catch {
+        count.textContent = 'Catalogue export is temporarily unavailable.';
+      } finally {
+        grid.setAttribute('aria-busy', 'false');
+        window.litbuyTranslateContent?.(root);
+      }
+    </script>
+  </body>
+</html>

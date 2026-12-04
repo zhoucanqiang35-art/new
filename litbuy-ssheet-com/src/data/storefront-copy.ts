@@ -33,3 +33,64 @@ const translations = {
 export const storefrontCopy = Object.fromEntries(Object.entries(translations).map(([locale, row]) =>
   [locale, Object.fromEntries(row.split('|').map((value, index) => [labels[index], value]))],
 ));
+
+const catalogueLabels = [
+  'Find a product record.', 'Search the catalogue', 'Start with the product type you know.',
+  'All product records, ready to browse.', 'Open record →', 'Search products',
+  'Shoes', 'T-Shirts', 'Hoodies', 'Hoodies & Sweaters', 'Jackets', 'Pants', 'Pants & Shorts',
+  'Headwear', 'Short Sets', 'Jerseys', 'Accessories', 'Electronics', 'Other Finds',
+];
+
+const extendedCatalogueCopy = {
+  sv: 'Hitta en produktpost.|Sök i katalogen|Börja med en produktkategori.|Alla produkter att bläddra bland.|Öppna produkt →|Sök produkter|Skor|T-shirts|Huvtröjor|Huvtröjor och tröjor|Jackor|Byxor|Byxor och shorts|Huvudbonader|Shortsset|Matchtröjor|Tillbehör|Elektronik|Övriga fynd',
+  da: 'Find en produktpost.|Søg i kataloget|Start med en produktkategori.|Se alle produktposter.|Åbn produkt →|Søg efter produkter|Sko|T-shirts|Hættetrøjer|Hættetrøjer og trøjer|Jakker|Bukser|Bukser og shorts|Hovedbeklædning|Shortssæt|Sportstrøjer|Tilbehør|Elektronik|Andre fund',
+  nb: 'Finn en produktoppføring.|Søk i katalogen|Start med en produktkategori.|Bla gjennom alle produkter.|Åpne produkt →|Søk etter produkter|Sko|T-skjorter|Hettegensere|Hettegensere og gensere|Jakker|Bukser|Bukser og shorts|Hodeplagg|Shortssett|Drakter|Tilbehør|Elektronikk|Andre funn',
+  fi: 'Etsi tuote.|Hae luettelosta|Aloita tuoteryhmästä.|Selaa kaikkia tuotteita.|Avaa tuote →|Hae tuotteita|Kengät|T-paidat|Hupparit|Hupparit ja neuleet|Takit|Housut|Housut ja shortsit|Päähineet|Shortsiasut|Pelipaidat|Asusteet|Elektroniikka|Muut löydöt',
+  cs: 'Najděte produkt.|Hledat v katalogu|Začněte kategorií produktů.|Prohlédněte si všechny produkty.|Otevřít produkt →|Hledat produkty|Obuv|Trička|Mikiny s kapucí|Mikiny a svetry|Bundy|Kalhoty|Kalhoty a šortky|Pokrývky hlavy|Soupravy s šortkami|Dresy|Doplňky|Elektronika|Další nálezy',
+  ro: 'Găsește un produs.|Caută în catalog|Începe cu o categorie de produse.|Răsfoiește toate produsele.|Deschide produsul →|Caută produse|Încălțăminte|Tricouri|Hanorace|Hanorace și pulovere|Jachete|Pantaloni|Pantaloni și șorturi|Accesorii pentru cap|Seturi cu șort|Tricouri sportive|Accesorii|Electronice|Alte descoperiri',
+  tr: 'Bir ürün bulun.|Katalogda ara|Bir ürün kategorisiyle başlayın.|Tüm ürünlere göz atın.|Ürünü aç →|Ürün ara|Ayakkabılar|Tişörtler|Kapüşonlular|Kapüşonlular ve kazaklar|Ceketler|Pantolonlar|Pantolonlar ve şortlar|Şapkalar|Şortlu takımlar|Formalar|Aksesuarlar|Elektronik|Diğer ürünler',
+  ar: 'اعثر على منتج.|ابحث في الكتالوج|ابدأ بفئة من المنتجات.|تصفّح كل المنتجات.|افتح المنتج ←|ابحث عن المنتجات|الأحذية|القمصان|السترات بغطاء رأس|السترات والكنزات|الجاكيتات|السراويل|السراويل الطويلة والقصيرة|أغطية الرأس|أطقم الشورت|القمصان الرياضية|الإكسسوارات|الإلكترونيات|منتجات أخرى',
+  ja: '商品を探す。|カタログを検索|商品カテゴリから探す。|すべての商品を見る。|商品を開く →|商品検索|靴|Tシャツ|パーカー|パーカー・セーター|ジャケット|パンツ|パンツ・ショートパンツ|帽子|ショートパンツセット|ユニフォーム|アクセサリー|電子機器|その他の商品',
+  ko: '상품을 찾아보세요.|카탈로그 검색|상품 카테고리에서 시작하세요.|모든 상품을 둘러보세요.|상품 열기 →|상품 검색|신발|티셔츠|후드티|후드티와 스웨터|재킷|바지|바지와 반바지|모자|반바지 세트|유니폼|액세서리|전자제품|기타 상품',
+  id: 'Temukan produk.|Cari dalam katalog|Mulai dari kategori produk.|Jelajahi semua produk.|Buka produk →|Cari produk|Sepatu|Kaus|Hoodie|Hoodie dan sweter|Jaket|Celana|Celana dan celana pendek|Penutup kepala|Setelan celana pendek|Jersi|Aksesori|Elektronik|Temuan lainnya',
+  th: 'ค้นหาสินค้า|ค้นหาในแค็ตตาล็อก|เริ่มจากหมวดหมู่สินค้า|เรียกดูสินค้าทั้งหมด|เปิดหน้าสินค้า →|ค้นหาสินค้า|รองเท้า|เสื้อยืด|เสื้อฮู้ด|เสื้อฮู้ดและเสื้อไหมพรม|แจ็กเก็ต|กางเกง|กางเกงขายาวและขาสั้น|หมวก|ชุดกางเกงขาสั้น|เสื้อกีฬา|เครื่องประดับ|อุปกรณ์อิเล็กทรอนิกส์|สินค้าอื่น ๆ',
+  'zh-Hans': '查找商品。|搜索商品目录|从你熟悉的商品分类开始。|浏览全部商品。|打开商品 →|搜索商品|鞋类|T 恤|连帽衫|连帽衫和毛衣|夹克|长裤|长裤和短裤|帽子|短裤套装|球衣|配饰|电子产品|其他好物',
+};
+
+for (const [locale, row] of Object.entries(extendedCatalogueCopy)) {
+  row.split('|').forEach((value, index) => {
+    storefrontCopy[locale][catalogueLabels[index]] = value;
+  });
+  storefrontCopy[locale]['All Products'] = storefrontCopy[locale]['All products'];
+}
+
+const shoppingLabels = ['Shopping guide', 'Product ID', 'Style', 'Size', 'Detail photos', 'Copy product link', 'Product link copied.'];
+const shoppingCopy = {
+  de: 'Einkaufsanleitung|Produkt-ID|Variante|Größe|Detailfotos|Produktlink kopieren|Produktlink kopiert.',
+  fr: 'Guide d’achat|ID du produit|Modèle|Taille|Photos de détail|Copier le lien du produit|Lien du produit copié.',
+  es: 'Guía de compra|ID del producto|Estilo|Talla|Fotos de detalle|Copiar enlace del producto|Enlace del producto copiado.',
+  it: 'Guida agli acquisti|ID prodotto|Modello|Taglia|Foto di dettaglio|Copia link prodotto|Link del prodotto copiato.',
+  pt: 'Guia de compras|ID do produto|Estilo|Tamanho|Fotos de detalhe|Copiar link do produto|Link do produto copiado.',
+  nl: 'Koopgids|Product-ID|Uitvoering|Maat|Detailfoto’s|Productlink kopiëren|Productlink gekopieerd.',
+  pl: 'Poradnik zakupowy|ID produktu|Wariant|Rozmiar|Zdjęcia szczegółów|Kopiuj link produktu|Skopiowano link produktu.',
+  ru: 'Руководство по покупкам|ID товара|Вариант|Размер|Фото деталей|Копировать ссылку на товар|Ссылка на товар скопирована.',
+  sv: 'Köpguide|Produkt-ID|Modell|Storlek|Detaljbilder|Kopiera produktlänk|Produktlänken har kopierats.',
+  da: 'Indkøbsguide|Produkt-id|Variant|Størrelse|Detaljebilleder|Kopiér produktlink|Produktlink kopieret.',
+  nb: 'Kjøpsguide|Produkt-ID|Variant|Størrelse|Detaljbilder|Kopier produktlenke|Produktlenken er kopiert.',
+  fi: 'Osto-opas|Tuotetunnus|Malli|Koko|Yksityiskohtakuvat|Kopioi tuotteen linkki|Tuotelinkki kopioitu.',
+  cs: 'Průvodce nákupem|ID produktu|Varianta|Velikost|Detailní fotografie|Kopírovat odkaz na produkt|Odkaz na produkt byl zkopírován.',
+  ro: 'Ghid de cumpărături|ID produs|Model|Mărime|Fotografii de detaliu|Copiază linkul produsului|Linkul produsului a fost copiat.',
+  tr: 'Alışveriş rehberi|Ürün kimliği|Model|Beden|Detay fotoğrafları|Ürün bağlantısını kopyala|Ürün bağlantısı kopyalandı.',
+  ar: 'دليل التسوق|معرّف المنتج|الطراز|المقاس|صور التفاصيل|انسخ رابط المنتج|تم نسخ رابط المنتج.',
+  ja: '購入ガイド|商品ID|種類|サイズ|詳細写真|商品リンクをコピー|商品リンクをコピーしました。',
+  ko: '쇼핑 가이드|상품 ID|스타일|사이즈|상세 사진|상품 링크 복사|상품 링크를 복사했습니다.',
+  id: 'Panduan belanja|ID produk|Gaya|Ukuran|Foto detail|Salin tautan produk|Tautan produk disalin.',
+  th: 'คู่มือการซื้อสินค้า|รหัสสินค้า|แบบ|ขนาด|ภาพรายละเอียด|คัดลอกลิงก์สินค้า|คัดลอกลิงก์สินค้าแล้ว',
+  'zh-Hans': '购物指南|商品编号|款式|尺码|细节照片|复制商品链接|商品链接已复制。',
+};
+
+for (const [locale, row] of Object.entries(shoppingCopy)) {
+  row.split('|').forEach((value, index) => {
+    storefrontCopy[locale][shoppingLabels[index]] = value;
+  });
+}

@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import SiteNav from '../components/SiteNav.astro';
+import { shoppingSteps } from '../data/shopping-steps';
+
+
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Learn to find products, check variants, place a LitBuy order, review inspection photos and ship a parcel." />
+    <title>Shopping Guide — LitBuy Spreadsheet</title>
+    <link rel="canonical" href="https://litbuy-ssheet.com/shopping-guide/" />
+    <link rel="icon" href="/assets/litbuy-favicon.png" />
+  </head>
+  <body data-page="shopping-guide">
+    <SiteNav />
+    <main class="shopping-guide-page">
+      <header>
+        <h1 data-l10n="Shopping guide">Shopping guide</h1>
+        <p>Find a product on this spreadsheet, then continue through LitBuy for ordering, inspection and shipping.</p>
+        <a class="shopping-guide-action" href="https://litbuy.com/beginner-guide">LitBuy official beginner guide</a>
+      </header>
+      <ol class="shopping-guide-steps">
+        {shoppingSteps.map((step) => <li id={step.id}>
+          <h2>{step.title}</h2>
+          <p>{step.copy}</p>
+          {step.image && <a class="shopping-guide-shot" href={`/assets/shopping-guide/${step.image}.webp`} target="_blank" rel="noopener"><img src={`/assets/shopping-guide/${step.image}.webp`} alt={step.alt} loading="lazy" /></a>}
+          <a class="shopping-guide-action" href={step.link}>{step.action}</a>
+        </li>)}
+      </ol>
+    </main>
+    <footer class="finder-footer"><a class="finder-brand" href="/"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a></footer>
+  </body>
+</html>

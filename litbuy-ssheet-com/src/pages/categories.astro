@@ -17,7 +17,7 @@ const productPreview = categoryOrder.flatMap((category) => imageProducts.filter(
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content="Browse LitBuy Spreadsheet product categories with source images, USD reference prices and internal product records." /><title>Product Categories — LitBuy Spreadsheet</title><link rel="canonical" href="https://litbuy-ssheet.com/categories/" /><link rel="icon" href="/assets/litbuy-favicon.png" /></head><body data-page="categories">
   <SiteNav />
   <main class="inner-page category-directory-page">
-    <section class="inner-intro"><p class="eyebrow">PRODUCT CATEGORIES</p><h1>Browse by <em>category.</em></h1><p>Open a visual category, then compare internal product records with source images, USD reference prices and available QC evidence.</p></section>
+    <section class="inner-intro"><p class="eyebrow">PRODUCT CATEGORIES</p><h1 data-l10n="Product categories">Browse by <em>category.</em></h1><p>Open a visual category, then compare internal product records with source images, USD reference prices and available QC evidence.</p></section>
     <section class="catalog-category-showcase category-page-showcase" aria-labelledby="category-image-title">
       <header><div><p>VISUAL CATEGORY DIRECTORY</p><h2 id="category-image-title">Choose the product type you want to explore.</h2></div><a href="/product-finds/">All 8,911 products →</a></header>
       <div class="catalog-category-tiles">{categoryTiles.map(([label, slug, image]) => <a href={slug ? `/category/?category=${slug}` : '/product-finds/'}><img src={image} alt={`${label} product category`} loading="lazy" /><b>{label}</b><i>→</i></a>)}</div>

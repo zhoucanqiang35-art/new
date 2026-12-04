@@ -4,7 +4,10 @@ import { languages, euroRates } from '../lib/preferences';
 import { registrationUrl } from '../lib/product-links';
 import { storefrontCopy } from '../data/storefront-copy';
 const localeCodes = Object.fromEntries(languages.map(([code, , locale]) => [locale, code]));
-const navItems = [['Home', '/'], ['Product categories', '/categories/'], ['SEO articles', '/seo-articles/'], ['Product finds', '/product-finds/'], ['Image Search', '/image-search/'], ['QC guide', '/qc-guide/'], ['FAQ', '/faq/']];
+const navItems = [
+  ['Home', '/'], ['Product finds', '/product-finds/'], ['Image Search', '/image-search/'],
+  ['Shopping guide', '/shopping-guide/'], ['FAQ', '/faq/'], ['SEO articles', '/seo-articles/'],
+];
 const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(editorialEditions)};`;
 ---
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-KGCDHGGSWJ"></script>
@@ -20,7 +23,7 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
   <div class="nav-actions">
     <details class="language-menu" data-language-menu>
       <summary class="nav-language"><span data-l10n="Language">Language</span> <b data-current-language>EN</b><i aria-hidden="true">⌄</i></summary>
-      <div class="language-popover"><p data-l10n="Choose language">Choose language</p><div>{languages.map(([code, label, locale]) => <a href={`?lang=${locale}`} data-language-option={locale}><b>{code}</b><span>{label}</span></a>)}</div></div>
+      <div class="language-popover"><p data-l10n="Choose language">Choose language</p><div>{languages.map(([code, label, locale]) => <a href={`?lang=${locale}`} data-language-option={locale} lang={locale}><b>{code}</b><span>{label}</span></a>)}</div></div>
     </details>
     <details class="language-menu currency-menu">
       <summary class="nav-language"><span data-l10n="Currency">Currency</span> <b data-current-currency>USD</b><i aria-hidden="true">⌄</i></summary>
@@ -239,14 +242,19 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
 
     const chosenCurrency = new URLSearchParams(location.search).get('currency');
     const currency = Object.hasOwn(euroRates, chosenCurrency) ? chosenCurrency : 'USD';
+    const matchingElements = (root, selector) => [
+      ...(root.matches?.(selector) ? [root] : []),
+      ...(root.querySelectorAll?.(selector) || []),
+    ];
     const setLanguageLinks = root => {
-      root.querySelectorAll?.('a[href^="/"]:not([data-language-option], [data-currency-option])').forEach(a => {
+      matchingElements(root, 'a[href^="/"]:not([data-language-option], [data-currency-option])').forEach(a => {
         const u = new URL(a.href, location.origin);
-        if (lang !== 'en') u.searchParams.set('lang', lang);
+        if (u.origin !== location.origin) return;
+        if (lang !== 'en' || requested === 'en') u.searchParams.set('lang', lang);
         if (currency !== 'USD') u.searchParams.set('currency', currency);
         a.href = u.pathname + u.search + u.hash;
       });
-      root.querySelectorAll?.('form[action^="/"]').forEach(form => {
+      matchingElements(root, 'form[action^="/"]').forEach(form => {
         let input = form.querySelector('input[name="lang"]');
         if (!input) {
           input = document.createElement('input');
@@ -280,7 +288,7 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
         const translated = words[text] || sharedPageCopy[text]?.[localeIndex] || words['Try sneakers, hoodie, or 7866623967'];
         if (translated) input.placeholder = translated;
       });
-      root.querySelectorAll?.('[data-l10n]').forEach(node => {
+      matchingElements(root, '[data-l10n]').forEach(node => {
         const value = words[node.dataset.l10n];
         if (value) node.textContent = value;
       });
@@ -391,7 +399,7 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
         const slug = slugFrom(card.querySelector('a[href*="/seo-articles/"]')?.href || '');
         const copy = edition.articles[slug];
         if (!copy) return;
-        const title = card.querySelector('h2, h3');
+        const title = card.querySelector('h2 a, h3 a') || card.querySelector('h2, h3');
         const description = card.querySelector('p:not(.eyebrow)');
         if (title) title.textContent = copy.title;
         if (description) description.textContent = copy.description;
@@ -508,6 +516,15 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
   });
   const menus = [...document.querySelectorAll<HTMLDetailsElement>('.nav-actions details')];
   document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-open-language-menu]')) {
+      const menu = document.querySelector<HTMLDetailsElement>('[data-language-menu]');
+      if (menu) {
+        menu.open = true;
+        menu.scrollIntoView({ block: 'nearest' });
+        menu.querySelector('summary')?.focus({ preventScroll: true });
+      }
+      return;
+    }
     for (const menu of menus) {
       if (!menu.contains(event.target as Node)) menu.open = false;
     }
