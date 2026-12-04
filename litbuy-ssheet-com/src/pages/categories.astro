@@ -24,7 +24,7 @@ const productPreview = categoryOrder.flatMap((category) => imageProducts.filter(
     </section>
     <section class="catalog-all-records category-page-records" aria-labelledby="category-products-title">
       <header><div><p>ALL PRODUCT RECORDS</p><h2 id="category-products-title">Products from every category, shown together.</h2><span>Browse a mixed catalogue window here, or open the complete internal directory for all product records.</span></div><a href="/product-finds/">View all products →</a></header>
-      <div class="catalog-all-grid">{productPreview.map((item) => <article class="catalog-all-card"><a class="catalog-all-image" href={`/product/?id=${item.id}`}><img src={item.image} alt={item.name} loading="lazy" /></a><div><p>{item.category} · ID {item.id}</p><h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3><footer><b>{usd(item.price)}</b><a href={`/product/?id=${item.id}`}>Open record →</a></footer></div></article>)}</div>
+      <div class="catalog-all-grid">{productPreview.map((item) => <article class="catalog-all-card"><a class="catalog-all-image" href={`/product/?id=${item.id}`}><img src={item.image} alt={item.name} loading="lazy" /></a><div><p>{item.category} · ID {item.id}</p><h3 data-source-content><a href={`/product/?id=${item.id}`}>{item.name}</a></h3><footer><b data-price-cny={item.price} data-main-weidian-id={item.weidianId || undefined}>{usd(item.price)}</b><a href={`/product/?id=${item.id}`}>Open record →</a></footer></div></article>)}</div>
       <a class="catalog-all-action" href="/product-finds/">Browse the complete internal product catalogue <span>→</span></a>
     </section>
   </main>

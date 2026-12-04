@@ -134,6 +134,8 @@ import SiteNav from '../components/SiteNav.astro';
             title.dataset.sourceContent = '';
             const price = document.createElement('b');
             price.textContent = formatSelectedPrice(product.price);
+            price.dataset.priceCny = String(product.price);
+            if (product.weidianId) price.dataset.mainWeidianId = String(product.weidianId);
             price.dataset.sourceContent = '';
             link.append(image);
             card.append(link, title, price);

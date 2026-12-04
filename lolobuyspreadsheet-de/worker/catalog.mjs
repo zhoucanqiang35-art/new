@@ -40,7 +40,7 @@ export function searchForm(lang, query = '', category = '') {
 
 function priceMarkup(row, lang, rates) {
   const t = labels(lang);
-  return `<span class="shop-price" data-cny="${Number(row[5])}">${escape(formatPrice(Number(row[5]), 'USD', lang, rates) || t.priceUnavailable)}</span>`;
+  return `<span class="shop-price" data-cny="${Number(row[5])}" data-main-weidian-id="${escape(row[1])}">${escape(formatPrice(Number(row[5]), 'USD', lang, rates) || t.priceUnavailable)}</span>`;
 }
 
 function card(row, lang, rates) {

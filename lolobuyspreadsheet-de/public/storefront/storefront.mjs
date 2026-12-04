@@ -1,4 +1,5 @@
 import "./analytics.mjs";
+import { observeMainPrices } from './main-reference-price.mjs';
 import { currencies, labels } from './catalog-language.mjs';
 import { productPath, imageUrl, formatPrice } from './catalog-shared.mjs';
 
@@ -54,6 +55,15 @@ for (const option of document.querySelectorAll('[data-currency]')) {
   });
 }
 if (activeCurrency !== 'USD') chooseCurrency(activeCurrency);
+
+observeMainPrices(document.body, async (node, yuan) => {
+  node.dataset.cny = String(yuan);
+  const snapshot = await rates().catch(() => undefined);
+  if (!snapshot) return;
+  const formatted = formatPrice(yuan, activeCurrency, lang, snapshot);
+  if (formatted) node.textContent = formatted;
+});
+
 
 const menus = [...document.querySelectorAll('.shop-setting')];
 for (const menu of menus) {
@@ -337,6 +347,7 @@ function imageCard(row) {
   const price = document.createElement('span');
   price.className = 'shop-price';
   price.dataset.cny = row[5];
+  price.dataset.mainWeidianId = row[1];
   card.append(title, price);
   return card;
 }

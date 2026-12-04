@@ -503,6 +503,11 @@ const editorialEditionsScript = `window.__litbuyEditorial=${JSON.stringify(edito
 
 <script>
   import { formatSelectedPrice } from '../lib/currency';
+  import { observeMainPrices } from '../lib/main-reference-price.mjs';
+  observeMainPrices(document.body, (item: HTMLElement, yuan: number) => {
+    item.dataset.priceCny = String(yuan);
+    item.textContent = formatSelectedPrice(yuan);
+  });
   document.querySelectorAll<HTMLElement>('[data-price-cny]').forEach((item) => {
     item.textContent = formatSelectedPrice(item.dataset.priceCny);
   });
