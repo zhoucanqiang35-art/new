@@ -1,41 +1,64 @@
-const faqs = [
-  ['What is this LitBuy Spreadsheet site?', 'This is an independent product-discovery directory. It helps visitors search internal product records, compare a product’s source images, reference price and available QC images, then choose whether to continue to LitBuy. It does not process payments, buy products, hold parcels or replace LitBuy’s own checkout and policies.'],
-  ['Where do the product records and images come from?', 'The directory uses the FindSpreadsheet export as its read-only source. Product images, IDs and categories belong to the connected source record. A product name or image in this directory is not a claim that the item is currently in stock, authentic, legal to import or eligible for a particular shipping line.'],
-  ['Can I purchase directly on this website?', 'No. Search, category and product-detail links remain inside this site. The only purchase action opens the corresponding LitBuy route, where you should confirm the live listing, selected option, price, fees and policy information before payment.'],
-  ['What does LitBuy say it does as a shopping agent?', 'LitBuy’s public site describes purchasing assistance for China marketplace sources including 1688, Taobao and WeChat Store, plus forwarding, warehouse storage, consolidation, QC and international shipping. Its published terms say it is not the manufacturer, brand owner or original seller of the goods.'],
-  ['What are LitBuy QC photos able to show?', 'LitBuy says warehouse arrivals receive a basic check of quantity, visible appearance and obvious external defects, and that photos or inspection information may be provided when applicable. QC images can help compare the received item against a saved listing and selected option. They do not prove authenticity, materials, fit, durability, internal function, compatibility or every hidden detail.'],
-  ['Why does a product page sometimes show Weidian images instead of QC photos?', 'QC photos appear only when the source record has QC images connected to that particular product. If none are available, the continuous lower image stream uses that same product’s Weidian images so the page does not invent inspection evidence or borrow photos from another item.'],
-  ['Should I authorise shipment as soon as QC photos appear?', 'Not automatically. Compare the warehouse evidence with your saved product link, selected variation, quantity and visible details. LitBuy’s policy says international shipment is arranged after customer confirmation or authorisation. If a photo does not answer an important question, seek clarification before the parcel is submitted.'],
-  ['How long does LitBuy say processing and delivery take?', 'LitBuy’s shipping policy says parcels are processed within 1–3 business days, excluding weekends and public holidays. Its published estimates begin after the parcel ships: 8–16 business days to the United States, 7–14 to the EU, 7–12 to the UK and 10–25 to other countries. These are estimates, not guarantees, and may be affected by customs, weather or carrier disruption.'],
-  ['When should tracking start to update?', 'LitBuy asks customers to allow up to 48 hours for tracking updates to become available. Check the parcel number, carrier and destination first. A delay in the first scan is not by itself proof that the package is lost.'],
-  ['How does the TAX FREE shipping policy work?', 'LitBuy states that customs clearance, duties, VAT and other applicable taxes are handled and paid by it for parcels sent through its TAX FREE channels. For other channels, the customer is responsible for clearance and any applicable duties, VAT or taxes. Confirm the exact channel displayed for your destination at checkout; do not assume the label applies to every route.'],
-  ['Does this mean customs can be ignored?', 'No. Shipping labels and policy descriptions do not remove the need to comply with applicable laws, carrier requirements or destination-country rules. Do not send restricted products or rely on inaccurate information. This site does not provide customs, tax or legal advice.'],
-  ['What does LitBuy say about warehouse storage and consolidation?', 'LitBuy’s public homepage advertises up to 120 days of storage, with the first 90 days free, and says orders can be shipped together. Treat that as a current service description that can change: keep track of each warehouse arrival and check the live account terms before relying on a deadline or combining items.'],
-  ['How are shipping fees determined?', 'LitBuy’s shipping policy says shipping fees are displayed at checkout before payment. A source product price and an international parcel quote are separate decisions. Compare the final amount shown for your own confirmed parcel, destination and selected line rather than relying on an old estimate or another shopper’s haul.'],
-  ['What does the LitBuy shipping estimator tell me?', 'LitBuy’s Shipping Estimation page explains that the first weight unit is the minimum charged unit for a parcel. An estimate is a planning tool, not the final price of a packed parcel. Use the current destination, shipping line and parcel details, then check the actual checkout quote before you decide to pay.'],
-  ['Can a product listing prove that an item is eligible for shipping?', 'No. A visible marketplace listing is not proof that an item can be purchased, warehoused or shipped to your destination. Check the item itself, the current LitBuy prohibited-items notice, the available shipping line and destination-country requirements. Batteries, liquids, chemicals, trademark claims and medical-purpose wording can matter even when a broad product category looks ordinary.'],
-  ['What should I save if I may need help later?', 'Keep the original product link, selected option, quantity, item or source ID, visible price, payment record, any connected QC evidence, chosen shipping line and tracking number. These details help distinguish a product question from a parcel question and let you describe a problem without relying on a remembered listing or a screenshot alone.'],
-  ['Does a source image or QC image guarantee authenticity or quality?', 'No. Source images show what a seller presented; QC photos can document visible quantity, appearance and obvious external defects when they are available. Neither type of image proves authenticity, materials, fit, internal function, durability, compatibility or every hidden condition. Use the image as evidence of what it visibly shows, and keep unresolved questions separate.'],
-  ['Where should I check the current route conditions?', 'Use the live LitBuy checkout, shipping estimator, Help Center and current policy pages for the destination and line you are considering. Public policies and route availability can change. This independent directory summarises publicly available information, but it does not replace the active LitBuy route or applicable destination rules.'],
-  ['Can I send prohibited or sensitive items?', 'Do not assume so. LitBuy’s prohibited-items statement lists broad restricted categories such as drugs, tobacco and e-cigarettes, dangerous chemicals, weapons, some medical devices, currency, wildlife or plant products, counterfeit or pirated goods, supplements and sexually explicit products. The list can be changed and is not complete; check the current notice, your destination rules and the exact item before purchase.'],
-  ['How do refunds work according to LitBuy’s published terms?', 'LitBuy says approved refunds are processed only back to the original payment method. Its terms do not support cash, offline transfers, third-party payment accounts or alternate refund destinations. The time for a refund to appear depends on the payment provider or card issuer after it has been initiated.'],
-  ['Can I get a refund while a parcel is in transit?', 'LitBuy’s shipping policy says parcels in transit, delayed or undergoing customs clearance are not eligible for refunds. It says refunds may be processed after confirmed delivery failure or after a returned item has been received and inspected. Keep the order record, QC images, shipping choice and tracking details if a case needs to be reviewed.'],
-  ['Where can I verify these LitBuy policy answers?', 'Use LitBuy’s current Shipping Policy, Refund Terms and Prohibited Items Statement. This FAQ summarises those public pages for product research; the live LitBuy pages and the applicable law control an individual purchase or dispute.']
+export const displayedFaqs = [
+  {
+    question: 'What is this LitBuy spreadsheet?',
+    paragraphs: ['It is an independent FindSpreadsheet catalogue with product records, pictures and buying links. Browse a category or search by name or Weidian item ID, then open the item to see its reference price and available photos. You register, pay and manage orders on LitBuy.'],
+    zh: ['这个 LitBuy 商品表是什么？', '这是使用 FindSpreadsheet 商品数据的独立目录，提供商品记录、图片和购买链接。你可以按分类、名称或微店编号找到商品，再查看参考价和可用照片。注册、付款和管理订单都在 LitBuy 完成。'],
+  },
+  {
+    question: 'How do I find something if I only have a photo?',
+    paragraphs: ['Use Image Search on the homepage or its dedicated page. Upload a JPG, PNG or WebP up to 15 MB. The photo stays in your browser and results are ranked by visual similarity. Open a promising result and verify the item ID, style and size before buying.'],
+    zh: ['手上只有图片，怎么找商品？', '在首页或独立图片搜索页上传不超过 15 MB 的 JPG、PNG 或 WebP。照片保留在你的浏览器内，结果按视觉相似度排列。下单前打开最接近的结果，核对商品编号、款式和尺码。'],
+  },
+  {
+    question: 'How do LitBuy and other agent links open the right item?',
+    paragraphs: ['For records with a Weidian ID, the LitBuy button and the other shopping agent buttons carry that same ID. Compare the ID with the source listing on the destination page. If FindSpreadsheet has no source ID, the product page cannot generate a reliable buying link.'],
+    zh: ['怎样确认购买按钮打开的是同一件商品？', '对有微店编号的记录，LitBuy 和其他代购按钮都会携带同一个编号。打开目标平台后，请核对它显示的商品编号。如果主站未提供编号，该记录无法生成可靠的购买链接。'],
+  },
+  {
+    question: 'Why can the LitBuy checkout price differ from the spreadsheet?',
+    paragraphs: ['The spreadsheet uses an imported source price and shows a currency conversion. A specific colour, size, pack quantity or updated seller price can change the actual item cost. At checkout, confirm the selected variant, product charge and any domestic delivery charge. International shipping is a separate quote.'],
+    zh: ['为什么 LitBuy 结算价和商品表价格可能不同？', '商品表以导入的来源价格换算显示。颜色、尺码、套装数量或卖家调价都可能改变实际商品费用。付款前请核对所选规格、商品费用和中国境内运费。国际运费另行报价。'],
+  },
+  {
+    question: 'Are product photos the same as LitBuy warehouse QC?',
+    paragraphs: ['A listing photo shows the seller’s product. A warehouse inspection photo documents the item received. The catalogue can show seller images when it has no warehouse photos. For a paid order, look in your LitBuy account for inspection photos and compare the visible label, colour and quantity with the order.'],
+    zh: ['商品图片是 LitBuy 仓库验货图吗？', '卖家商品图展示商品外观，仓库验货图记录实际收到的货品。目录缺少仓库照片时会展示卖家商品图。已经付款的商品，请在 LitBuy 账户里查看可用验货图，核对可见标签、颜色和数量。'],
+  },
+  {
+    question: 'Can I combine several arrivals in one parcel?',
+    paragraphs: ['LitBuy offers warehouse consolidation. Review each stored item and its storage date, then select the items to ship together in your account. Compare one parcel with separate shipments if the items have different deadlines, route restrictions or packing requirements.'],
+    zh: ['不同时间入库的商品可以一起发吗？', 'LitBuy 提供仓库合包服务。先在账户中核对每件商品的入库状态和存放日期，再选择一起寄出的商品。如果商品的寄送期限、线路限制或包装要求不同，也可以比较拆成多个包裹的费用。'],
+  },
+  {
+    question: 'How long can items stay in the LitBuy warehouse?',
+    paragraphs: ['LitBuy’s Help Center lists 90 days of free storage. Open your warehouse record for the item’s deadline and review current overdue fees and handling rules before waiting for more orders.'],
+    zh: ['商品可以在 LitBuy 仓库存放多久？', 'LitBuy 帮助中心列出 90 天免费仓储。等其他订单到仓前，请在自己的仓库记录里确认该商品的截止日期，并查看当前超期费用及处理规则。'],
+  },
+  {
+    question: 'How do I estimate LitBuy international shipping?',
+    paragraphs: ['In the Freight Estimator, select your destination and enter a parcel weight and dimensions if requested. Compare the available routes and how they calculate chargeable weight. Once the parcel is packed, use the final weight, dimensions and quote in LitBuy to confirm the cost.'],
+    zh: ['怎样估算 LitBuy 国际运费？', '在运费估算器中选择目的地，并按表单要求填写包裹重量和尺寸。对比可用线路和各自的计费重量规则。完成打包后，以 LitBuy 显示的最终重量、尺寸和报价确认费用。'],
+  },
+  {
+    question: 'When can I track a LitBuy parcel?',
+    paragraphs: ['Use the tracking number shown for the submitted parcel in your LitBuy account. Distinguish seller delivery to the warehouse from international carrier tracking. If the parcel is delayed, give support the parcel number, carrier, chosen route and the last scan you can see.'],
+    zh: ['什么时候可以追踪 LitBuy 包裹？', '用 LitBuy 账户中已提交包裹对应的追踪号查询。卖家寄到仓库的物流与国际承运商的物流分开看。若包裹延误，联系支持时附上包裹号、承运商、所选线路和最后一次扫描记录。'],
+  },
+  {
+    question: 'What should I check on a tax-free shipping line?',
+    paragraphs: ['Read the route’s current terms for your destination, including how it handles clearance and taxes, and check restrictions on the parcel contents. Confirm the full amount shown at checkout before submitting the parcel.'],
+    zh: ['选择免税线路时要核对什么？', '查看该线路针对目的地的最新条款，确认清关和税费如何处理，并核对包裹内容限制。提交包裹前再确认结算总金额。'],
+  },
+  {
+    question: 'What should I do if the wrong item arrives or I need a refund?',
+    paragraphs: ['Open the order’s after-sales request in LitBuy and include the item ID, selected variant, photos and a short description of the issue. Check current return deadlines, eligibility and refund terms for the item’s stage before submitting the parcel for international shipment.'],
+    zh: ['商品发错了或需要退款，该怎么办？', '在 LitBuy 打开对应订单的售后申请，附上商品编号、所选规格、照片和简要问题描述。提交国际发货前，先查看当前订单阶段适用的退货时限、条件和退款条款。'],
+  },
+  {
+    question: 'How do I tell whether an item is allowed on my route?',
+    paragraphs: ['Check the exact product against LitBuy’s prohibited-items list and the rules of the destination and shipping line before buying. Flag batteries, liquids or other special contents when checking available routes. The presence of a product in the directory does not establish shipment eligibility.'],
+    zh: ['怎样确认商品能走我选的线路？', '付款前按实际商品核对 LitBuy 禁运品清单、目的地规则和所选线路要求。查询时如实提供电池、液体等特殊内容。商品出现在目录里，并不能证明它适用于你的线路。'],
+  },
 ];
-// Group related policy answers into six complete topics.  Each paragraph keeps
-// its original source index so every language can replace the same text in
-// place, without changing the FAQ's structure when a visitor switches locale.
-const faqGroups = [
-  { questionIndex: 0, answerIndexes: [0, 2] },
-  { questionIndex: 4, answerIndexes: [1, 4, 5, 6, 16] },
-  { questionIndex: 7, answerIndexes: [7, 8, 12, 13] },
-  { questionIndex: 11, answerIndexes: [11, 15] },
-  { questionIndex: 18, answerIndexes: [14, 18] },
-  { questionIndex: 19, answerIndexes: [19, 20, 21] }
-];
-export const displayedFaqs = faqGroups.map(({ questionIndex, answerIndexes }) => ({
-  question: faqs[questionIndex][0],
-  paragraphs: answerIndexes.map(index => faqs[index][1]),
-  questionIndex,
-  answerIndexes
-}));
+
+export const chineseFaq = displayedFaqs.map(({ zh: [question, answer] }) => ({ question, answer }));

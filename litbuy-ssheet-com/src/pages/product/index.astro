@@ -61,7 +61,7 @@ import SiteNav from '../../components/SiteNav.astro';
                 <div class="storefront-actions">
                   ${links ? `<details class="storefront-alternatives">
                     <summary data-l10n="Other shopping agents">Other shopping agents</summary>
-                    <div class="storefront-agents">${links.alternatives.map(({ name, href, logo }) => `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer"><img src="${escape(logo)}" alt="" width="36" height="36" loading="lazy"><span>${escape(name)}</span></a>`).join('')}</div>
+                    <div class="storefront-agents" role="region" aria-label="Other shopping agents" tabindex="0">${links.alternatives.map(({ name, href, logo }) => `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer"><img src="${escape(logo)}" alt="" width="36" height="36" loading="lazy"><span>${escape(name)}</span></a>`).join('')}</div>
                   </details>` : ''}
                   <button type="button" data-copy-product data-l10n="Copy product link">Copy product link</button>
                 </div>

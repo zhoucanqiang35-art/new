@@ -371,3 +371,47 @@ body{background:#f7f6f3;color:#252824}
 @media (max-width: 690px) {
   .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 20px; gap: 15px; }
 }
+
+:root {
+  --site-content-width: 1340px;
+  --site-content-gutter: clamp(14px, 3vw, 38px);
+}
+
+main:is(.home-page-sections, .catalogue-page, .inner-page, .shopping-guide-page, .article-page, .detail-page, .edition-page) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--site-content-width);
+  margin-inline: auto;
+  padding-inline: var(--site-content-gutter);
+}
+
+main:is(.inner-page, .article-page, .edition-page) > :is(.catalogue-search, .finder-grid, .directory-grid, .standalone-faq, .merged-articles, .long-article, .edition-card, .catalog-category-showcase, .catalog-all-records, .faq-source-note) {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.storefront-alternatives .storefront-agents {
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 6px;
+  max-height: 166px;
+  padding: 7px 2px 3px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.storefront-alternatives .storefront-agents a {
+  aspect-ratio: 1;
+  min-height: 0;
+  gap: 3px;
+  border-radius: 5px;
+  background: #fff;
+  font-size: .6875rem;
+  line-height: 1.15;
+}
+
+.storefront-alternatives .storefront-agents img { width: 28px; height: 28px; }
+.storefront-agents:focus-visible, .storefront-agents a:focus-visible { outline: 2px solid #168a47; outline-offset: -2px; }
+
+.editorial-sources { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 20px 0 0; font-size: .875rem; }
+.editorial-sources a { color: #145637; text-decoration: underline; text-underline-offset: 3px; }

@@ -102,9 +102,9 @@ const allProductsPreview = [5, 6, 7].flatMap((offset) => homeCategoryOrder
           <a href="/seo-articles/" data-l10n="SEO articles">SEO articles</a>
         </header>
         <div class="home-route-articles home-article-content">
-          <div>{litbuyArticles.map((article) => <article>
-            <h3><a href={`/seo-articles/${article.slug}/`}>{article.title}</a></h3>
-            <p>{article.description}</p>
+          <div>{litbuyArticles.map((article) => <article data-editorial-article={article.slug}>
+            <h3><a href={`/seo-articles/${article.slug}/`} data-editorial-title>{article.title}</a></h3>
+            <p data-editorial-description>{article.description}</p>
           </article>)}</div>
         </div>
       </section>
