@@ -329,9 +329,9 @@ body{background:#f7f6f3;color:#252824}
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(16px, 4vw, 60px);
-  min-height: 255px;
+  min-height: clamp(300px, 29vw, 355px);
   margin: 0 0 16px;
-  padding: clamp(21px, 4vw, 56px);
+  padding: clamp(30px, 5vw, 68px) clamp(21px, 4vw, 56px);
   border: 1px solid #c7ded0;
   border-radius: 14px;
   background: linear-gradient(125deg, #e6f2e9, #f7faf2);
@@ -339,7 +339,7 @@ body{background:#f7f6f3;color:#252824}
 .home-hero .catalog-start-title h1 {
   margin: 0;
   color: #163a2b;
-  font: 820 clamp(1.9rem, 4.5vw, 4.15rem)/1.02 var(--sans);
+  font: 820 clamp(2.15rem, 4.85vw, 4.6rem)/1.02 var(--sans);
   letter-spacing: -.045em;
 }
 .home-hero .catalog-start-title > span {
@@ -370,7 +370,7 @@ body{background:#f7f6f3;color:#252824}
 .storefront-agents img { display: block; flex: 0 0 24px; width: 24px; height: 24px; object-fit: contain; }
 .storefront-agents:focus-visible, .storefront-agents a:focus-visible { outline: 2px solid #168a47; outline-offset: -2px; }
 @media (max-width: 690px) {
-  .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 20px; gap: 15px; }
+  .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 28px 20px; gap: 20px; }
 }
 
 :root {

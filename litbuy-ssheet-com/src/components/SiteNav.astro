@@ -32,7 +32,7 @@ const chineseEditorial = { articles: onArticlePage ? chineseArticles : {}, faq: 
       <summary class="nav-language"><span data-l10n="Currency">Currency</span> <b data-current-currency>USD</b><i aria-hidden="true">⌄</i></summary>
       <div class="language-popover"><p data-l10n="Currency">Currency</p><div>{Object.keys(euroRates).map((code) => <a href={`?currency=${code}`} data-currency-option={code}>{code}</a>)}</div></div>
     </details>
-    <a class="nav-register" href={registrationUrl} target="_blank" rel="noreferrer"><span data-l10n="Register">Register</span> <b>↗</b></a>
+    <a class="nav-register" href={registrationUrl} target="_blank" rel="noreferrer"><span data-source-content>Joinlitbuy</span> <b aria-hidden="true">↗</b></a>
   </div>
 </header>
 
