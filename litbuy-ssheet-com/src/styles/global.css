@@ -327,3 +327,47 @@ body{background:#f7f6f3;color:#252824}
   .home-shopping-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-route-articles > div { grid-template-columns: 1fr; }
 }
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 60px);
+  min-height: 255px;
+  margin: 0 0 16px;
+  padding: clamp(21px, 4vw, 56px);
+  border: 1px solid #c7ded0;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #e6f2e9, #f7faf2);
+}
+.home-hero .catalog-start-title h1 {
+  margin: 0;
+  color: #163a2b;
+  font: 820 clamp(1.9rem, 4.5vw, 4.15rem)/1.02 var(--sans);
+  letter-spacing: -.045em;
+}
+.home-hero .catalog-start-title > span {
+  display: block;
+  max-width: 49ch;
+  margin: 12px 0 0;
+  color: #345246;
+  font-size: clamp(.9375rem, 1.15vw, 1.0625rem);
+  line-height: 1.5;
+}
+.home-hero-search { min-width: 0; }
+.home-hero .catalogue-search { margin: 0; }
+.home-hero .catalogue-search button { background: #155d3b; color: #fff; }
+.home-hero-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 13px; }
+.home-hero-links a { color: #145637; font-size: .875rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+#home-image-title { scroll-margin-top: 105px; }
+
+.storefront-actions .storefront-alternatives { grid-column: 1; grid-row: 1; min-width: 0; }
+.storefront-actions .storefront-alternatives[open] { grid-column: 1 / -1; }
+.storefront-actions .storefront-alternatives[open] summary { width: calc((100% - 8px) / 2); }
+.storefront-actions:has(.storefront-alternatives) > button { grid-column: 2; grid-row: 1; z-index: 1; }
+.storefront-alternatives .storefront-agents { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); }
+.storefront-agents a { display: grid; justify-items: center; align-content: center; min-height: 78px; gap: 5px; padding: 6px 4px; font-size: .75rem; }
+.storefront-agents img { display: block; width: 36px; height: 36px; object-fit: contain; }
+@media (max-width: 690px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 20px; gap: 15px; }
+}
