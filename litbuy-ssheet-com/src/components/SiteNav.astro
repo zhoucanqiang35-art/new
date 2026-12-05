@@ -10,7 +10,8 @@ const navItems = [
   ['Shopping guide', '/shopping-guide/'], ['FAQ', '/faq/'], ['SEO articles', '/seo-articles/'],
 ];
 const hasEditorialCopy = /^\/(?:faq\/|seo-articles\/.*)?$/.test(Astro.url.pathname);
-const chineseEditorial = { articles: chineseArticles, faq: chineseFaq };
+const onArticlePage = Astro.url.pathname.startsWith('/seo-articles/');
+const chineseEditorial = { articles: onArticlePage ? chineseArticles : {}, faq: onArticlePage ? [] : chineseFaq };
 ---
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-KGCDHGGSWJ"></script>
 <script is:inline>

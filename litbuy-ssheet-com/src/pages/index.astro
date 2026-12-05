@@ -5,7 +5,6 @@ import ImageSearch from '../components/ImageSearch.astro';
 import FaqTopics from '../components/FaqTopics.astro';
 import { shoppingSteps } from '../data/shopping-steps';
 import fs from 'node:fs';
-import { litbuyArticles } from '../data/litbuy-articles';
 import { formatUsd as usd } from '../lib/currency';
 import { catalogueCategories } from '../data/catalogue-categories';
 
@@ -96,18 +95,6 @@ const allProductsPreview = [5, 6, 7].flatMap((offset) => homeCategoryOrder
         <FaqTopics />
       </section>
 
-      <section class="home-route-section" aria-labelledby="home-articles-title">
-        <header class="home-route-heading">
-          <h2 id="home-articles-title" data-l10n="SEO articles">SEO articles</h2>
-          <a href="/seo-articles/" data-l10n="SEO articles">SEO articles</a>
-        </header>
-        <div class="home-route-articles home-article-content">
-          <div>{litbuyArticles.map((article) => <article data-editorial-article={article.slug}>
-            <h3><a href={`/seo-articles/${article.slug}/`} data-editorial-title>{article.title}</a></h3>
-            <p data-editorial-description>{article.description}</p>
-          </article>)}</div>
-        </div>
-      </section>
     </main>
     <footer class="finder-footer">
       <a class="finder-brand" href="/"><img class="litbuy-brand-logo" src="/assets/logo-Litbuy-2.png" alt="LitBuy" width="1368" height="356" /></a>

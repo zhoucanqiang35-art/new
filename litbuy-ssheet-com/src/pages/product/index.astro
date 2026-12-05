@@ -59,9 +59,10 @@ import SiteNav from '../../components/SiteNav.astro';
                 ${links ? `<a href="${escape(links.litbuy)}" class="ink-button storefront-buy" target="_blank" rel="noopener noreferrer" data-l10n="Buy with LitBuy">Buy with LitBuy</a>`
                   : '<p>Purchase links are unavailable for this product.</p>'}
                 <div class="storefront-actions">
-                  ${links ? `<details class="storefront-alternatives">
-                    <summary data-l10n="Other shopping agents">Other shopping agents</summary>
-                    <div class="storefront-agents" role="region" aria-label="Other shopping agents" tabindex="0">${links.alternatives.map(({ name, href, logo }) => `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer"><img src="${escape(logo)}" alt="" width="36" height="36" loading="lazy"><span>${escape(name)}</span></a>`).join('')}</div>
+                  ${links ? `<details class="language-menu storefront-alternatives">
+                    <summary class="nav-language"><span data-l10n="Other shopping agents">Other shopping agents</span><i aria-hidden="true">⌄</i></summary>
+                    <div class="language-popover storefront-agent-popover">
+                    <div class="storefront-agents" role="region" aria-label="Other shopping agents" tabindex="0">${links.alternatives.map(({ name, href, logo }) => `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer"><img src="${escape(logo)}" alt="" width="36" height="36" loading="lazy"><span>${escape(name)}</span></a>`).join('')}</div></div>
                   </details>` : ''}
                   <button type="button" data-copy-product data-l10n="Copy product link">Copy product link</button>
                 </div>
@@ -113,6 +114,17 @@ import SiteNav from '../../components/SiteNav.astro';
               if (index !== undefined) choose(Number(index));
             }
           });
+          const agentMenu = target.querySelector<HTMLDetailsElement>('.storefront-alternatives');
+          if (agentMenu) {
+            document.addEventListener('click', (event) => {
+              if (agentMenu.open && !agentMenu.contains(event.target as Node)) agentMenu.open = false;
+            });
+            agentMenu.addEventListener('keydown', (event) => {
+              if (event.key !== 'Escape' || !agentMenu.open) return;
+              agentMenu.open = false;
+              agentMenu.querySelector('summary')?.focus();
+            });
+          }
           target.querySelector<HTMLButtonElement>('[data-copy-product]')!.addEventListener('click', async () => {
             status.hidden = false;
             try {

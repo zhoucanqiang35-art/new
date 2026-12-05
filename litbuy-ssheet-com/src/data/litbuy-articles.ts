@@ -1,4 +1,5 @@
 import { litbuySources } from './litbuy-sources';
+import { articleDepth } from './litbuy-article-depth';
 
 type SourceKey = keyof typeof litbuySources;
 type Copy = [english: string, chinese: string];
@@ -11,7 +12,7 @@ function guide(
   const edition = (locale: 0 | 1) => ({
     title: title[locale],
     description: description[locale],
-    sections: sections.map(([heading, ...paragraphs]): Section => ({
+    sections: [...sections, ...articleDepth[number]].map(([heading, ...paragraphs]): Section => ({
       heading: heading[locale],
       paragraphs: paragraphs.map((paragraph) => paragraph[locale]),
     })),
