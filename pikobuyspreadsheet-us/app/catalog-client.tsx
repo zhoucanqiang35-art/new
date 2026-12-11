@@ -76,7 +76,7 @@ export function ProductGrid({lang, rows, catalog = false}: {lang: Language; rows
   </div>;
 }
 
-export function SearchResults({lang, query, category, page}: {lang: Language; query: string; category: string; page: number}) {
+export function SearchResults({lang, query, category, page, initialRows}: {lang: Language; query: string; category: string; page: number; initialRows?: CatalogRow[]}) {
   const [rows, setRows] = useState<CatalogRow[]>();
   const [failed, fail] = useState(false);
   const t = labels(lang);
@@ -98,7 +98,7 @@ export function SearchResults({lang, query, category, page}: {lang: Language; qu
   });
   const pageUrl = (next: number) => prefix(lang) + '/products?' + new URLSearchParams({q:query, category, page:String(next)});
   if (failed) return <p role="alert">{t.error}</p>;
-  if (!matches) return <p role="status">{t.loading}</p>;
+  if (!matches) return initialRows ? <ProductGrid lang={lang} catalog rows={initialRows}/> : <p role="status">{t.loading}</p>;
   if (!matches.length) return id && !category
     ? <p><a className="piko-button" href={productUrl(lang, id)}>{t.details} · {id}</a></p> : <p>{t.empty}</p>;
   const current = Math.min(page, Math.ceil(matches.length / pageSize));
@@ -154,7 +154,7 @@ export function ImageSearch({lang}: {lang: Language}) {
   </>;
 }
 
-export function ProductDetail({lang, id}: {lang: Language; id: string}) {
+export function ProductDetail({lang, id, preview}: {lang: Language; id: string; preview?: CatalogRow}) {
   const t = labels(lang);
   const format = usePrices(lang);
   const [product, setProduct] = useState<Product>();
@@ -176,9 +176,10 @@ export function ProductDetail({lang, id}: {lang: Language; id: string}) {
     try { await navigator.clipboard.writeText(location.href); setCopied(true); }
     catch { window.prompt(t.copy, location.href); }
   }
+  const previewImage = preview?.[4] ? photo(preview[4]) : "";
   const variantPhotos = product?.options.flatMap(group => group.values.map(option => option.image).filter(Boolean)) || [];
   const gallery = [...new Set([
-    ...(product?.gallery || []),
+    ...(product?.gallery || (previewImage ? [previewImage] : [])),
     ...(product?.detail || []),
     ...variantPhotos,
   ])].filter(image => !brokenPhotos.includes(image));
@@ -195,7 +196,7 @@ export function ProductDetail({lang, id}: {lang: Language; id: string}) {
   const chosen = Object.values(selected);
   const matching = product?.skus.filter(sku => chosen.every(value => sku.values.includes(value)));
   const amounts = matching?.map(sku => sku.cny).filter((value): value is number => Boolean(value)) || [];
-  const price = format(amounts.length ? Math.min(...amounts) : product?.cny);
+  const price = format(amounts.length ? Math.min(...amounts) : product ? product.cny : preview?.[5]);
   function step(direction: number) {
     const count = gallery.length;
     if (count < 2) return;
@@ -207,7 +208,7 @@ export function ProductDetail({lang, id}: {lang: Language; id: string}) {
     <div className="piko-product-grid">
       <section className="piko-gallery" aria-label={t.photos}>
         {current ? <button type="button" className="piko-main-photo" onClick={() => setFullPhoto(current)}>
-          <img src={current} alt={product?.title || t.photos} fetchPriority="high" onError={() => markBroken(current)}/>
+          <img src={current} alt={product?.title || preview?.[2] || t.photos} fetchPriority="high" onError={() => markBroken(current)}/>
         </button> : <div className="piko-main-photo piko-no-photo"><span>{failed || product ? t.error : t.loading}</span></div>}
         {gallery.length > 0 && <div className={gallery.length === 1 ? "piko-thumbs piko-thumbs-single" : "piko-thumbs"}>
           {gallery.length > 1 && <button type="button" className="piko-button" onClick={() => step(-1)} aria-label={t.previous}>‹</button>}
@@ -218,7 +219,8 @@ export function ProductDetail({lang, id}: {lang: Language; id: string}) {
       </section>
       <section className="piko-purchase">
         <p className="piko-id">{t.id} <bdi>{id}</bdi></p>
-        <h1>{product?.title || t.details}</h1>
+        <h1>{product?.title || preview?.[2] || t.details}</h1>
+        {preview && lang === "en" && <p>Compare the source listing, available options and item photos for this PikoBuy find.</p>}
         <p className="piko-price">{price || (product || failed ? t.priceUnavailable : t.loading)}</p>
         <a className="piko-button primary piko-buy" href={buy(id)} target="_blank" rel="noopener noreferrer">{t.buy}</a>
         <div className="piko-purchase-actions">

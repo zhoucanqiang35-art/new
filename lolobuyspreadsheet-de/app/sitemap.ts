@@ -1,3 +1,4 @@
+import homeProducts from "./data/home-products.json";
 import { catalogPath, storefrontLocales } from "./data/storefront";
 import type { MetadataRoute } from "next";
 import { guideData, guideOrder } from "./data/guides";
@@ -54,5 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...homes, ...sections, ...guides, ...sources, ...storefront];
+  const featured = [homeProducts.spotlight, ...homeProducts.products].flatMap(({ id }) =>
+    (["en", "de"] as const).map(locale => ({ url: absolute(catalogPath(locale, `/product/${id}`)) })),
+  );
+
+  return [...homes, ...sections, ...guides, ...sources, ...storefront, ...featured];
 }

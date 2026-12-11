@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import featuredProducts from "../featured-products.json";
 import { notFound } from "next/navigation";
 import Site, { type Section } from "../site";
 import { isLanguage, labels, localeList, prefix } from "../catalog-language";
@@ -62,10 +63,11 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const article = localizedArticles.find(item=>item.slug===articleSlug) || (lang === "en" || !baseArticle ? baseArticle : editorialLocales.includes(lang) ? localizedArticleFallback(lang as "de" | "fr" | "es" | "it" | "pt" | "nl" | "pl" | "sv", baseArticle) : undefined);
   const current = section === "home" ? "" : articleSlug ? `articles/${articleSlug}` : id ? `product/${id}` : section;
   const localeUrl = (code: typeof lang) => (prefix(code) + (current ? "/" + current : "")) || "/";
-  const noIndex = section === "product" || filtered || Boolean(articleSlug && !editorialLocales.includes(lang));
+  const featured = lang === "en" && section === "product" ? featuredProducts.find(row => row[1] === id) : undefined;
+  const noIndex = (section === "product" && !featured) || filtered || Boolean(articleSlug && !editorialLocales.includes(lang));
   const eligibleLocales = articleSlug ? localeList.filter(code => editorialLocales.includes(code)) : localeList;
   const languageAlternates = Object.fromEntries([...eligibleLocales.map(code => [code, localeUrl(code)]), ["x-default", localeUrl("en")]]);
-  const storefrontTitle = {products:t.catalog, "image-search":t.image, product:id ? t.details + " " + id : t.details};
+  const storefrontTitle = {products:t.catalog, "image-search":t.image, product:featured?.[2] || (id ? t.details + " " + id : t.details)};
   const customTitle = storefrontTitle[section as keyof typeof storefrontTitle];
   const extra = extraEditorial(lang);
   const local = localizedMeta[lang]?.[section];
@@ -73,10 +75,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const extraArticleTitle = articleSlug && extra?.articleTitles[researchArticles.findIndex(entry => entry.slug === articleSlug)];
   return {
     title: extraArticleTitle ? extraArticleTitle + " | PikoBuy Spreadsheet" : article ? (article.seoTitle || `${article.title} | PikoBuy Spreadsheet`) : (customTitle ? customTitle + " | PikoBuy Spreadsheet" : local?.title || extraPageTitle || title[section]),
-    description:article?.description || (section === "image-search" ? t.drop : undefined) || local?.description || extra?.search || "Independent PikoBuy spreadsheet research for US and European shoppers. Search FindSpreadsheet products, check listings and plan warehouse QC and shipping.",
+    description:featured ? `Review the ${featured[2]} listing, photos and available options before ordering through PikoBuy. Item ${id}.` : article?.description || (section === "image-search" ? t.drop : undefined) || local?.description || extra?.search || "Independent PikoBuy spreadsheet research for US and European shoppers. Search FindSpreadsheet products, check listings and plan warehouse QC and shipping.",
     keywords:article?.keywords,
     robots:{index:!noIndex,follow:true},
-    alternates:{canonical:localeUrl(lang),languages:noIndex ? undefined : languageAlternates},
+    alternates:{canonical:localeUrl(lang),languages:noIndex || section === "product" ? undefined : languageAlternates},
   };
 }
 

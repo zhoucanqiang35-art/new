@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const origin = "https://pikobuyspreadsheet.us";
@@ -17,6 +17,7 @@ const articles = [
   "pikobuy-link-safety-checklist",
 ];
 
+const featured = JSON.parse(readFileSync(new URL("../app/featured-products.json", import.meta.url), "utf8"));
 const urls = languages.flatMap((language) => {
   const prefix = language ? `/${language}` : "";
   return [
@@ -25,16 +26,19 @@ const urls = languages.flatMap((language) => {
   ];
 });
 
+const featuredUrls = featured.map(([, id]) => `${origin}/product/${id}`);
+
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...urls.map((url) => `  <url><loc>${url}</loc><lastmod>2026-10-21</lastmod></url>`),
+  ...featuredUrls.map(url => `  <url><loc>${url}</loc></url>`),
   "</urlset>",
   "",
 ].join("\n");
 
 writeFileSync(join(output, "sitemap.xml"), xml, "utf8");
-writeFileSync(join(output, "sitemap-google.txt"), `${urls.join("\n")}\n`, "utf8");
+writeFileSync(join(output, "sitemap-google.txt"), `${[...urls, ...featuredUrls].join("\n")}\n`, "utf8");
 writeFileSync(
   join(output, "robots.txt"),
   `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,

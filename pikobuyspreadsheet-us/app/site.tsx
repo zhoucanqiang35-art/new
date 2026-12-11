@@ -1,3 +1,4 @@
+import featuredProducts from "./featured-products.json";
 "use client";
 
 import Link from "next/link";
@@ -67,12 +68,7 @@ const copy:Record<EditorialLang,string[]>={
   sv:["Hem","Kategorier","Produkter","Guider","SEO-artiklar","FAQ","Oberoende research · Uppdaterad för 2026","Hitta bättre PikoBuy-produkter. Kontrollera före frakt.","En researchhubb för köpare i USA och Europa. Sök i FindSpreadsheet, jämför detaljer, förbered lager-QC och uppskatta frakt med aktuell information.","Sök skor, hoodies, väskor eller artikel-ID","Sök produkter","Öppna hela databasen","Byggd på verifierbara produktdata","Börja med ett tydligt nästa steg","Välj kategori, kontrollera den aktuella annonsen och använd rätt checklista före betalning.","Nyligen granskade fynd","Exempel från FindSpreadsheet. Priser är referenser och måste bekräftas på den aktuella produktsidan.","Ett mer användbart researchflöde","Produktupptäckt skiljs från kontroller före beställning och internationell frakt.","Oberoende resurs. Inte ansluten till eller godkänd av PikoBuy.","Påståenden kontrolleras mot aktuella offentliga PikoBuy-sidor. Produkter öppnas endast på FindSpreadsheet.","Visa på FindSpreadsheet","Öppna guide","Alla produkter","Varför detta är annorlunda","Inga påhittade leveranstider, QC-garantier eller kopierade länklistor. Varje sida visar vad som kan kontrolleras och vad som måste bekräftas live."],
 };
 
-const featured: CatalogRow[] = [
-  ["2993", "7711451421", "C.P. Company T-shirt", "/t-shirts/cp-company-t-shirt-2993.html", "/uploads/allimg/20260319/1-2603191515021A.webp", 118],
-  ["2995", "7714549654", "Supreme Wallet", "/accessories/supreme-wallet-2995.html", "/uploads/allimg/20260319/1-260319151R0937.webp", 52.8],
-  ["664", "7680975089", "Beats Studio Buds", "/electronics/beats-studio-buds-wireless-headset-20-styles-664.html", "/uploads/allimg/20260131/1-260131112435238.webp", 109],
-  ["2249", "7704304729", "Qatar Short Sleeve Suits", "/jersey/qatar-short-sleeve-suits-2249.html", "/uploads/allimg/20260310/1-260310111F4C4.webp", 99],
-];
+const featured = featuredProducts as CatalogRow[];
 
 const guides=[
   ["How to use a PikoBuy spreadsheet","Search by product or ID, narrow by category, compare the source record and confirm the current listing before ordering.",Search],
@@ -229,14 +225,14 @@ export default function Site({
     content = <div className="piko-content">
       <h1>{query ? t.results : t.catalog}</h1><SearchBox lang={lang} query={query} category={category}/>
       <CatalogCategories lang={lang} query={query} selected={category}/>
-      <SearchResults lang={lang} query={query} category={category} page={page}/>
+      <SearchResults lang={lang} query={query} category={category} page={page} initialRows={!query && !category && page === 1 ? featured : undefined}/>
     </div>;
   } else if (section === "image-search") {
     content = <div className="piko-content"><h1>{t.image}</h1><ImageSearch lang={lang}/></div>;
   } else if (section === "product" && id) {
     content = <div className="piko-content">
       <Link className="piko-catalog-back" href={route(lang, "products")}>{t.catalog}</Link>
-      <ProductDetail key={id} lang={lang} id={id}/>
+      <ProductDetail key={id} lang={lang} id={id} preview={featured.find(row => row[1] === id)}/>
     </div>;
   } else if (section !== "product") {
     content = section === "home" ? <Home lang={lang} t={editorial}/>
