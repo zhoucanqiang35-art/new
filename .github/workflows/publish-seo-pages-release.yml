@@ -1,0 +1,63 @@
+name: Publish verified SEO releases
+on:
+  push:
+    branches: [codex/seo-pages-release-dec11]
+    paths: [.github/workflows/publish-seo-pages-release.yml]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: seo-pages-release-dec11
+  cancel-in-progress: false
+jobs:
+  publish:
+    name: Publish ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - project: pikobuyspreadsheet-es
+            commit: 89caf664ffa65af5cd534303dc2d69e1843a06d6
+            marker_url: https://pikobuyspreadsheet.es/shipping/
+            marker: 'PikoBuy Shipping to Spain: Costs, Weight and Routes'
+          - project: pikobuyspreadsheet-us
+            commit: bdc445e298d305743aa565029098ee4a7d45eba1
+            marker_url: https://pikobuyspreadsheet.us/sitemap-google.txt
+            marker: https://pikobuyspreadsheet.us/product/7711451421
+          - project: lolobuyspreadsheet-de
+            commit: bdc445e298d305743aa565029098ee4a7d45eba1
+            marker_url: https://lolobuyspreadsheet.de/sitemap.xml
+            marker: https://lolobuyspreadsheet.de/product/7392090668
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.project }}-seo
+          path: ${{ runner.temp }}/verified-pages
+          run-id: 48729871632
+          github-token: ${{ github.token }}
+      - name: Publish to production if the site is still serving the old version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ fromJSON(secrets.CF_PAGES_SEO_RELEASE_DEC11).token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ fromJSON(secrets.CF_PAGES_SEO_RELEASE_DEC11).account }}
+          PROJECT: ${{ matrix.project }}
+          SOURCE_COMMIT: ${{ matrix.commit }}
+          MARKER_URL: ${{ matrix.marker_url }}
+          MARKER: ${{ matrix.marker }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
+          echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
+          cd "$RUNNER_TEMP"
+          if curl -fsSL --max-time 15 "$MARKER_URL" -o live-response && grep -Fq "$MARKER" live-response; then
+            echo "The verified content is already live."
+            exit 0
+          fi
+          git ls-remote https://github.com/zhoucanqiang35-art/new.git refs/heads/main | grep -q '^bdc445e298d305743aa565029098ee4a7d45eba1[[:space:]]'
+          test -d "$RUNNER_TEMP/verified-pages"
+          npx --yes wrangler@4.92.0 pages deploy "$RUNNER_TEMP/verified-pages" --project-name "$PROJECT" --branch main --commit-hash "$SOURCE_COMMIT" --commit-message "Verified SEO release"
