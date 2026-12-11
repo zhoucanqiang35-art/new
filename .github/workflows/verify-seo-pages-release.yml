@@ -1,0 +1,48 @@
+name: Build verified SEO releases
+on:
+  push:
+    branches: [codex/seo-pages-release-dec11]
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: lolobuyspreadsheet-me
+            ref: 6f6b7d06e57ef8a7fbfda08319ff73c9916b0d61
+            build: npm run build
+            output: dist
+          - project: pikobuyspreadsheet-es
+            ref: 89caf664ffa65af5cd534303dc2d69e1843a06d6
+            build: npm test
+            output: out
+          - project: pikobuyspreadsheet-us
+            ref: bdc445e298d305743aa565029098ee4a7d45eba1
+            build: npm test
+            output: dist/client
+          - project: lolobuyspreadsheet-de
+            ref: bdc445e298d305743aa565029098ee4a7d45eba1
+            build: npm run build:pages
+            output: dist
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          sparse-checkout: ${{ matrix.project }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: ${{ matrix.project }}
+      - run: ${{ matrix.build }}
+        working-directory: ${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-seo
+          path: ${{ matrix.project }}/${{ matrix.output }}
+          if-no-files-found: error
+          retention-days: 1
