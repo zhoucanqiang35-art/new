@@ -147,8 +147,8 @@ const articles: Record<string, readonly [ArticleCopy, ArticleCopy]> = {
     ], sources: ["estimate", "guide", "terms"],
   }],
   "pikobuy-qc-photo-checklist": [{
-    title: "PikoBuy warehouse QC photos: a checklist for the exact item you ordered",
-    intro: "Use order-specific warehouse images to check what arrived and ask for evidence you can act on.",
+    title: "PikoBuy QC Photos: Warehouse Checklist Before Shipping",
+    intro: "Compare the item, size label, measurements and visible defects against your order. See which warehouse photos to request before shipping with PikoBuy.",
     sections: [
       ["Identify the photo source", "The seller gallery records what was advertised. A warehouse image attached to an order records that particular arrival. Compare the two and keep the item number visible in your notes if multiple products have similar packaging."],
       ["Check identity and quantities first", "Make sure the model, color, size label, left and right items and included parts match the order. For a set, count each piece. For electronics, check the visible model number and connector without assuming the photo proves operation."],
@@ -157,8 +157,8 @@ const articles: Record<string, readonly [ArticleCopy, ArticleCopy]> = {
       ["Choose what to do before parcel submission", "If the evidence is clear, keep the images and continue with route checks. If there is a mismatch, collect the order record and contact support promptly. Photos show visible condition. Authentication and performance require different evidence."],
     ], sources: ["guide", "forwarding", "returns"],
   }, {
-    title: "Fotos QC de PikoBuy: lista de comprobación para el producto recibido",
-    intro: "Revisa las fotos del almacén del pedido y pide pruebas concretas antes de enviar el paquete.",
+    title: "Fotos QC de PikoBuy: lista de revisión antes del envío",
+    intro: "Compara la variante, la etiqueta de talla, las medidas y los defectos visibles con tu pedido. Descubre qué fotos pedir al almacén de PikoBuy antes de enviar.",
     sections: [
       ["Identifica el origen de la imagen", "La galería del vendedor muestra lo anunciado. Las fotos asociadas al pedido muestran esa recepción concreta. Si dos productos se parecen, anota el número de artículo junto a las pruebas."],
       ["Comprueba identidad y cantidades", "Revisa modelo, color, etiqueta de talla, piezas izquierda y derecha y accesorios. En un conjunto, cuenta todas las prendas. En electrónica, contrasta el número de modelo y el conector visible."],

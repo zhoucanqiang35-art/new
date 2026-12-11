@@ -44,6 +44,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;s
       faq:"Preguntas frecuentes sobre PikoBuy en España",
       "seo-articles":"Guías PikoBuy en español: compra, QC y envío",
     };
+    if (first === "shipping") return {...pageMetadata(locale,"shipping",singleTitles.shipping,"Compara rutas de PikoBuy a España. Calcula el peso facturable con las medidas del paquete y revisa el seguimiento, las restricciones y los posibles costes."),other:{"content-language":locale}};
     let title=singleTitles[first]||"Pikobuy Spreadsheet España";
     if(first==="category"){
       const item=categories.find((category)=>category.slug===second);
