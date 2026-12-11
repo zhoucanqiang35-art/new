@@ -243,6 +243,7 @@ function itemDetail(lang, slug) {
 
 function documentMeta(path, lang = "en") {
   const clean = path.replace(/\/$/, "") || "/";
+  if (clean === "/buyer-checklist" && checklistCopy[lang]) return checklistCopy[lang];
   if (clean === "/") return { title: pageTitles[lang] || pageTitles.en, description: "Independent LoloBuy spreadsheet research: compare live product sources, category-specific evidence, measurements and parcel context." };
   if (clean === "/category") return { title: "LoloBuy Categories | Research Checklists", description: "Browse category-specific LoloBuy spreadsheet research checklists for source matching, photos, measurements and parcel context." };
   if (clean.startsWith("/category/")) { const data = seoCatalog.category[clean.split("/").pop()]; return { title: data ? "LoloBuy " + data.label + " Spreadsheet | Research Checklist" : "LoloBuy Category Research", description: data ? data.summary : "Category-specific LoloBuy spreadsheet research." }; }
@@ -327,7 +328,44 @@ function guide(lang, kicker, title, intro, sections) {
     `${sections.map(([h, p]) => `<section class="article"><h2>${h}</h2><p>${p}</p>${action}</section>`).join("")}<section class="next"><p class="eyebrow">Next step</p><h2>Browse with a question, not a guess.</h2>${database(lang)}</section>`,
   );
 }
+const checklistCopy = {
+  pt: {
+    title: "Checklist LoloBuy: 7 passos para conferir sua compra",
+    description: "Confira o link e a variante do produto, compare medidas e fotos QC do armazém e planeje o frete antes de fechar seu pedido na LoloBuy.",
+    items: [
+      ["Link do produto", "Abra o anúncio original e confirme que o produto ainda corresponde à sua planilha."],
+      ["Variante e preço", "Registre cor, tamanho, quantidade e o preço exibido para a variante escolhida."],
+      ["Fotos do anúncio", "Salve as imagens da variante para comparar com o que chegar ao armazém."],
+      ["Medidas", "Compare a tabela do vendedor com uma peça sua e anote os pontos de medição."],
+      ["Fotos QC do armazém", "Confira a etiqueta, o acabamento e as medidas visíveis antes de aprovar o envio."],
+      ["Peso e dimensões", "Use os dados do pacote embalado quando estiverem disponíveis."],
+      ["Frete", "Compare as rotas para o destino, os prazos indicados e as condições de rastreamento."],
+    ],
+    links: ["Voltar à planilha LoloBuy", "Guia de fotos QC", "Guia de frete"],
+  },
+  es: {
+    title: "Lista de compra LoloBuy: 7 comprobaciones antes del envío",
+    description: "Comprueba el enlace, la variante y las medidas. Revisa las fotos QC del almacén y compara peso, rutas y gastos de envío en LoloBuy.",
+    items: [
+      ["Enlace del producto", "Abre el anuncio original y comprueba que el producto coincide con tu hoja."],
+      ["Variante y precio", "Anota el color, la talla, la cantidad y el precio de la variante elegida."],
+      ["Fotos del anuncio", "Guarda imágenes de la variante para compararlas con lo que llegue al almacén."],
+      ["Medidas", "Compara la tabla del vendedor con una prenda tuya y anota los puntos de medición."],
+      ["Fotos QC del almacén", "Comprueba la etiqueta, el acabado y las medidas visibles antes de aprobar el envío."],
+      ["Peso y dimensiones", "Usa los datos del paquete ya embalado cuando estén disponibles."],
+      ["Envío", "Compara las rutas al destino, el plazo indicado y las condiciones de seguimiento."],
+    ],
+    links: ["Volver al spreadsheet LoloBuy", "Guía de fotos QC", "Guía de envío"],
+  },
+};
+
 function checklist(lang) {
+  const copy = checklistCopy[lang];
+  if (copy) {
+    const items = copy.items.map(([title, description], index) => `<article><b>${index + 1}</b><div><h2>${title}</h2><p>${description}</p></div></article>`).join("");
+    const links = ["/", "/qc-guide", "/shipping-guide"].map((path, index) => detailLink(path, lang, copy.links[index])).join(" ");
+    return page(lang, "", copy.title, copy.description, `<section class="checklist">${items}</section><section class="scope">${links}</section>`);
+  }
   const items = [
     "Current source link",
     "Exact option and visible price",
